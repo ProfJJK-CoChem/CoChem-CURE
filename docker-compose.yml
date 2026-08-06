@@ -1,0 +1,32 @@
+# Copyright 2026 CoChem Project Family. All rights reserved.
+# Apache License 2.0
+# CoChem-CURE Orchestration Map
+
+version: '3.8'
+
+services:
+  cochem_cure_hub:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: cochem_cure_master
+    ports:
+      - "8888:8888"
+    volumes:
+      # Isolate the 6 student cohorts into their own distinct mount paths
+      # This prevents git collisions and isolates the free-rider telemetry.
+      - ./data/group_1:/workspace/group_1
+      - ./data/group_2:/workspace/group_2
+      - ./data/group_3:/workspace/group_3
+      - ./data/group_4:/workspace/group_4
+      - ./data/group_5:/workspace/group_5
+      - ./data/group_6:/workspace/group_6
+      # Shared volume for the automated cron backups, grading packages, and ML Catalogs
+      - ./data/shared:/workspace/cochem_cure_data
+      # Mount external CoChem pipeline orchestrator scripts
+      - ./cochem_setup:/workspace/cochem_setup
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+      - COCHEM_ENV=CURE_LAB
+      # Instruct the queue sharder to limit simultaneous parallel jobs across the 6 groups
+      - COCHEM_MAX_CONCURRENT_JOBS=4
