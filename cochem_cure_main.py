@@ -20,6 +20,14 @@ class CUREOrchestrator:
         self.config = self._load_config()
         self.is_initialized = False
         
+    def _get_artifact_dir(self) -> Path:
+        """Get the artifact directory from environment or default to home for research reproducibility."""
+        env_target = os.environ.get("COCHEM_ARTIFACT_DIR")
+        if env_target:
+            return Path(env_target)
+        else:
+            return Path.home() / "CoChem_Artifacts"
+            
     def _load_config(self) -> dict:
         """Load configuration from JSON file."""
         try:
@@ -28,24 +36,26 @@ class CUREOrchestrator:
         except FileNotFoundError:
             print(f"⚠️  Configuration file {self.config_file} not found")
             # Return default config
+            artifact_dir = self._get_artifact_dir()
             return {
                 "project_name": "CoChem-CURE",
                 "version": "0.1.0",
-                "data_dir": "./cochem_cure_data"
+                "data_dir": str(artifact_dir / "CURE" / "data")
             }
         except json.JSONDecodeError as e:
             print(f"❌ Error loading configuration: {e}")
             return {}
             
     def initialize(self):
-        """Initialize the CURE system."""
+        """Initialize the CURE system with scientific workflow integrity."""
         print("🚀 Initializing CoChem-CURE System...")
         
-        # Create data directories
-        data_dir = Path(self.config.get('data_dir', './cochem_cure_data'))
+        # Create data directories using artifact directory for reproducible research
+        artifact_dir = self._get_artifact_dir()
+        data_dir = Path(self.config.get('data_dir', str(artifact_dir / "CURE" / "data")))
         data_dir.mkdir(parents=True, exist_ok=True)
         
-        # Create subdirectories
+        # Create subdirectories for scientific workflow organization
         (data_dir / "task_queue").mkdir(parents=True, exist_ok=True)
         (data_dir / "completed").mkdir(parents=True, exist_ok=True)
         (data_dir / "reports").mkdir(parents=True, exist_ok=True)

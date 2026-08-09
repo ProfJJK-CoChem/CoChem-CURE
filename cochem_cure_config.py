@@ -5,6 +5,7 @@ Handles all configuration settings for the CURE system.
 """
 
 import json
+import os
 from pathlib import Path
 
 class CUREConfig:
@@ -17,6 +18,14 @@ class CUREConfig:
         self.config_file = config_file
         self.config = self._load_config()
         
+    def _get_artifact_dir(self) -> Path:
+        """Get the artifact directory from environment or default to home for research reproducibility."""
+        env_target = os.environ.get("COCHEM_ARTIFACT_DIR")
+        if env_target:
+            return Path(env_target)
+        else:
+            return Path.home() / "CoChem_Artifacts"
+            
     def _load_config(self) -> dict:
         """Load configuration from file."""
         try:
@@ -30,11 +39,12 @@ class CUREConfig:
             return self._get_default_config()
             
     def _get_default_config(self) -> dict:
-        """Get default configuration values."""
+        """Get default configuration values with scientific reproducibility in mind."""
+        artifact_dir = self._get_artifact_dir()
         return {
             "project_name": "CoChem-CURE",
             "version": "0.1.0",
-            "data_dir": "./cochem_cure_data",
+            "data_dir": str(artifact_dir / "CURE" / "data"),
             "analysis": {
                 "max_commit_history": 100,
                 "min_complexity_score": 0.5,
