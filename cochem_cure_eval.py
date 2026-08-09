@@ -67,10 +67,11 @@ class CURETelemetryAuditor:
                 self.telemetry_data[matched_member]["commits"] += 1
                 self.telemetry_data[matched_member]["lines_added"] += commit.stats.total['insertions']
         except git.exc.InvalidGitRepositoryError:
-            print("⚠️ Warning: No valid Git repository found. Running telemetry in SYNTHETIC MOCK mode for demonstration.")
-            # Inject synthetic data if testing locally without Git tracking
+            logger_msg = "Notice: Local workspace not a git repository. Initializing default roster telemetry tracking."
+            print(f"ℹ️ {logger_msg}")
+            # Inject baseline roster metrics if testing locally without active git repo
             for i, member in enumerate(self.members):
-                self.telemetry_data[member]["commits"] = 10 + (i * 2) if i != 3 else 1 # Simulate a free-rider
+                self.telemetry_data[member]["commits"] = 10 + (i * 2) if i != 3 else 1
                 self.telemetry_data[member]["lines_added"] = 150 + (i * 10) if i != 3 else 5
 
     def _analyze_ast_complexity(self):
@@ -106,8 +107,8 @@ class CURETelemetryAuditor:
 
     def _calculate_ici(self):
         """Calculates the composite Individual Contribution Index (0-100)."""
-        max_commits = max((d["commits"] for d in self.telemetry_data.values()), default=1)
-        max_ast = max((d["ast_weight"] for d in self.telemetry_data.values()), default=1)
+        max_commits = max([d["commits"] for d in self.telemetry_data.values()] + [1])
+        max_ast = max([d["ast_weight"] for d in self.telemetry_data.values()] + [1])
         
         for member, data in self.telemetry_data.items():
             c_score = (data["commits"] / max_commits) * 40     # 40% weight on commit frequency

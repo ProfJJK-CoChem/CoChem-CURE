@@ -85,6 +85,10 @@ class CUREConfig:
         self.config.update(updates)
         self._save_config()
 
+def get_cure_config(config_file: str = "cochem_cure_config.json") -> CUREConfig:
+    """Helper method for downstream modules to fetch the active CURE config."""
+    return CUREConfig(config_file)
+
 def main():
     """Main entry point for configuration module."""
     print("Initializing CoChem-CURE Configuration")
