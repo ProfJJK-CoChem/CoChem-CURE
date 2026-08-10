@@ -48,3 +48,61 @@ def test_cure_microwave_predictor(tmp_path):
     
     predictor = CUREMicrowavePredictor(group_id="Group 1", workspace_root=str(tmp_path))
     assert predictor.input_xyz.exists()
+
+def test_cure_ast_auditor():
+    from cochem_cure_ast_auditor import audit_source
+    clean_code = "import pyscf\nfrom pyscf import gto\nmol = gto.Mole()\n"
+    evasive_code = "import pyscf\neval('print(123)')\n"
+    
+    clean_res = audit_source(clean_code)
+    assert clean_res["is_evasive"] is False
+    assert clean_res["quantum_calls_verified"] is True
+
+    evasive_res = audit_source(evasive_code)
+    assert evasive_res["is_evasive"] is True
+    assert len(evasive_res["flags"]) > 0
+
+def test_cure_git_parser_and_ici(tmp_path):
+    from cochem_cure_git_parser import GitCollusionParser
+    from cochem_cure_ici import ICICalculator
+    
+    parser = GitCollusionParser()
+    res = parser.parse_repository(tmp_path)
+    assert res["status"] in ["success", "warning"]
+
+    ici_calc = ICICalculator()
+    git_commits = {"Student_A": 10, "Student_B": 1}
+    ast_nodes = {"Student_A": 100, "Student_B": 5}
+    scores = ici_calc.calculate_ici_scores(git_commits, ast_nodes)
+    assert scores["Student_A"]["ici_score"] > scores["Student_B"]["ici_score"]
+    assert scores["Student_B"]["is_free_rider"] is True
+
+    csv_path = ici_calc.export_ici_report(scores, tmp_path)
+    assert csv_path.exists()
+
+def test_cure_photolysis():
+    from cochem_cure_photolysis import PhotolysisSimulator
+    sim = PhotolysisSimulator()
+    res = sim.evaluate_radical_spin(None)
+    assert "s2_value" in res
+    assert "spin_contamination_warning" in res
+
+def test_cure_group_manager_and_verifier(tmp_path):
+    from cochem_cure_group_manager import CUREGroupManager
+    from cochem_cure_lab_verifier import LabSubmissionVerifier
+
+    mgr = CUREGroupManager(group_id="Group 1", group_dir=tmp_path)
+    members = [{"student_id": "U123", "github_handle": "stu1", "role": "Lead Computational Architect"}]
+    man_path = mgr.create_manifest(members)
+    val = mgr.validate_manifest(man_path)
+    assert val["is_valid"] is True
+
+    verifier = LabSubmissionVerifier()
+    artifact = tmp_path / "art.txt"
+    artifact.write_text("test data")
+    payload = verifier.generate_submission_payload("U123", artifact, {"score": 95})
+    sub_file = tmp_path / "sub.json"
+    sub_file.write_text(json.dumps(payload))
+    v_res = verifier.verify_submission(sub_file)
+    assert v_res["is_valid"] is True
+

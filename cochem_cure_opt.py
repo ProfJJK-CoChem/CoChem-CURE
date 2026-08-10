@@ -61,17 +61,23 @@ class CUREIsomerDiscovery:
         energy = mf.kernel()
         return energy
 
-    def _generate_conformers(self, base_atoms: Atoms, num_samples: int = 3):
+    def _generate_conformers(self, base_atoms: Atoms, num_samples: int = 3, seed: float = None):
         """Generates stochastic structural variations and screens their energies."""
         self.isomers = [base_atoms.copy()]
         print(f"⚙️ Running PySCF Reference Energy...")
         self.energies = [self._fast_pyscf_eval(base_atoms)]
         
+        if seed is None:
+            seed_val = abs(hash(self.group_id)) % (2**32)
+        else:
+            seed_val = int(seed)
+        rng = np.random.default_rng(seed_val)
+        
         for i in range(num_samples):
             print(f"🎲 Generating & Screening Conformer {i+1}/{num_samples}...")
             # Stochastic 'jiggle' - simulating thermal displacement (approx 0.1-0.2 Angstroms)
             jiggled = base_atoms.copy()
-            displacement = np.random.normal(0, 0.15, jiggled.positions.shape)
+            displacement = rng.normal(0, 0.15, jiggled.positions.shape)
             jiggled.positions += displacement
             
             e = self._fast_pyscf_eval(jiggled)

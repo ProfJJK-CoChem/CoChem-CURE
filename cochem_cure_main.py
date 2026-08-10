@@ -107,7 +107,10 @@ class CUREOrchestrator:
             "modules": [
                 "cochem_cure_intake", "cochem_cure_opt", "cochem_cure_dft",
                 "cochem_cure_pes", "cochem_cure_spec", "cochem_cure_laser",
-                "cochem_cure_eval", "cochem_cure_backup"
+                "cochem_cure_eval", "cochem_cure_backup",
+                "cochem_cure_ast_auditor", "cochem_cure_git_parser", "cochem_cure_ici",
+                "cochem_cure_photolysis", "cochem_cure_reporter", "cochem_cure_group_manager",
+                "cochem_cure_lab_verifier"
             ]
         }
         

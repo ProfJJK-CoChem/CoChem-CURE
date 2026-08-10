@@ -36,7 +36,7 @@ class CURELaserSimulator:
 
     def _render_didactic_panel(self) -> widgets.HTML:
         """Interactive Concept-Mapping Pop-Up connecting to Orgo 2 Radical Chemistry."""
-        html = """
+        html = r"""
         <div style="border: 2px solid #ef4444; padding: 20px; border-radius: 10px; background-color: #fef2f2; font-family: sans-serif; margin-bottom: 20px;">
             <h3 style="color: #991b1b; margin-top: 0; border-bottom: 1px solid #fca5a5; padding-bottom: 10px;">
                 ⚡ CURE Concept Map: Radical Cleavage & Spin Contamination
