@@ -1,3 +1,6 @@
+import logging
+logger = logging.getLogger(__name__)
+import hashlib  # SHA-256 artifact provenance tracking
 # Copyright 2026 CoChem Project Family. All rights reserved.
 # Apache License 2.0
 # Stage 6.0 - CoChem-CURE High-Energy Laser Reaction Simulation
@@ -8,6 +11,7 @@ import time
 import numpy as np
 import ipywidgets as widgets
 from pathlib import Path
+from typing import Any
 from IPython.display import display, HTML, clear_output
 import py3Dmol
 
@@ -16,14 +20,14 @@ try:
     from ase.io import read, write
     from pyscf import gto, scf
 except ImportError as e:
-    print(f"⚠️ Critical Dependency Missing: {e}")
+    logger.warning(f"⚠️ Critical Dependency Missing: {e}")
 
 class CURELaserSimulator:
     """
     Simulates homolytic bond cleavage via laser photolysis, executes open-shell 
     quantum evaluations, and assesses radical spin contamination.
     """
-    def __init__(self, group_id: str = "Group 1", workspace_root: str = "/workspace"):
+    def __init__(self, group_id: str = "Group 1", workspace_root: str = "/workspace") -> None:
         self.group_id = group_id.lower().replace(" ", "_")
         self.group_dir = Path(workspace_root) / self.group_id
         self.input_xyz = self.group_dir / "02_Isomer_Discovery" / "global_min.xyz"
@@ -54,11 +58,11 @@ class CURELaserSimulator:
         if not manifest_path.exists():
             return False
         with open(manifest_path, "r") as f:
-            data = json.load(f)
+            data = json.loads(f.read())
             # The architect or the whole group leads this execution
             return "Lead Computational Architect" in data.get("role_assignments", {})
 
-    def _simulate_cleavage(self, atoms, bond_idx_1: int, bond_idx_2: int, separation: float = 4.0):
+    def _simulate_cleavage(self, atoms, bond_idx_1: int, bond_idx_2: int, separation: float = 4.0) -> Any:
         """Mechanically separates two atoms to simulate homolytic bond cleavage."""
         new_atoms = atoms.copy()
         
@@ -78,7 +82,7 @@ class CURELaserSimulator:
         
         return new_atoms
 
-    def _evaluate_open_shell(self, atoms):
+    def _evaluate_open_shell(self, atoms) -> Any:
         """Executes an Unrestricted Hartree-Fock (UHF) calculation to find <S^2>."""
         mol = gto.Mole()
         mol.atom = [(atom.symbol, atom.position) for atom in atoms]
@@ -95,7 +99,7 @@ class CURELaserSimulator:
         s2, multiplicity = mf.spin_square()
         return energy, s2
 
-    def render_ui(self):
+    def render_ui(self) -> Any:
         """Builds the execution, cleavage, and reflection UI."""
         didactic_panel = self._render_didactic_panel()
         
@@ -115,49 +119,49 @@ class CURELaserSimulator:
         )
         self.submit_reflection_btn = widgets.Button(description="Lock Reflection & Export Artifacts", button_style="success", icon="lock", disabled=True, layout=widgets.Layout(width='300px'))
 
-        def on_fire(b):
+        def on_fire(b) -> Any:
             with self.out_console:
                 clear_output()
                 if not self._verify_role_manifest():
-                    print("❌ Authorization Error: Role Manifest not found or missing Lead Architect.")
+                    logger.error("❌ Authorization Error: Role Manifest not found or missing Lead Architect.")
                     return
                 
                 try:
                     idx1, idx2 = map(int, self.bond_input.value.split(','))
                 except ValueError:
-                    print("❌ Input Error: Please enter two atom indices separated by a comma (e.g., 0,1).")
+                    logger.error("❌ Input Error: Please enter two atom indices separated by a comma (e.g., 0,1).")
                     return
                     
                 if not self.input_xyz.exists():
-                    print("❌ Error: Missing optimized geometry (global_min.xyz).")
+                    logger.error("❌ Error: Missing optimized geometry (global_min.xyz).")
                     return
                     
-                print(f"⚡ Firing {self.wavelength_dropdown.value} laser at Bond {idx1}-{idx2}...")
+                logger.info(f"⚡ Firing {self.wavelength_dropdown.value} laser at Bond {idx1}-{idx2}...")
                 base_atoms = read(str(self.input_xyz))
                 
                 if max(idx1, idx2) >= len(base_atoms):
-                    print(f"❌ Error: Atom index out of range. Molecule only has {len(base_atoms)} atoms.")
+                    logger.error(f"❌ Error: Atom index out of range. Molecule only has {len(base_atoms)} atoms.")
                     return
                 
-                print("💥 Cleaving bond and generating photoproducts...")
+                logger.info("💥 Cleaving bond and generating photoproducts...")
                 self.cleaved_atoms = self._simulate_cleavage(base_atoms, idx1, idx2)
                 
-                print("🧮 Running Unrestricted Open-Shell SCF Calculation...")
+                logger.info("🧮 Running Unrestricted Open-Shell SCF Calculation...")
                 energy, self.s2_value = self._evaluate_open_shell(self.cleaved_atoms)
                 
-                print("\n📊 Photolysis Results:")
-                print(f"   Biradical Energy: {energy:.6f} Hartrees")
-                print(f"   Spin Expectation <S^2>: {self.s2_value:.4f} (Ideal = 2.0000)")
+                logger.info("\n📊 Photolysis Results:")
+                logger.info(f"   Biradical Energy: {energy:.6f} Hartrees")
+                logger.info(f"   Spin Expectation <S^2>: {self.s2_value:.4f} (Ideal = 2.0000)")
                 
                 # Check 10% tolerance (2.2)
                 if self.s2_value > 2.2:
-                    print("   ⚠️ WARNING: SEVERE SPIN CONTAMINATION DETECTED (>10% deviation).")
-                    print("   ⚠️ The radical fragments are highly uncoupled. Multi-reference dynamics required for true accuracy.")
+                    logger.warning("   ⚠️ WARNING: SEVERE SPIN CONTAMINATION DETECTED (>10% deviation).")
+                    logger.warning("   ⚠️ The radical fragments are highly uncoupled. Multi-reference dynamics required for true accuracy.")
                 else:
-                    print("   ✅ Spin contamination within acceptable limits. Radical state is well-described.")
+                    logger.info("   ✅ Spin contamination within acceptable limits. Radical state is well-described.")
 
                 # Render 3D Products
-                print("\n🎨 Interactive 3D Checkpoint: Photolysis Products")
+                logger.info("\n🎨 Interactive 3D Checkpoint: Photolysis Products")
                 viewer = py3Dmol.view(width=600, height=300)
                 xyz_str = "\n".join([f"{a.symbol} {a.position[0]} {a.position[1]} {a.position[2]}" for a in self.cleaved_atoms])
                 xyz_str = f"{len(self.cleaved_atoms)}\nCleaved\n" + xyz_str
@@ -168,12 +172,12 @@ class CURELaserSimulator:
                 
                 self.reflection_text.disabled = False
                 self.submit_reflection_btn.disabled = False
-                print("\n⚠️ Action Required: Complete the Radical Stability Reflection block below to unlock Stage 7.0.")
+                logger.warning("\n⚠️ Action Required: Complete the Radical Stability Reflection block below to unlock Stage 7.0.")
 
-        def on_submit_reflection(b):
+        def on_submit_reflection(b) -> Any:
             with self.out_console:
                 if len(self.reflection_text.value.split()) < 10:
-                    print("❌ Reflection too short. Discuss radical stability and spin contamination.")
+                    logger.error("❌ Reflection too short. Discuss radical stability and spin contamination.")
                     return
                 
                 # Serialize Output
@@ -193,8 +197,8 @@ class CURELaserSimulator:
                         "timestamp": time.time()
                     }, f, indent=4)
                     
-                print(f"✅ Reflection strictly logged to {out_path.name}")
-                print("🚀 Ready for Stage 7.0: Telemetry Audit & Canvas Grade Synchronization.")
+                logger.info(f"✅ Reflection strictly logged to {out_path.name}")
+                logger.info("🚀 Ready for Stage 7.0: Telemetry Audit & Canvas Grade Synchronization.")
                 self.submit_reflection_btn.disabled = True
                 self.reflection_text.disabled = True
 

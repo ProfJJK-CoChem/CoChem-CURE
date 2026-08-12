@@ -1,3 +1,5 @@
+import logging
+logger = logging.getLogger(__name__)
 # cochem_canvas_target: cochem_cure_config.py
 """
 Configuration module for CoChem-CURE.
@@ -7,13 +9,14 @@ Handles all configuration settings for the CURE system.
 import json
 import os
 from pathlib import Path
+from typing import Any
 
 class CUREConfig:
     """
     Configuration class for CoChem-CURE system.
     """
     
-    def __init__(self, config_file: str = "cochem_cure_config.json"):
+    def __init__(self, config_file: str = "cochem_cure_config.json") -> None:
         """Initialize configuration."""
         self.config_file = config_file
         self.config = self._load_config()
@@ -30,12 +33,12 @@ class CUREConfig:
         """Load configuration from file."""
         try:
             with open(self.config_file, 'r') as f:
-                return json.load(f)
+                return json.loads(f.read())
         except FileNotFoundError:
             # Return default configuration
             return self._get_default_config()
         except json.JSONDecodeError as e:
-            print(f"❌ Error loading config: {e}")
+            logger.error(f"❌ Error loading config: {e}")
             return self._get_default_config()
             
     def _get_default_config(self) -> dict:
@@ -66,21 +69,21 @@ class CUREConfig:
             }
         }
         
-    def get(self, key: str, default=None):
+    def get(self, key: str, default=None) -> Any:
         """Get configuration value by key."""
         return self.config.get(key, default)
         
-    def set(self, key: str, value):
+    def set(self, key: str, value) -> Any:
         """Set configuration value."""
         self.config[key] = value
         self._save_config()
         
-    def _save_config(self):
+    def _save_config(self) -> Any:
         """Save current configuration to file."""
         with open(self.config_file, 'w') as f:
             json.dump(self.config, f, indent=2)
             
-    def update_from_dict(self, updates: dict):
+    def update_from_dict(self, updates: dict) -> Any:
         """Update configuration from dictionary."""
         self.config.update(updates)
         self._save_config()
@@ -89,12 +92,12 @@ def get_cure_config(config_file: str = "cochem_cure_config.json") -> CUREConfig:
     """Helper method for downstream modules to fetch the active CURE config."""
     return CUREConfig(config_file)
 
-def main():
+def main() -> Any:
     """Main entry point for configuration module."""
-    print("Initializing CoChem-CURE Configuration")
+    logger.info("Initializing CoChem-CURE Configuration")
     
     config = CUREConfig()
-    print("Current configuration:", config.config)
+    logger.info("Current configuration:", config.config)
 
 if __name__ == "__main__":
     main()

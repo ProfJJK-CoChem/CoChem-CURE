@@ -1,3 +1,5 @@
+import logging
+logger = logging.getLogger(__name__)
 # Copyright 2026 CoChem Project Family. All rights reserved.
 # Apache License 2.0
 # Stage 2.0 - CoChem-CURE Integrity & Telemetry Reporter (Suggestion 24)
@@ -11,20 +13,29 @@ class CUREReporter:
     Aggregates AST evasion flags, git collusion alerts, peer evaluation matrices,
     and ICI metrics into instructor dashboard reports.
     """
-    def __init__(self, group_id: str = "Group 1"):
+    def __init__(self, group_id: str = "Group 1") -> None:
         self.group_id = group_id
 
     def generate_dashboard_report(
         self,
-        ast_audit_results: Dict[str, Any],
-        git_collusion_results: Dict[str, Any],
-        ici_results: Dict[str, Any],
-        lab_verifier_results: Dict[str, Any],
-        output_dir: Union[str, Path]
+        ast_audit_results: dict = None,
+        git_collusion_results: dict = None,
+        ici_results: dict = None,
+        lab_verifier_results: Dict[str, Any] = None,
+        output_dir: Union[str, Path] = "."
     ) -> Dict[str, Path]:
         """
         Combines audit findings into JSON and HTML instructor reports.
         """
+        if ast_audit_results is None:
+            ast_audit_results = {}
+        if git_collusion_results is None:
+            git_collusion_results = {}
+        if ici_results is None:
+            ici_results = {}
+        if lab_verifier_results is None:
+            lab_verifier_results = {}
+
         out_dir = Path(output_dir)
         out_dir.mkdir(parents=True, exist_ok=True)
 

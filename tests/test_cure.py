@@ -1,3 +1,5 @@
+import logging
+logger = logging.getLogger(__name__)
 import os
 import json
 import pytest
@@ -8,12 +10,12 @@ from cochem_cure_eval import CURETelemetryAuditor
 from cochem_cure_spec import CUREMicrowavePredictor
 from cochem_cure_config import get_cure_config
 
-def test_cure_orchestrator_init():
+def test_cure_orchestrator_init() -> None:
     orchestrator = CUREOrchestrator()
     orchestrator.initialize()
     assert orchestrator.is_initialized is True
 
-def test_cure_orchestrator_analysis(tmp_path):
+def test_cure_orchestrator_analysis(tmp_path) -> None:
     orchestrator = CUREOrchestrator()
     orchestrator.initialize()
     target_repo = tmp_path / "Student_Group_1"
@@ -23,20 +25,20 @@ def test_cure_orchestrator_analysis(tmp_path):
     assert res["status"] == "COMPLETED"
     assert "stages_completed" in res
 
-def test_cure_orchestrator_report(tmp_path):
+def test_cure_orchestrator_report(tmp_path) -> None:
     orchestrator = CUREOrchestrator()
     orchestrator.initialize()
     rep_file = orchestrator.generate_report(str(tmp_path))
     assert Path(rep_file).exists()
 
-def test_cure_telemetry_auditor(tmp_path):
+def test_cure_telemetry_auditor(tmp_path) -> None:
     auditor = CURETelemetryAuditor(group_id="Group 1", workspace_root=str(tmp_path))
     auditor._parse_git_history()
     auditor._analyze_ast_complexity()
     auditor._calculate_ici()
     assert len(auditor.telemetry_data) > 0
 
-def test_cure_microwave_predictor(tmp_path):
+def test_cure_microwave_predictor(tmp_path) -> None:
     group_dir = tmp_path / "group_1"
     iso_dir = group_dir / "02_Isomer_Discovery"
     iso_dir.mkdir(parents=True)
@@ -49,7 +51,7 @@ def test_cure_microwave_predictor(tmp_path):
     predictor = CUREMicrowavePredictor(group_id="Group 1", workspace_root=str(tmp_path))
     assert predictor.input_xyz.exists()
 
-def test_cure_ast_auditor():
+def test_cure_ast_auditor() -> None:
     from cochem_cure_ast_auditor import audit_source
     clean_code = "import pyscf\nfrom pyscf import gto\nmol = gto.Mole()\n"
     evasive_code = "import pyscf\neval('print(123)')\n"
@@ -62,7 +64,7 @@ def test_cure_ast_auditor():
     assert evasive_res["is_evasive"] is True
     assert len(evasive_res["flags"]) > 0
 
-def test_cure_git_parser_and_ici(tmp_path):
+def test_cure_git_parser_and_ici(tmp_path) -> None:
     from cochem_cure_git_parser import GitCollusionParser
     from cochem_cure_ici import ICICalculator
     
@@ -80,14 +82,14 @@ def test_cure_git_parser_and_ici(tmp_path):
     csv_path = ici_calc.export_ici_report(scores, tmp_path)
     assert csv_path.exists()
 
-def test_cure_photolysis():
+def test_cure_photolysis() -> None:
     from cochem_cure_photolysis import PhotolysisSimulator
     sim = PhotolysisSimulator()
     res = sim.evaluate_radical_spin(None)
     assert "s2_value" in res
     assert "spin_contamination_warning" in res
 
-def test_cure_group_manager_and_verifier(tmp_path):
+def test_cure_group_manager_and_verifier(tmp_path) -> None:
     from cochem_cure_group_manager import CUREGroupManager
     from cochem_cure_lab_verifier import LabSubmissionVerifier
 
@@ -105,4 +107,18 @@ def test_cure_group_manager_and_verifier(tmp_path):
     sub_file.write_text(json.dumps(payload))
     v_res = verifier.verify_submission(sub_file)
     assert v_res["is_valid"] is True
+
+def test_cure_reporter(tmp_path) -> None:
+    from cochem_cure_reporter import CUREReporter
+    reporter = CUREReporter(group_id="Group Test")
+    report_paths = reporter.generate_dashboard_report(
+        ast_audit_results={"is_evasive": False},
+        git_collusion_results={"collusion_flags": []},
+        ici_results={},
+        lab_verifier_results={"is_valid": True},
+        output_dir=tmp_path
+    )
+    assert report_paths["json"].exists()
+    assert report_paths["html"].exists()
+
 

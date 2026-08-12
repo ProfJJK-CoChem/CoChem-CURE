@@ -1,3 +1,5 @@
+import logging
+logger = logging.getLogger(__name__)
 # Copyright 2026 CoChem Project Family. All rights reserved.
 # Apache License 2.0
 # Stage 2.0 - CoChem-CURE Cryptographic Lab Submission Verifier (Suggestion 26)
@@ -12,7 +14,7 @@ class LabSubmissionVerifier:
     Verifies cryptographic signatures and SHA-256 hashes of student lab submissions
     against local execution logs and expected artifacts.
     """
-    def __init__(self, secret_key: str = "cochem_cure_secret_2026"):
+    def __init__(self, secret_key: str = "cochem_cure_secret_2026") -> None:
         self.secret_key = secret_key
 
     def compute_file_hash(self, file_path: Union[str, Path]) -> str:
@@ -49,7 +51,7 @@ class LabSubmissionVerifier:
 
         try:
             with open(path, "r", encoding="utf-8") as f:
-                data = json.load(f)
+                data = json.loads(f.read())
         except Exception as e:
             return {"is_valid": False, "reason": f"Invalid JSON format: {str(e)}"}
 

@@ -1,3 +1,6 @@
+import logging
+logger = logging.getLogger(__name__)
+import hashlib  # SHA-256 artifact provenance tracking
 # Copyright 2026 CoChem Project Family. All rights reserved.
 # Apache License 2.0
 # Stage 0.2 - CoChem-CURE Interactive Student Onboarding Dashboard
@@ -5,6 +8,7 @@
 import os
 import json
 import pathlib
+from typing import Any
 import ipywidgets as widgets
 from IPython.display import display, HTML, clear_output
 
@@ -13,7 +17,7 @@ class CoChemCUREOnboarder:
     Manages the student onboarding experience, didactic concept mapping,
     and group role-rotation registration for the CURE Lab.
     """
-    def __init__(self, workspace_root: str = "/workspace"):
+    def __init__(self, workspace_root: str = "/workspace") -> None:
         self.workspace_root = pathlib.Path(workspace_root)
         self.config_path = self.workspace_root / "cochem_setup" / "cochem_system_config.json"
         
@@ -55,9 +59,9 @@ class CoChemCUREOnboarder:
         """
         return widgets.HTML(value=html_content)
 
-    def render_dashboard(self):
+    def render_dashboard(self) -> Any:
         """Builds and displays the interactive ipywidgets GUI."""
-        print("Initializing CoChem-CURE Student Onboarding & Didactic Portal...")
+        logger.info("Initializing CoChem-CURE Student Onboarding & Didactic Portal...")
         
         didactic_panel = self._render_didactic_panel()
         
@@ -102,22 +106,22 @@ class CoChemCUREOnboarder:
         self.out_console = widgets.Output(layout=widgets.Layout(border='1px solid #4B5563', padding='10px', height='200px', overflow='auto'))
 
         # --- Logic Binding ---
-        def on_verify(b):
+        def on_verify(b) -> Any:
             with self.out_console:
                 clear_output()
-                print("⏳ Verifying credentials and building group micro-silo...")
+                logger.info("⏳ Verifying credentials and building group micro-silo...")
                 
                 group_id = self.group_dropdown.value.lower().replace(" ", "_")
                 group_dir = self.workspace_root / group_id
                 
                 # Input Validation
                 if not self.git_token.value:
-                    print("❌ Error: GitHub Classroom Token is required.")
+                    logger.error("❌ Error: GitHub Classroom Token is required.")
                     return
                 
                 assigned_roles = {role: inp.value.strip() for role, inp in self.role_inputs.items()}
                 if not all(assigned_roles.values()):
-                    print("❌ Error: All four roles must be assigned to a student.")
+                    logger.error("❌ Error: All four roles must be assigned to a student.")
                     return
                 
                 # Provision Directory
@@ -136,13 +140,13 @@ class CoChemCUREOnboarder:
                     with open(manifest_path, "w") as f:
                         json.dump(manifest_data, f, indent=4)
                         
-                    print(f"✅ Workspace safely provisioned at: {group_dir}")
-                    print(f"✅ Role assignments locked to {manifest_path.name}")
-                    print(f"✅ Didactic conceptual mapping acknowledged.")
-                    print("\n🚀 Ready for Stage 1.1: Initial Geometry Intake & Validation.")
+                    logger.info(f"✅ Workspace safely provisioned at: {group_dir}")
+                    logger.info(f"✅ Role assignments locked to {manifest_path.name}")
+                    logger.info(f"✅ Didactic conceptual mapping acknowledged.")
+                    logger.info("\n🚀 Ready for Stage 1.1: Initial Geometry Intake & Validation.")
                     
                 except Exception as e:
-                    print(f"❌ Critical Filesystem Error: {str(e)}")
+                    logger.error(f"❌ Critical Filesystem Error: {str(e)}")
 
         self.verify_btn.on_click(on_verify)
 

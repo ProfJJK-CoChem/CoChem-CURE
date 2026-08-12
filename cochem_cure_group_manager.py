@@ -1,3 +1,5 @@
+import logging
+logger = logging.getLogger(__name__)
 # Copyright 2026 CoChem Project Family. All rights reserved.
 # Apache License 2.0
 # Stage 2.0 - CoChem-CURE Group Workspace Manager & Manifest Validator (Suggestion 25)
@@ -19,7 +21,7 @@ class CUREGroupManager:
     Manages group project workspaces and validates group_manifest.json mapping
     student GitHub handles to project roles and micro-silos.
     """
-    def __init__(self, group_id: str = "Group 1", group_dir: Optional[Union[str, Path]] = None):
+    def __init__(self, group_id: str = "Group 1", group_dir: Optional[Union[str, Path]] = None) -> None:
         self.group_id = group_id
         self.group_dir = Path(group_dir) if group_dir else Path(f"/workspace/{group_id}")
 
@@ -62,7 +64,7 @@ class CUREGroupManager:
 
         try:
             with open(path, "r", encoding="utf-8") as f:
-                data = json.load(f)
+                data = json.loads(f.read())
         except Exception as e:
             return {"is_valid": False, "errors": [f"JSON parse error: {str(e)}"]}
 

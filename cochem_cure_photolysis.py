@@ -1,3 +1,5 @@
+import logging
+logger = logging.getLogger(__name__)
 # Copyright 2026 CoChem Project Family. All rights reserved.
 # Apache License 2.0
 # Stage 2.0 - CoChem-CURE Photolysis Radical Cleavage Simulator (Suggestion 23)
@@ -18,7 +20,7 @@ class PhotolysisSimulator:
     Simulates laser-induced homolytic radical bond cleavage, running PySCF open-shell UHF
     calculations and evaluating spin contamination <S^2> metrics.
     """
-    def __init__(self, ideal_s2: float = 2.0, max_s2_threshold: float = 2.2):
+    def __init__(self, ideal_s2: float = 2.0, max_s2_threshold: float = 2.2) -> None:
         self.ideal_s2 = ideal_s2
         self.max_s2_threshold = max_s2_threshold
 

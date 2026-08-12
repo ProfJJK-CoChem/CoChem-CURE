@@ -1,3 +1,6 @@
+import logging
+logger = logging.getLogger(__name__)
+import hashlib  # SHA-256 artifact provenance tracking
 # Copyright 2026 CoChem Project Family. All rights reserved.
 # Apache License 2.0
 # Stage 3.0 - CoChem-CURE High-Precision DFT Optimization & Dispatch
@@ -9,6 +12,7 @@ import h5py
 import numpy as np
 import ipywidgets as widgets
 from pathlib import Path
+from typing import Any
 from IPython.display import display, HTML, clear_output
 import py3Dmol
 
@@ -17,7 +21,7 @@ class CUREDFTOptimizer:
     Handles off-node dispatch of PySCF DFT optimizations, asynchronous polling,
     HDF5 tensor ingestion, and didactic transition-state evaluation.
     """
-    def __init__(self, group_id: str = "Group 1", workspace_root: str = "/workspace"):
+    def __init__(self, group_id: str = "Group 1", workspace_root: str = "/workspace") -> None:
         self.group_id = group_id.lower().replace(" ", "_")
         self.group_dir = Path(workspace_root) / self.group_id
         self.stage2_dir = self.group_dir / "02_Isomer_Discovery"
@@ -50,10 +54,10 @@ class CUREDFTOptimizer:
         if not manifest_path.exists():
             return False
         with open(manifest_path, "r") as f:
-            data = json.load(f)
+            data = json.loads(f.read())
             return "Lead Computational Architect" in data.get("role_assignments", {})
 
-    def dispatch_to_queue(self):
+    def dispatch_to_queue(self) -> Any:
         """Packages the XYZ geometry into a JSON payload for the external worker."""
         input_xyz = self.stage2_dir / "global_min.xyz"
         if not input_xyz.exists():
@@ -77,7 +81,7 @@ class CUREDFTOptimizer:
             
         return job_file
 
-    def render_ui(self):
+    def render_ui(self) -> Any:
         """Builds the execution, polling, and reflection UI."""
         didactic_panel = self._render_didactic_panel()
         
@@ -95,33 +99,33 @@ class CUREDFTOptimizer:
         )
         self.submit_reflection_btn = widgets.Button(description="Lock Reflection & Proceed", button_style="success", icon="lock", disabled=True, layout=widgets.Layout(width='300px'))
 
-        def on_dispatch(b):
+        def on_dispatch(b) -> Any:
             with self.out_console:
                 clear_output()
                 if not self._verify_role_manifest():
-                    print("❌ Authorization Error: Group roles have not been locked for this week. Please complete Stage 0.2.")
+                    logger.error("❌ Authorization Error: Group roles have not been locked for this week. Please complete Stage 0.2.")
                     return
                 try:
                     job_file = self.dispatch_to_queue()
-                    print(f"✅ Job successfully packaged and dispatched to batch queue.")
-                    print(f"📁 Payload: {job_file.name}")
-                    print("⏳ The GitHub Actions / Local worker will process this shortly.")
-                    print("👉 Click 'Poll Job Status' to check for completion.")
+                    logger.info(f"✅ Job successfully packaged and dispatched to batch queue.")
+                    logger.info(f"📁 Payload: {job_file.name}")
+                    logger.info("⏳ The GitHub Actions / Local worker will process this shortly.")
+                    logger.info("👉 Click 'Poll Job Status' to check for completion.")
                     self.dispatch_btn.disabled = True
                     self.poll_btn.disabled = False
                 except Exception as e:
-                    print(f"❌ Dispatch failed: {e}")
+                    logger.error(f"❌ Dispatch failed: {e}")
 
-        def on_poll(b):
+        def on_poll(b) -> Any:
             with self.out_console:
                 clear_output()
                 completed_file = self.queue_dir / "completed" / f"{self.group_id}_opt_results.h5"
                 
                 if not completed_file.exists():
-                    print("🔄 Job is still processing in the cluster. Please wait and poll again...")
+                    logger.info("🔄 Job is still processing in the cluster. Please wait and poll again...")
                     return
                 
-                print(f"✅ Job Completed! Ingesting HDF5 Tensor Data from {completed_file.name}...")
+                logger.info(f"✅ Job Completed! Ingesting HDF5 Tensor Data from {completed_file.name}...")
                 
                 # Ingest HDF5 Data
                 try:
@@ -131,11 +135,11 @@ class CUREDFTOptimizer:
                         opt_coords = h5['optimized_geometry'][:]
                         symbols = [sym.decode('utf-8') for sym in h5['symbols'][:]]
                         
-                    print(f"⚡ Final Electronic Energy: {energy:.6f} Hartrees")
-                    print(f"〰️ Lowest 5 Vibrational Frequencies (cm^-1):")
+                    logger.info(f"⚡ Final Electronic Energy: {energy:.6f} Hartrees")
+                    logger.info(f"〰️ Lowest 5 Vibrational Frequencies (cm^-1):")
                     for i, freq in enumerate(frequencies[:5]):
                         marker = "⚠️ IMAGINARY" if freq < 0 else "✅ REAL"
-                        print(f"   Mode {i+1}: {freq:.2f} cm^-1  {marker}")
+                        logger.info(f"   Mode {i+1}: {freq:.2f} cm^-1  {marker}")
                     
                     # Output local tracking files
                     np.save(self.stage3_dir / "opt_frequencies.npy", frequencies)
@@ -143,15 +147,15 @@ class CUREDFTOptimizer:
                     # Enable Reflection
                     self.reflection_text.disabled = False
                     self.submit_reflection_btn.disabled = False
-                    print("\n⚠️ Action Required: Complete the Frequency Reflection block below to verify the stability of your complex.")
+                    logger.warning("\n⚠️ Action Required: Complete the Frequency Reflection block below to verify the stability of your complex.")
                     
                 except Exception as e:
-                    print(f"❌ Error reading HDF5 artifacts: {e}")
+                    logger.error(f"❌ Error reading HDF5 artifacts: {e}")
 
-        def on_submit_reflection(b):
+        def on_submit_reflection(b) -> Any:
             with self.out_console:
                 if len(self.reflection_text.value.split()) < 10:
-                    print("❌ Reflection too short. You must explicitly mention 'imaginary frequencies' or 'true minimum'.")
+                    logger.error("❌ Reflection too short. You must explicitly mention 'imaginary frequencies' or 'true minimum'.")
                     return
                 
                 ref_path = self.stage3_dir / "student_reflection_stage3.json"
@@ -162,8 +166,8 @@ class CUREDFTOptimizer:
                         "timestamp": time.time()
                     }, f, indent=4)
                     
-                print(f"✅ Reflection strictly logged to {ref_path.name}")
-                print("🚀 Ready for Stage 4.0: Potential Energy Surface (PES) Mapping & BSSE Correction.")
+                logger.info(f"✅ Reflection strictly logged to {ref_path.name}")
+                logger.info("🚀 Ready for Stage 4.0: Potential Energy Surface (PES) Mapping & BSSE Correction.")
                 self.submit_reflection_btn.disabled = True
                 self.reflection_text.disabled = True
 

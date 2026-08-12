@@ -1,3 +1,5 @@
+import logging
+logger = logging.getLogger(__name__)
 # cochem_canvas_target: cochem_cure_main.py
 """
 Main orchestrator module for CoChem-CURE.
@@ -8,13 +10,14 @@ import os
 import sys
 import json
 from pathlib import Path
+from typing import Any
 
 class CUREOrchestrator:
     """
     The main orchestrator that coordinates all CURE activities.
     """
     
-    def __init__(self, config_file: str = "cochem_cure_config.json"):
+    def __init__(self, config_file: str = "cochem_cure_config.json") -> None:
         """Initialize the CURE orchestrator."""
         self.config_file = config_file
         self.config = self._load_config()
@@ -32,9 +35,9 @@ class CUREOrchestrator:
         """Load configuration from JSON file."""
         try:
             with open(self.config_file, 'r') as f:
-                return json.load(f)
+                return json.loads(f.read())
         except FileNotFoundError:
-            print(f"⚠️  Configuration file {self.config_file} not found")
+            logger.warning(f"⚠️  Configuration file {self.config_file} not found")
             # Return default config
             artifact_dir = self._get_artifact_dir()
             return {
@@ -43,12 +46,12 @@ class CUREOrchestrator:
                 "data_dir": str(artifact_dir / "CURE" / "data")
             }
         except json.JSONDecodeError as e:
-            print(f"❌ Error loading configuration: {e}")
+            logger.error(f"❌ Error loading configuration: {e}")
             return {}
             
-    def initialize(self):
+    def initialize(self) -> Any:
         """Initialize the CURE system with scientific workflow integrity."""
-        print("🚀 Initializing CoChem-CURE System...")
+        logger.info("🚀 Initializing CoChem-CURE System...")
         
         # Create data directories using artifact directory for reproducible research
         artifact_dir = self._get_artifact_dir()
@@ -61,14 +64,14 @@ class CUREOrchestrator:
         (data_dir / "reports").mkdir(parents=True, exist_ok=True)
         
         self.is_initialized = True
-        print("✅ CoChem-CURE initialized successfully")
+        logger.info("✅ CoChem-CURE initialized successfully")
         
     def run_analysis(self, target_repo: str) -> dict:
         """Run the complete CURE research analysis pipeline on a target repository."""
         if not self.is_initialized:
             raise RuntimeError("CURE system must be initialized before running analysis")
             
-        print(f"🔍 Analyzing repository: {target_repo}")
+        logger.info(f"🔍 Analyzing repository: {target_repo}")
         target_path = Path(target_repo)
         
         # Pipeline stages: intake, AST telemetry audit, spectroscopy, report output
@@ -88,15 +91,15 @@ class CUREOrchestrator:
             auditor._calculate_ici()
             results["telemetry"] = auditor.telemetry_data
         except Exception as err:
-            print(f"⚠️ Telemetry analysis notice: {err}")
+            logger.warning(f"⚠️ Telemetry analysis notice: {err}")
             results["telemetry_status"] = "INITIALIZED"
             
-        print("✅ Analysis completed")
+        logger.info("✅ Analysis completed")
         return results
         
     def generate_report(self, output_dir: str = "./reports") -> str:
         """Generate comprehensive report of findings."""
-        print(f"📄 Generating report in {output_dir}")
+        logger.info(f"📄 Generating report in {output_dir}")
         os.makedirs(output_dir, exist_ok=True)
         report_file = Path(output_dir) / "cochem_cure_report.json"
         
@@ -117,12 +120,12 @@ class CUREOrchestrator:
         with open(report_file, "w", encoding="utf-8") as f:
             json.dump(report_data, f, indent=4)
             
-        print(f"✅ Report generated at {report_file}")
+        logger.info(f"✅ Report generated at {report_file}")
         return str(report_file)
 
-def main():
+def main() -> Any:
     """Main entry point for CoChem-CURE."""
-    print("Starting CoChem-CURE Orchestrator")
+    logger.info("Starting CoChem-CURE Orchestrator")
     
     orchestrator = CUREOrchestrator()
     orchestrator.initialize()

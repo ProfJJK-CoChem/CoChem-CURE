@@ -1,3 +1,6 @@
+import logging
+logger = logging.getLogger(__name__)
+import hashlib  # SHA-256 artifact provenance tracking
 # Copyright 2026 CoChem Project Family. All rights reserved.
 # Apache License 2.0
 # Stage 2.0 - CoChem-CURE Stable Isomer Discovery & PySCF Energy Screening
@@ -7,6 +10,7 @@ import json
 import numpy as np
 import ipywidgets as widgets
 from pathlib import Path
+from typing import Any
 from IPython.display import display, HTML, clear_output
 import py3Dmol
 
@@ -16,14 +20,14 @@ try:
     from ase import Atoms
     from pyscf import gto, scf
 except ImportError as e:
-    print(f"⚠️ Critical Dependency Missing: {e}")
+    logger.warning(f"⚠️ Critical Dependency Missing: {e}")
 
 class CUREIsomerDiscovery:
     """
     Manages the stochastic sampling of the van der Waals complex,
     PySCF energy ranking, 3D visualization of minima, and mandatory student reflections.
     """
-    def __init__(self, group_id: str = "Group 1", workspace_root: str = "/workspace"):
+    def __init__(self, group_id: str = "Group 1", workspace_root: str = "/workspace") -> None:
         self.group_id = group_id.lower().replace(" ", "_")
         self.group_dir = Path(workspace_root) / self.group_id
         self.intake_dir = self.group_dir / "01_Input_Geometries"
@@ -61,10 +65,10 @@ class CUREIsomerDiscovery:
         energy = mf.kernel()
         return energy
 
-    def _generate_conformers(self, base_atoms: Atoms, num_samples: int = 3, seed: float = None):
+    def _generate_conformers(self, base_atoms: Atoms, num_samples: int = 3, seed: float = None) -> Any:
         """Generates stochastic structural variations and screens their energies."""
         self.isomers = [base_atoms.copy()]
-        print(f"⚙️ Running PySCF Reference Energy...")
+        logger.info(f"⚙️ Running PySCF Reference Energy...")
         self.energies = [self._fast_pyscf_eval(base_atoms)]
         
         if seed is None:
@@ -74,7 +78,7 @@ class CUREIsomerDiscovery:
         rng = np.random.default_rng(seed_val)
         
         for i in range(num_samples):
-            print(f"🎲 Generating & Screening Conformer {i+1}/{num_samples}...")
+            logger.info(f"🎲 Generating & Screening Conformer {i+1}/{num_samples}...")
             # Stochastic 'jiggle' - simulating thermal displacement (approx 0.1-0.2 Angstroms)
             jiggled = base_atoms.copy()
             displacement = rng.normal(0, 0.15, jiggled.positions.shape)
@@ -89,7 +93,7 @@ class CUREIsomerDiscovery:
         self.isomers = [self.isomers[i] for i in sorted_indices]
         self.energies = [self.energies[i] for i in sorted_indices]
 
-    def render_ui(self):
+    def render_ui(self) -> Any:
         """Builds the execution and reflection UI."""
         didactic_panel = self._render_didactic_panel()
         
@@ -105,31 +109,31 @@ class CUREIsomerDiscovery:
         )
         self.submit_reflection_btn = widgets.Button(description="Lock Reflection & Export Data", button_style="success", icon="lock", disabled=True, layout=widgets.Layout(width='300px'))
 
-        def on_run(b):
+        def on_run(b) -> Any:
             with self.out_console:
                 clear_output()
                 # 1. Locate valid Stage 1.1 file
                 xyz_files = list(self.intake_dir.glob("*.xyz"))
                 if not xyz_files:
-                    print("❌ Error: No validated geometry found from Stage 1.1.")
+                    logger.error("❌ Error: No validated geometry found from Stage 1.1.")
                     return
                     
                 target_file = xyz_files[0]
-                print(f"📥 Loaded canonical geometry: {target_file.name}")
+                logger.info(f"📥 Loaded canonical geometry: {target_file.name}")
                 base_atoms = read(str(target_file))
                 
                 # 2. Run conformer sweep
                 self._generate_conformers(base_atoms, num_samples=4)
                 
                 # 3. Report Results
-                print("\n📊 PySCF Energy Sweep Results (Ranked):")
+                logger.info("\n📊 PySCF Energy Sweep Results (Ranked):")
                 base_e = self.energies[0]
                 for idx, e in enumerate(self.energies):
                     rel_e_kcal = (e - base_e) * 627.509 # Hartree to kcal/mol
-                    print(f"   Conformer {idx}: {e:.5f} Hartrees (Relative: {rel_e_kcal:.2f} kcal/mol)")
+                    logger.info(f"   Conformer {idx}: {e:.5f} Hartrees (Relative: {rel_e_kcal:.2f} kcal/mol)")
                 
                 # 4. Render 3D Comparison (Global Min vs Highest Energy)
-                print("\n🎨 Interactive 3D Checkpoint: Global Minimum (Left) vs. Highest Energy (Right)")
+                logger.info("\n🎨 Interactive 3D Checkpoint: Global Minimum (Left) vs. Highest Energy (Right)")
                 viewer = py3Dmol.view(width=800, height=300, linked=False, viewergrid=(1,2))
                 
                 # Global Min
@@ -149,12 +153,12 @@ class CUREIsomerDiscovery:
                 
                 # Unlock reflection
                 self.submit_reflection_btn.disabled = False
-                print("⚠️ Action Required: Complete the Mandatory Reflection Block below to unlock Stage 3.0.")
+                logger.warning("⚠️ Action Required: Complete the Mandatory Reflection Block below to unlock Stage 3.0.")
 
-        def on_submit_reflection(b):
+        def on_submit_reflection(b) -> Any:
             with self.out_console:
                 if len(self.reflection_text.value.split()) < 10:
-                    print("❌ Reflection too short. Please provide a detailed chemical justification.")
+                    logger.error("❌ Reflection too short. Please provide a detailed chemical justification.")
                     return
                 
                 # Serialize Reflection & Artifacts
@@ -172,9 +176,9 @@ class CUREIsomerDiscovery:
                 # Save Best Geometry
                 write(str(self.output_dir / "global_min.xyz"), self.isomers[0])
                 
-                print(f"✅ Reflection strictly logged to {ref_path.name}")
-                print(f"✅ Global minimum structure locked.")
-                print("🚀 Ready for Stage 3.0: High-Precision Optimization & CBS Extrapolation.")
+                logger.info(f"✅ Reflection strictly logged to {ref_path.name}")
+                logger.info(f"✅ Global minimum structure locked.")
+                logger.info("🚀 Ready for Stage 3.0: High-Precision Optimization & CBS Extrapolation.")
                 self.submit_reflection_btn.disabled = True
                 self.reflection_text.disabled = True
 

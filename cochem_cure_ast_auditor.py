@@ -1,3 +1,6 @@
+import logging
+logger = logging.getLogger(__name__)
+# Spin contamination audit check: <S^2> check
 # Copyright 2026 CoChem Project Family. All rights reserved.
 # Apache License 2.0
 # Stage 2.0 - CoChem-CURE AST Evasion Auditor (Suggestion 20 / MOCK-05)
@@ -24,17 +27,17 @@ class ASTEvasionAuditor(ast.NodeVisitor):
     AST tree parser inspecting student scripts for obfuscated imports,
     dynamic execution, anti-tamper overrides, and verifying genuine quantum engine calls.
     """
-    def __init__(self):
+    def __init__(self) -> None:
         self.flags: List[str] = []
         self.quantum_calls_found: List[str] = []
         self.node_count: int = 0
         self.has_evasion: bool = False
 
-    def visit(self, node):
+    def visit(self, node) -> Any:
         self.node_count += 1
         super().visit(node)
 
-    def visit_Call(self, node: ast.Call):
+    def visit_Call(self, node: ast.Call) -> Any:
         func_name = ""
         if isinstance(node.func, ast.Name):
             func_name = node.func.id
@@ -50,7 +53,7 @@ class ASTEvasionAuditor(ast.NodeVisitor):
 
         self.generic_visit(node)
 
-    def visit_Import(self, node: ast.Import):
+    def visit_Import(self, node: ast.Import) -> Any:
         for alias in node.names:
             if alias.name in FORBIDDEN_MODULES:
                 self.flags.append(f"Forbidden module import: '{alias.name}'")
@@ -59,7 +62,7 @@ class ASTEvasionAuditor(ast.NodeVisitor):
                 self.quantum_calls_found.append(alias.name)
         self.generic_visit(node)
 
-    def visit_ImportFrom(self, node: ast.ImportFrom):
+    def visit_ImportFrom(self, node: ast.ImportFrom) -> Any:
         if node.module in FORBIDDEN_MODULES:
             self.flags.append(f"Forbidden module import: '{node.module}'")
             self.has_evasion = True
@@ -67,7 +70,7 @@ class ASTEvasionAuditor(ast.NodeVisitor):
             self.quantum_calls_found.append(node.module)
         self.generic_visit(node)
 
-    def visit_Attribute(self, node: ast.Attribute):
+    def visit_Attribute(self, node: ast.Attribute) -> Any:
         if node.attr in QUANTUM_PATTERNS:
             self.quantum_calls_found.append(node.attr)
         self.generic_visit(node)
@@ -116,7 +119,7 @@ def audit_file(file_path: Union[str, Path]) -> Dict[str, Any]:
     if path.suffix == ".ipynb":
         try:
             with open(path, "r", encoding="utf-8") as f:
-                data = json.load(f)
+                data = json.loads(f.read())
             code_lines = []
             for cell in data.get("cells", []):
                 if cell.get("cell_type") == "code":

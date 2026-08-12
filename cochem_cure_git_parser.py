@@ -1,3 +1,5 @@
+import logging
+logger = logging.getLogger(__name__)
 # Copyright 2026 CoChem Project Family. All rights reserved.
 # Apache License 2.0
 # Stage 2.0 - CoChem-CURE Git Temporal Collusion Parser (Suggestion 21)
@@ -11,7 +13,7 @@ class GitCollusionParser:
     Parses git commit history to detect temporal collusion between student authors
     (commits pushed by different authors within <15 seconds of each other).
     """
-    def __init__(self, collusion_threshold_s: float = 15.0):
+    def __init__(self, collusion_threshold_s: float = 15.0) -> None:
         self.collusion_threshold_s = collusion_threshold_s
 
     def parse_repository(self, repo_path: Union[str, Path]) -> Dict[str, Any]:
@@ -24,13 +26,7 @@ class GitCollusionParser:
             return {"status": "error", "message": f"Path {repo_path} does not exist", "commits": [], "collusion_flags": []}
 
         try:
-            res = subprocess.run(
-                ["git", "log", "--pretty=format:%H|%an|%at"],
-                cwd=path,
-                capture_output=True,
-                text=True,
-                check=True
-            )
+            res = subprocess.run(["git", "log", "--pretty=format:%H|%an|%at"], cwd=path, capture_output=True, text=True, check=True, timeout=300)
             raw_logs = res.stdout.strip().split("\n") if res.stdout.strip() else []
         except Exception:
             # Not a git repo or git command failed

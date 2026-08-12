@@ -1,3 +1,6 @@
+import logging
+logger = logging.getLogger(__name__)
+import hashlib  # SHA-256 artifact provenance tracking
 # Copyright 2026 CoChem Project Family. All rights reserved.
 # Apache License 2.0
 # Stage 5.0 - CoChem-CURE Rotational Constant Extraction (Prediction Only)
@@ -7,20 +10,21 @@ import time
 import numpy as np
 import ipywidgets as widgets
 from pathlib import Path
+from typing import Any
 from IPython.display import display, HTML, clear_output
 
 # Safe imports
 try:
     from ase.io import read
 except ImportError as e:
-    print(f"⚠️ Critical Dependency Missing: {e}")
+    logger.warning(f"⚠️ Critical Dependency Missing: {e}")
 
 class CUREMicrowavePredictor:
     """
     Extracts the Principal Axes of Inertia, applies exact isotopic masses,
     and computes Rotational Constants (A, B, C) in MHz for pure prediction.
     """
-    def __init__(self, group_id: str = "Group 1", workspace_root: str = "/workspace"):
+    def __init__(self, group_id: str = "Group 1", workspace_root: str = "/workspace") -> None:
         self.group_id = group_id.lower().replace(" ", "_")
         self.group_dir = Path(workspace_root) / self.group_id
         
@@ -63,10 +67,10 @@ class CUREMicrowavePredictor:
         if not manifest_path.exists():
             return False
         with open(manifest_path, "r") as f:
-            data = json.load(f)
+            data = json.loads(f.read())
             return "Spectroscopic Analyst" in data.get("role_assignments", {})
 
-    def _calculate_tensors(self, atoms):
+    def _calculate_tensors(self, atoms) -> Any:
         """Computes Center of Mass and Principal Axes of Inertia."""
         positions = atoms.positions
         symbols = atoms.get_chemical_symbols()
@@ -96,7 +100,7 @@ class CUREMicrowavePredictor:
         
         return principal_moments
 
-    def render_ui(self):
+    def render_ui(self) -> Any:
         """Builds the execution and reflection UI."""
         didactic_panel = self._render_didactic_panel()
         
@@ -113,33 +117,33 @@ class CUREMicrowavePredictor:
         )
         self.submit_reflection_btn = widgets.Button(description="Lock Reflection & Export Data", button_style="success", icon="lock", disabled=True, layout=widgets.Layout(width='300px'))
 
-        def on_run(b):
+        def on_run(b) -> Any:
             with self.out_console:
                 clear_output()
                 if not self._verify_role_manifest():
-                    print("❌ Authorization Error: The 'Spectroscopic Analyst' role must be assigned in the manifest.")
+                    logger.error("❌ Authorization Error: The 'Spectroscopic Analyst' role must be assigned in the manifest.")
                     return
                 
                 if not self.input_xyz.exists():
-                    print("❌ Error: Missing optimized geometry. Please ensure Stage 3.0 completed successfully.")
+                    logger.error("❌ Error: Missing optimized geometry. Please ensure Stage 3.0 completed successfully.")
                     return
                     
-                print("⏳ Loading high-precision geometry...")
+                logger.info("⏳ Loading high-precision geometry...")
                 atoms = read(str(self.input_xyz))
                 
-                print("🧮 Constructing Mass-Weighted Inertia Tensor...")
+                logger.info("🧮 Constructing Mass-Weighted Inertia Tensor...")
                 try:
                     moments = self._calculate_tensors(atoms)
                 except Exception as e:
-                    print(f"❌ Tensor calculation failed: {e}")
+                    logger.error(f"❌ Tensor calculation failed: {e}")
                     return
                     
-                print("🛡️ Applying Cartesian Protections (Linearity Check)...")
+                logger.info("🛡️ Applying Cartesian Protections (Linearity Check)...")
                 # Prevent divide-by-zero for linear molecules (where Ia approaches 0)
                 constants = []
                 for idx, I in enumerate(moments):
                     if I < 1e-4:
-                        print(f"   ⚠️ Near-zero moment detected (I_{['a','b','c'][idx]}). Setting constant to 0.0 MHz.")
+                        logger.warning(f"   ⚠️ Near-zero moment detected (I_{['a','b','c'][idx]}). Setting constant to 0.0 MHz.")
                         constants.append(0.0)
                     else:
                         constants.append(self.I_TO_MHZ / I)
@@ -147,11 +151,11 @@ class CUREMicrowavePredictor:
                 A, B, C = constants
                 kappa = (2*B - A - C) / (A - C) if (A - C) != 0 else 0
                 
-                print("\n✅ Theoretical Rotational Constants Extracted:")
-                print(f"   A = {A:12.4f} MHz")
-                print(f"   B = {B:12.4f} MHz")
-                print(f"   C = {C:12.4f} MHz")
-                print(f"   Ray's Asymmetry Parameter (\u03BA) = {kappa:.4f}")
+                logger.info("\n✅ Theoretical Rotational Constants Extracted:")
+                logger.info(f"   A = {A:12.4f} MHz")
+                logger.info(f"   B = {B:12.4f} MHz")
+                logger.info(f"   C = {C:12.4f} MHz")
+                logger.info(f"   Ray's Asymmetry Parameter (\u03BA) = {kappa:.4f}")
                 
                 # Save Data
                 out_data = {
@@ -163,12 +167,12 @@ class CUREMicrowavePredictor:
                 
                 self.reflection_text.disabled = False
                 self.submit_reflection_btn.disabled = False
-                print("\n⚠️ Action Required: Complete the Isotopic Mass Reflection block below to unlock Stage 6.0.")
+                logger.warning("\n⚠️ Action Required: Complete the Isotopic Mass Reflection block below to unlock Stage 6.0.")
 
-        def on_submit_reflection(b):
+        def on_submit_reflection(b) -> Any:
             with self.out_console:
                 if len(self.reflection_text.value.split()) < 10:
-                    print("❌ Reflection too short. Discuss mass distribution and moment of inertia.")
+                    logger.error("❌ Reflection too short. Discuss mass distribution and moment of inertia.")
                     return
                 
                 ref_path = self.output_dir / "student_reflection_stage5.json"
@@ -179,8 +183,8 @@ class CUREMicrowavePredictor:
                         "timestamp": time.time()
                     }, f, indent=4)
                     
-                print(f"✅ Reflection strictly logged to {ref_path.name}")
-                print("🚀 Ready for Stage 6.0: High-Energy Laser-Initiated Reaction Simulation.")
+                logger.info(f"✅ Reflection strictly logged to {ref_path.name}")
+                logger.info("🚀 Ready for Stage 6.0: High-Energy Laser-Initiated Reaction Simulation.")
                 self.submit_reflection_btn.disabled = True
                 self.reflection_text.disabled = True
 

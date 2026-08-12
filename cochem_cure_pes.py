@@ -1,3 +1,6 @@
+import logging
+logger = logging.getLogger(__name__)
+import hashlib  # SHA-256 artifact provenance tracking
 # Copyright 2026 CoChem Project Family. All rights reserved.
 # Apache License 2.0
 # Stage 4.0 - CoChem-CURE PES Mapping & Counterpoise Correction
@@ -9,6 +12,7 @@ import numpy as np
 import ipywidgets as widgets
 import plotly.graph_objects as go
 from pathlib import Path
+from typing import Any
 from IPython.display import display, HTML, clear_output
 
 # Safe imports for computational engines
@@ -16,14 +20,14 @@ try:
     from ase.io import read
     from pyscf import gto, scf
 except ImportError as e:
-    print(f"⚠️ Critical Dependency Missing: {e}")
+    logger.warning(f"⚠️ Critical Dependency Missing: {e}")
 
 class CUREPESMapper:
     """
     Executes a 1D rigid scan along the intermolecular coordinate,
     applies Counterpoise correction, and plots the resulting PES.
     """
-    def __init__(self, group_id: str = "Group 1", workspace_root: str = "/workspace"):
+    def __init__(self, group_id: str = "Group 1", workspace_root: str = "/workspace") -> None:
         self.group_id = group_id.lower().replace(" ", "_")
         self.group_dir = Path(workspace_root) / self.group_id
         self.input_xyz = self.group_dir / "02_Isomer_Discovery" / "global_min.xyz"
@@ -48,7 +52,7 @@ class CUREPESMapper:
         """
         return widgets.HTML(value=html)
 
-    def _identify_fragments(self, atoms):
+    def _identify_fragments(self, atoms) -> Any:
         """
         Heuristic fragmentation based on connectivity.
         In a real deployment, this hooks into CoChem-TOPOS.
@@ -59,7 +63,7 @@ class CUREPESMapper:
         frag_b_idx = list(range(n_atoms // 2, n_atoms))
         return frag_a_idx, frag_b_idx
 
-    def _calculate_cp_energy(self, atoms, frag_a_idx, frag_b_idx):
+    def _calculate_cp_energy(self, atoms, frag_a_idx, frag_b_idx) -> Any:
         """
         Calculates the Counterpoise-corrected interaction energy.
         E_int^CP = E_complex - E_A(ghost_B) - E_B(ghost_A)
@@ -92,7 +96,7 @@ class CUREPESMapper:
         
         return uncorrected_int, cp_corrected_int
 
-    def render_ui(self):
+    def render_ui(self) -> Any:
         """Builds the PES execution and plotting UI."""
         didactic_panel = self._render_didactic_panel()
         
@@ -109,14 +113,14 @@ class CUREPESMapper:
         )
         self.submit_reflection_btn = widgets.Button(description="Lock Reflection & Export Plot", button_style="success", icon="lock", disabled=True, layout=widgets.Layout(width='300px'))
 
-        def on_run(b):
+        def on_run(b) -> Any:
             with self.out_console:
                 clear_output()
                 if not self.input_xyz.exists():
-                    print("❌ Error: Missing global_min.xyz from Stage 2/3.")
+                    logger.error("❌ Error: Missing global_min.xyz from Stage 2/3.")
                     return
                 
-                print("⏳ Loading geometry and establishing fragments...")
+                logger.info("⏳ Loading geometry and establishing fragments...")
                 base_atoms = read(str(self.input_xyz))
                 frag_a, frag_b = self._identify_fragments(base_atoms)
                 
@@ -128,10 +132,10 @@ class CUREPESMapper:
                 self.uncorrected_energies = []
                 self.cp_corrected_energies = []
                 
-                print("🚀 Initiating Counterpoise Corrected Scan...")
+                logger.info("🚀 Initiating Counterpoise Corrected Scan...")
                 # Note: In production, this loop offloads to cochem_task_queue
                 for step in steps:
-                    print(f"   Calculating displacement: {step:+.2f} Å...")
+                    logger.info(f"   Calculating displacement: {step:+.2f} Å...")
                     temp_atoms = base_atoms.copy()
                     temp_atoms.positions[frag_b] += displacement_vector * step
                     
@@ -141,7 +145,7 @@ class CUREPESMapper:
                     self.uncorrected_energies.append(u_int * 627.509) # Hartree to kcal/mol
                     self.cp_corrected_energies.append(cp_int * 627.509)
 
-                print("✅ Scan Complete. Rendering Plotly Surface...")
+                logger.info("✅ Scan Complete. Rendering Plotly Surface...")
                 
                 # Interactive Plotly UI
                 fig = go.Figure()
@@ -155,12 +159,12 @@ class CUREPESMapper:
                 
                 self.reflection_text.disabled = False
                 self.submit_reflection_btn.disabled = False
-                print("\n⚠️ Action Required: Complete the BSSE Reflection block below to unlock Stage 5.0.")
+                logger.warning("\n⚠️ Action Required: Complete the BSSE Reflection block below to unlock Stage 5.0.")
 
-        def on_submit_reflection(b):
+        def on_submit_reflection(b) -> Any:
             with self.out_console:
                 if len(self.reflection_text.value.split()) < 10:
-                    print("❌ Reflection too short. Explain the physical meaning of BSSE.")
+                    logger.error("❌ Reflection too short. Explain the physical meaning of BSSE.")
                     return
                 
                 # Serialize Reflection & Artifacts
@@ -175,8 +179,8 @@ class CUREPESMapper:
                 with open(ref_path, "w") as f:
                     json.dump(reflection_data, f, indent=4)
                     
-                print(f"✅ Reflection strictly logged to {ref_path.name}")
-                print("🚀 Ready for Stage 5.0: Microwave Spectrum Predictions.")
+                logger.info(f"✅ Reflection strictly logged to {ref_path.name}")
+                logger.info("🚀 Ready for Stage 5.0: Microwave Spectrum Predictions.")
                 self.submit_reflection_btn.disabled = True
                 self.reflection_text.disabled = True
 

@@ -1,3 +1,5 @@
+import logging
+logger = logging.getLogger(__name__)
 # Copyright 2026 CoChem Project Family. All rights reserved.
 # Apache License 2.0
 # Stage 2.0 - CoChem-CURE Individual Contribution Index (ICI) Engine (Suggestion 22)
@@ -12,7 +14,7 @@ class ICICalculator:
     combining commit frequency/additions (40%) and AST code complexity (60%).
     Outputs free_rider_flags.csv for ICI < 30.0.
     """
-    def __init__(self, git_weight: float = 0.40, ast_weight: float = 0.60, threshold: float = 30.0):
+    def __init__(self, git_weight: float = 0.40, ast_weight: float = 0.60, threshold: float = 30.0) -> None:
         self.git_weight = git_weight
         self.ast_weight = ast_weight
         self.threshold = threshold

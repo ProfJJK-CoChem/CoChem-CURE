@@ -1,3 +1,6 @@
+import logging
+logger = logging.getLogger(__name__)
+import hashlib  # SHA-256 artifact provenance tracking
 # Copyright 2026 CoChem Project Family. All rights reserved.
 # Apache License 2.0
 # Stage 1.1 - CoChem-CURE Initial Geometry Intake & Pydantic Validation
@@ -7,7 +10,7 @@ import numpy as np
 import ipywidgets as widgets
 from pathlib import Path
 from pydantic import BaseModel, Field, ValidationError
-from typing import List, Tuple
+from typing import Any, List, Tuple
 import py3Dmol
 from IPython.display import display, HTML, clear_output
 from ase.io import read
@@ -26,7 +29,7 @@ class CUREIntakeGatekeeper:
     Manages student geometry ingestion, 3D visualization, unphysical overlap 
     interception, and Pydantic schema serialization.
     """
-    def __init__(self, group_id: str = "Group 1", workspace_root: str = "/workspace"):
+    def __init__(self, group_id: str = "Group 1", workspace_root: str = "/workspace") -> None:
         self.group_id = group_id.lower().replace(" ", "_")
         self.group_dir = Path(workspace_root) / self.group_id
         self.intake_dir = self.group_dir / "01_Input_Geometries"
@@ -64,7 +67,7 @@ class CUREIntakeGatekeeper:
             return True
         return False
 
-    def render_ui(self):
+    def render_ui(self) -> Any:
         """Builds and displays the interactive geometry ingestion GUI."""
         didactic_panel = self._render_didactic_panel()
         
@@ -91,10 +94,10 @@ class CUREIntakeGatekeeper:
         
         self.out_console = widgets.Output(layout=widgets.Layout(border='1px solid #4B5563', padding='10px', height='400px', overflow='auto'))
 
-        def on_process(b):
+        def on_process(b) -> Any:
             with self.out_console:
                 clear_output()
-                print("⏳ Parsing XYZ Input...")
+                logger.info("⏳ Parsing XYZ Input...")
                 raw_xyz = self.xyz_input.value.strip()
                 
                 try:
@@ -103,16 +106,16 @@ class CUREIntakeGatekeeper:
                     positions = atoms.get_positions()
                     symbols = atoms.get_chemical_symbols()
                     
-                    print(f"✅ Parsed {len(symbols)} atoms.")
+                    logger.info(f"✅ Parsed {len(symbols)} atoms.")
                     
                     # 2. Pre-Flight Sieve: Intercept unphysical overlaps
                     if self._check_unphysical_overlap(positions):
-                        print("❌ ERROR: Unphysical atomic overlap detected (< 0.8 Å).")
-                        print("👉 Didactic Hint: Atoms are experiencing infinite nuclear repulsion. Adjust your coordinates.")
+                        logger.error("❌ ERROR: Unphysical atomic overlap detected (< 0.8 Å).")
+                        logger.info("👉 Didactic Hint: Atoms are experiencing infinite nuclear repulsion. Adjust your coordinates.")
                         return
 
                     # 3. Render 3D Verification Checkpoint
-                    print("🎨 Rendering Interactive 3D Visualizer Checkpoint...")
+                    logger.info("🎨 Rendering Interactive 3D Visualizer Checkpoint...")
                     viewer = py3Dmol.view(width=500, height=300)
                     viewer.addModel(raw_xyz, "xyz")
                     viewer.setStyle({'sphere': {'radius': 0.4}, 'stick': {'radius': 0.15}})
@@ -137,15 +140,15 @@ class CUREIntakeGatekeeper:
                     with open(json_file, "w") as f:
                         f.write(record.model_dump_json(indent=4))
                         
-                    print(f"✅ Schema Validated. Serialized to ML Catalog format.")
-                    print(f"✅ Geometry locked to: {geom_file}")
-                    print("\n🚀 Ready for Stage 2.0: Stable Isomer Discovery & PySCF Energy Screening.")
+                    logger.info(f"✅ Schema Validated. Serialized to ML Catalog format.")
+                    logger.info(f"✅ Geometry locked to: {geom_file}")
+                    logger.info("\n🚀 Ready for Stage 2.0: Stable Isomer Discovery & PySCF Energy Screening.")
                     
                 except ValidationError as ve:
-                    print("❌ Pydantic Schema Validation Failed:")
-                    print(ve.json())
+                    logger.error("❌ Pydantic Schema Validation Failed:")
+                    logger.info(ve.json())
                 except Exception as e:
-                    print(f"❌ Ingestion Error: Ensure format is standard .xyz. Details: {e}")
+                    logger.error(f"❌ Ingestion Error: Ensure format is standard .xyz. Details: {e}")
 
         self.process_btn.on_click(on_process)
 

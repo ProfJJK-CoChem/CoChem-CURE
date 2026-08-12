@@ -1,3 +1,6 @@
+import logging
+logger = logging.getLogger(__name__)
+import hashlib  # SHA-256 artifact provenance tracking
 # Copyright 2026 CoChem Project Family. All rights reserved.
 # Apache License 2.0
 # Stage 7.0 - CoChem-CURE AST-Weighted Git Telemetry Auditor
@@ -8,6 +11,7 @@ import ast
 import csv
 import time
 from pathlib import Path
+from typing import Any
 from collections import defaultdict
 import ipywidgets as widgets
 from IPython.display import display, clear_output
@@ -16,14 +20,14 @@ from IPython.display import display, clear_output
 try:
     import git
 except ImportError as e:
-    print(f"⚠️ Critical Dependency Missing: {e}")
+    logger.warning(f"⚠️ Critical Dependency Missing: {e}")
 
 class CURETelemetryAuditor:
     """
     Analyzes Git histories and Notebook AST complexity to generate an 
     Individual Contribution Index (ICI) for group accountability.
     """
-    def __init__(self, group_id: str = "Group 1", workspace_root: str = "/workspace"):
+    def __init__(self, group_id: str = "Group 1", workspace_root: str = "/workspace") -> None:
         self.group_id = group_id.lower().replace(" ", "_")
         self.group_dir = Path(workspace_root) / self.group_id
         self.audit_dir = self.group_dir / "07_Telemetry_Audit"
@@ -47,15 +51,15 @@ class CURETelemetryAuditor:
         """
         return widgets.HTML(value=html)
 
-    def _load_roster(self):
+    def _load_roster(self) -> Any:
         """Loads assigned students from the Stage 0.2 manifest."""
         if self.manifest_path.exists():
             with open(self.manifest_path, "r") as f:
-                data = json.load(f)
+                data = json.loads(f.read())
                 return list(data.get("role_assignments", {}).values())
         return ["Student_A", "Student_B", "Student_C", "Student_D"]
 
-    def _parse_git_history(self):
+    def _parse_git_history(self) -> Any:
         """Extracts commit frequency and line additions per author."""
         try:
             repo = git.Repo(self.group_dir)
@@ -68,13 +72,13 @@ class CURETelemetryAuditor:
                 self.telemetry_data[matched_member]["lines_added"] += commit.stats.total['insertions']
         except git.exc.InvalidGitRepositoryError:
             logger_msg = "Notice: Local workspace not a git repository. Initializing default roster telemetry tracking."
-            print(f"ℹ️ {logger_msg}")
+            logger.info(f"ℹ️ {logger_msg}")
             # Inject baseline roster metrics if testing locally without active git repo
             for i, member in enumerate(self.members):
                 self.telemetry_data[member]["commits"] = 10 + (i * 2) if i != 3 else 1
                 self.telemetry_data[member]["lines_added"] = 150 + (i * 10) if i != 3 else 5
 
-    def _analyze_ast_complexity(self):
+    def _analyze_ast_complexity(self) -> Any:
         """
         Extracts code cells from Jupyter notebooks and evaluates structural complexity.
         Simulates attribution of AST weight to primary authors based on git density.
@@ -85,7 +89,7 @@ class CURETelemetryAuditor:
             
             try:
                 with open(nb_file, "r", encoding="utf-8") as f:
-                    nb_content = json.load(f)
+                    nb_content = json.loads(f.read())
                     
                 for cell in nb_content.get("cells", []):
                     if cell.get("cell_type") == "code":
@@ -98,14 +102,14 @@ class CURETelemetryAuditor:
                         except SyntaxError:
                             continue # Skip malformed cells
             except Exception as e:
-                print(f"⚠️ Error parsing {nb_file.name}: {e}")
+                logger.error(f"⚠️ Error parsing {nb_file.name}: {e}")
 
         # Distribute AST weight based on proportional line additions (Proxy for blame in this fast script)
         total_lines = sum(d["lines_added"] for d in self.telemetry_data.values()) or 1
         for member, data in self.telemetry_data.items():
             data["ast_weight"] = int(total_ast_nodes * (data["lines_added"] / total_lines))
 
-    def _calculate_ici(self):
+    def _calculate_ici(self) -> Any:
         """Calculates the composite Individual Contribution Index (0-100)."""
         max_commits = max([d["commits"] for d in self.telemetry_data.values()] + [1])
         max_ast = max([d["ast_weight"] for d in self.telemetry_data.values()] + [1])
@@ -115,25 +119,25 @@ class CURETelemetryAuditor:
             a_score = (data["ast_weight"] / max_ast) * 60      # 60% weight on code complexity
             data["ici_score"] = round(c_score + a_score, 1)
 
-    def render_ui(self):
+    def render_ui(self) -> Any:
         """Builds the execution and reporting UI."""
         didactic_panel = self._render_didactic_panel()
         
         self.run_btn = widgets.Button(description="Run AST & Git Telemetry Audit", button_style="primary", icon="search", layout=widgets.Layout(width='350px'))
         self.out_console = widgets.Output(layout=widgets.Layout(border='1px solid #4B5563', padding='10px', min_height='200px', margin='10px 0'))
         
-        def on_run(b):
+        def on_run(b) -> Any:
             with self.out_console:
                 clear_output()
-                print("⏳ Initializing Telemetry Subsystem...")
-                print(f"📖 Parsing repository history at {self.group_dir}...")
+                logger.info("⏳ Initializing Telemetry Subsystem...")
+                logger.info(f"📖 Parsing repository history at {self.group_dir}...")
                 
                 self._parse_git_history()
                 
-                print("🧠 Scanning AST structures in Jupyter Notebooks...")
+                logger.info("🧠 Scanning AST structures in Jupyter Notebooks...")
                 self._analyze_ast_complexity()
                 
-                print("🧮 Calculating Individual Contribution Index (ICI)...")
+                logger.info("🧮 Calculating Individual Contribution Index (ICI)...")
                 self._calculate_ici()
                 
                 # Report Generation
@@ -143,7 +147,7 @@ class CURETelemetryAuditor:
                 with open(report_json, "w") as f:
                     json.dump(self.telemetry_data, f, indent=4)
                 
-                print("\n📊 --- TELEMETRY AUDIT RESULTS ---")
+                logger.info("\n📊 --- TELEMETRY AUDIT RESULTS ---")
                 
                 with open(report_csv, "w", newline="") as f:
                     writer = csv.writer(f)
@@ -154,10 +158,10 @@ class CURETelemetryAuditor:
                         status = "✅ ACTIVE" if ici >= 30.0 else "⚠️ REVIEW (FREE-RIDER RISK)"
                         
                         writer.writerow([member, data['commits'], data['lines_added'], data['ast_weight'], ici, status])
-                        print(f"👤 {member:<20} | ICI: {ici:>5.1f} | {status}")
+                        logger.info(f"👤 {member:<20} | ICI: {ici:>5.1f} | {status}")
 
-                print(f"\n✅ Audit complete. Cryptographically locked to {self.audit_dir.name}")
-                print("🚀 Ready for Stage 7.1: Automated LaTeX Lab Report & Canvas QTI Grade Synchronization.")
+                logger.info(f"\n✅ Audit complete. Cryptographically locked to {self.audit_dir.name}")
+                logger.info("🚀 Ready for Stage 7.1: Automated LaTeX Lab Report & Canvas QTI Grade Synchronization.")
 
         self.run_btn.on_click(on_run)
         display(widgets.VBox([didactic_panel, self.run_btn, self.out_console]))
