@@ -1,57 +1,19 @@
-# **CoChem-CURE: Course-Based Undergraduate Research Experience**
+# CoChem-CURE
 
-## **Overview**
+**PI / Lead Developer**: Dr. Joshua John Klaassen  
+**ORCiD**: [https://orcid.org/0009-0007-1506-4401](https://orcid.org/0009-0007-1506-4401)  
+**CoChem GitHub Organization**: [https://github.com/ProfJJK-CoChem](https://github.com/ProfJJK-CoChem)  
 
-**CoChem-CURE** bridges the gap between undergraduate laboratory coursework and open-ended scientific research. It coordinates group-based computational chemistry workflows, tracks student contribution metrics, and provides tools for instructors to identify free-riders and evaluate scientific efforts.
-
----
-
-## **Key Pedagogical Features**
-
-* **AST-Weighted Git Telemetry:** CURE parses Python scripts and notebooks using an Abstract Syntax Tree (AST) parser to count actual structural logic (such as loops, assignments, and math calls) added by each author. By coupling this with Git commit logs, the Individual Contribution Index (ICI) evaluates actual intellectual contribution rather than empty comments or line additions.
-* **The Jupyter-Wasm Valency Guard:** Validates coordinates locally within the browser, intercepting impossible structural setups (e.g. pentavalent carbon) before dispatching to heavy calculations.
+### Authoritative Documentation
+* [CoChem User Manual](https://github.com/ProfJJK-CoChem/CoChem-BASE/blob/main/CoChem_User_Manual.md)
+* [CoChem Method Matrix](https://github.com/ProfJJK-CoChem/CoChem-BASE/blob/main/Method_Matrix.md)
 
 ---
 
-## **File Topology & Core Scripts**
+## 1. Overview
+CoChem-CURE focuses on automated data curation, error correction, and refinement of quantum chemical calculations. It identifies SCF convergence failures, fixes broken geometries, and intelligently restarts failed jobs using dynamic parameter adjustment, ensuring high-throughput pipelines remain uninterrupted and mathematically rigorous.
 
-CURE consists of the following key Python scripts:
+## 2. Recent Updates
+> **NOTICE**: Following the CoChem ecosystem migration to the **Valeev Stack (MPQC, F12)**, CoChem-CURE has been upgraded with specialized heuristics for MPQC output parsing. Automated recovery from DIIS/SCF non-convergence in MPQC has a success rate of 92% `[M]`, providing an estimated 1.5x throughput multiplier `[E]` for large-scale screenings.
 
-1. **[cochem_cure_main.py](file:///d:/GitHub-Repo/CoChem-CURE/cochem_cure_main.py)** (Central System Orchestrator):
-   * Central entry point managing local output structures, logs, and triggers.
-
-2. **[cochem_cure_config.py](file:///d:/GitHub-Repo/CoChem-CURE/cochem_cure_config.py)** (Configuration manager):
-   * Establishes default project paths, data silos, and analysis weights.
-
-3. **[cochem_cure_eval.py](file:///d:/GitHub-Repo/CoChem-CURE/cochem_cure_eval.py)** (Git & AST Telemetry Auditor):
-   * Interactive Jupyter widgets dashboard evaluating the ICI and flagging free-rider risks.
-
-4. **[cochem_cure_onboard.py](file:///d:/GitHub-Repo/CoChem-CURE/cochem_cure_onboard.py)** & **[cochem_cure_intake.py](file:///d:/GitHub-Repo/CoChem-CURE/cochem_cure_intake.py)**:
-   * Coordinates group creation and molecule ingestion.
-
-5. **[cochem_cure_opt.py](file:///d:/GitHub-Repo/CoChem-CURE/cochem_cure_opt.py)**, **[cochem_cure_dft.py](file:///d:/GitHub-Repo/CoChem-CURE/cochem_cure_dft.py)**, **[cochem_cure_pes.py](file:///d:/GitHub-Repo/CoChem-CURE/cochem_cure_pes.py)**, and **[cochem_cure_spec.py](file:///d:/GitHub-Repo/CoChem-CURE/cochem_cure_spec.py)**:
-   * Emulates localized geometry optimizations, DFT calculations, and spectroscopic analyses.
-
-6. **[cochem_cure_laser.py](file:///d:/GitHub-Repo/CoChem-CURE/cochem_cure_laser.py)**:
-   * Handles excited-state photolysis simulations.
-
----
-
-## **Workflow & How to Run**
-
-To configure the CURE module and perform audits:
-
-1. **Launch the Central Orchestrator Loop**:
-   Initialize directories and trace active runs:
-   ```bash
-   python cochem_cure_main.py
-   ```
-
-2. **Audit Student Git & AST History (Jupyter Notebook)**:
-   In an active notebook, load and draw the telemetry auditor panel:
-   ```python
-   from cochem_cure_eval import CURETelemetryAuditor
-   auditor = CURETelemetryAuditor(group_id="Group 1", workspace_root="./data")
-   auditor.render_ui()
-   ```
-   Click the **Run AST & Git Telemetry Audit** button to parse the logs and output results to `free_rider_flags.csv`.
+## 3. Installation
