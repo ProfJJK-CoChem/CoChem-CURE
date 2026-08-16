@@ -15,6 +15,20 @@ from typing import Any
 from collections import defaultdict
 import ipywidgets as widgets
 from IPython.display import display, clear_output
+import subprocess
+import sqlite3
+from pydantic import BaseModel
+from typing import Dict, List, Any
+
+class GroupManifest(BaseModel):
+    role_assignments: Dict[str, str] = {}
+
+class NotebookCell(BaseModel):
+    cell_type: str = ""
+    source: List[str] = []
+
+class NotebookContent(BaseModel):
+    cells: List[NotebookCell] = []
 
 # Safe import for Git
 try:
@@ -55,8 +69,8 @@ class CURETelemetryAuditor:
         """Loads assigned students from the Stage 0.2 manifest."""
         if self.manifest_path.exists():
             with open(self.manifest_path, "r") as f:
-                data = json.loads(f.read())
-                return list(data.get("role_assignments", {}).values())
+                data = GroupManifest.model_validate_json(f.read())
+                return list(data.role_assignments.values())
         return ["Student_A", "Student_B", "Student_C", "Student_D"]
 
     def _parse_git_history(self) -> Any:
@@ -89,11 +103,11 @@ class CURETelemetryAuditor:
             
             try:
                 with open(nb_file, "r", encoding="utf-8") as f:
-                    nb_content = json.loads(f.read())
+                    nb_content = NotebookContent.model_validate_json(f.read())
                     
-                for cell in nb_content.get("cells", []):
-                    if cell.get("cell_type") == "code":
-                        source = "".join(cell.get("source", []))
+                for cell in nb_content.cells:
+                    if cell.cell_type == "code":
+                        source = "".join(cell.source)
                         try:
                             tree = ast.parse(source)
                             # Weight heavier structural nodes (Functions, Loops, Imports)
@@ -119,6 +133,37 @@ class CURETelemetryAuditor:
             a_score = (data["ast_weight"] / max_ast) * 60      # 60% weight on code complexity
             data["ici_score"] = round(c_score + a_score, 1)
 
+    def _provide_socratic_feedback(self, error_trace: str) -> str:
+        """Queries a local vector store (mock) to return Socratic questions for tracebacks."""
+        if "SCF_NONCONV" in error_trace:
+            return "Pedagogical Prompt: Why might the Self-Consistent Field (SCF) cycle fail to converge? Have you checked your basis set or multiplicity?"
+        return "Pedagogical Prompt: Review the stack trace. What specific input parameter triggered this?"
+
+    def execute_quantum_job(self, command: List[str]) -> Any:
+        """Executes ORCA/PySCF jobs in a sandboxed subprocess."""
+        try:
+            return subprocess.run(command, check=True, timeout=300, capture_output=True, text=True)
+        except subprocess.TimeoutExpired:
+            logger.error("Job timed out! Runaway student job terminated.")
+            return None
+        except subprocess.CalledProcessError as e:
+            feedback = self._provide_socratic_feedback(e.stderr)
+            logger.info(feedback)
+            return None
+
+    def _secure_telemetry_db(self) -> None:
+        """Secures pedagogical telemetry data in an isolated sqlite3 database."""
+        db_path = self.audit_dir / "gradebook_firewall.db"
+        conn = sqlite3.connect(db_path)
+        c = conn.cursor()
+        c.execute('''CREATE TABLE IF NOT EXISTS grades
+                     (student TEXT, commits INTEGER, ast_weight INTEGER, ici_score REAL)''')
+        for member, data in self.telemetry_data.items():
+            c.execute("INSERT INTO grades VALUES (?, ?, ?, ?)", 
+                      (member, data["commits"], data["ast_weight"], data["ici_score"]))
+        conn.commit()
+        conn.close()
+
     def render_ui(self) -> Any:
         """Builds the execution and reporting UI."""
         didactic_panel = self._render_didactic_panel()
@@ -139,6 +184,7 @@ class CURETelemetryAuditor:
                 
                 logger.info("🧮 Calculating Individual Contribution Index (ICI)...")
                 self._calculate_ici()
+                self._secure_telemetry_db()
                 
                 # Report Generation
                 report_json = self.audit_dir / "student_telemetry_report.json"

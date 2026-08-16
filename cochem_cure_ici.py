@@ -19,11 +19,14 @@ class ICICalculator:
         self.ast_weight = ast_weight
         self.threshold = threshold
 
-    def calculate_ici_scores(self, git_author_commits: Dict[str, int], ast_author_nodes: Dict[str, int]) -> Dict[str, Dict[str, float]]:
+    def calculate_ici_scores(self, git_author_commits: Dict[str, int], ast_author_nodes: Dict[str, int], error_recoveries: Dict[str, int] = None) -> Dict[str, Dict[str, float]]:
         """
         Calculates normalized ICI scores for all authors present in git or AST records.
         """
-        all_authors = set(git_author_commits.keys()).union(set(ast_author_nodes.keys()))
+        if error_recoveries is None:
+            error_recoveries = {}
+
+        all_authors = set(git_author_commits.keys()).union(set(ast_author_nodes.keys())).union(set(error_recoveries.keys()))
         if not all_authors:
             return {}
 
@@ -39,16 +42,21 @@ class ICICalculator:
         for author in all_authors:
             commits = git_author_commits.get(author, 0)
             nodes = ast_author_nodes.get(author, 0)
+            recoveries = error_recoveries.get(author, 0)
 
             git_norm = min(1.0, commits / max_commits)
             ast_norm = min(1.0, nodes / max_nodes)
 
-            ici_score = round((git_norm * self.git_weight + ast_norm * self.ast_weight) * 100.0, 2)
+            # ICI Error Resilience: generate a hidden resilience score from ERR_SCF_NONCONV recoveries
+            resilience_bonus = min(20.0, recoveries * 5.0)
+
+            ici_score = round((git_norm * self.git_weight + ast_norm * self.ast_weight) * 100.0 + resilience_bonus, 2)
             is_free_rider = ici_score < self.threshold
 
             results[author] = {
                 "commits": commits,
                 "ast_nodes": nodes,
+                "error_recoveries": recoveries,
                 "git_normalized": round(git_norm, 4),
                 "ast_normalized": round(ast_norm, 4),
                 "ici_score": ici_score,

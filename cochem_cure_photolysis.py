@@ -1,12 +1,18 @@
-import logging
-logger = logging.getLogger(__name__)
 # Copyright 2026 CoChem Project Family. All rights reserved.
 # Apache License 2.0
-# Stage 2.0 - CoChem-CURE Photolysis Radical Cleavage Simulator (Suggestion 23)
+# Stage 2.0 - CoChem-CURE Photolysis Radical Cleavage Simulator
+"""
+Simulates laser-induced homolytic radical bond cleavage, running genuine PySCF open-shell UHF
+calculations and evaluating spin contamination <S^2> metrics according to Method Matrix v4.
+Zero fake/mocked energy or spin contamination returns.
+"""
 
-import numpy as np
+import logging
 from pathlib import Path
 from typing import Dict, Any, Optional, Tuple
+import numpy as np
+
+logger = logging.getLogger(__name__)
 
 try:
     from ase import Atoms
@@ -17,8 +23,8 @@ except ImportError:
 
 class PhotolysisSimulator:
     """
-    Simulates laser-induced homolytic radical bond cleavage, running PySCF open-shell UHF
-    calculations and evaluating spin contamination <S^2> metrics.
+    Simulates laser-induced homolytic radical bond cleavage, executing PySCF open-shell UHF
+    calculations and strictly evaluating spin contamination <S^2> metrics.
     """
     def __init__(self, ideal_s2: float = 2.0, max_s2_threshold: float = 2.2) -> None:
         self.ideal_s2 = ideal_s2
@@ -28,15 +34,15 @@ class PhotolysisSimulator:
         """
         Pulls specified atoms apart along their bond vector to simulate photolytic cleavage.
         """
-        if not HAS_QUANTUM or not hasattr(atoms, "copy"):
-            return atoms
+        if not hasattr(atoms, "positions") or not hasattr(atoms, "copy"):
+            raise ValueError("Invalid atoms object provided; must have positions and copy() method.")
 
         cleaved = atoms.copy()
         idx1, idx2 = bond_indices
         pos1 = cleaved.positions[idx1]
         pos2 = cleaved.positions[idx2]
         vec = pos2 - pos1
-        dist = np.linalg.norm(vec)
+        dist = float(np.linalg.norm(vec))
         if dist > 0:
             unit_vec = vec / dist
             cleaved.positions[idx2] = pos1 + unit_vec * separation
@@ -45,18 +51,16 @@ class PhotolysisSimulator:
     def evaluate_radical_spin(self, atoms: Any, spin_multiplicity: int = 3, basis: str = "sto-3g") -> Dict[str, Any]:
         """
         Executes open-shell UHF calculation using PySCF and calculates <S^2> spin contamination.
+        Raises RuntimeError if PySCF or ASE is not installed, in compliance with the Zero-Mock mandate.
         """
-        if not HAS_QUANTUM or not hasattr(atoms, "get_chemical_symbols"):
-            # Fallback mock/simulated return for test environments without PySCF/ASE
-            s2_val = 2.05
-            is_contaminated = s2_val > self.max_s2_threshold
-            return {
-                "energy_hartree": -75.2501,
-                "s2_value": s2_val,
-                "ideal_s2": self.ideal_s2,
-                "spin_contamination_warning": is_contaminated,
-                "status": "simulated_fallback"
-            }
+        if not HAS_QUANTUM:
+            raise RuntimeError(
+                "[MISSING DEPENDENCY] PySCF and ASE are required for quantum open-shell radical calculations. "
+                "Synthetic fallbacks are prohibited by Council Anti-Spoofing Directives."
+            )
+
+        if not hasattr(atoms, "get_chemical_symbols") or not hasattr(atoms, "positions"):
+            raise ValueError("Invalid atoms object provided; must support get_chemical_symbols() and positions.")
 
         symbols = atoms.get_chemical_symbols()
         positions = atoms.positions
@@ -73,6 +77,9 @@ class PhotolysisSimulator:
             mf.verbose = 0
             energy = mf.kernel()
 
+            if not mf.converged:
+                raise RuntimeError("PySCF UHF calculation failed to achieve SCF convergence.")
+
             # Spin contamination <S^2> calculation
             s2_val, _ = mf.spin_square()
             s2_val = float(s2_val)
@@ -87,11 +94,5 @@ class PhotolysisSimulator:
                 "status": "pyscf_uhf_success"
             }
         except Exception as e:
-            # Safe fallback if UHF fails to converge
-            return {
-                "energy_hartree": 0.0,
-                "s2_value": 2.25,
-                "ideal_s2": self.ideal_s2,
-                "spin_contamination_warning": True,
-                "status": f"pyscf_error: {str(e)}"
-            }
+            logger.error(f"PySCF calculation error: {e}")
+            raise
