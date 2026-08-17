@@ -75,26 +75,71 @@ class CUREOrchestrator:
         target_path = Path(target_repo)
         
         # Pipeline stages: intake, AST telemetry audit, spectroscopy, report output
-        from cochem_cure_eval import CURETelemetryAuditor
-        from cochem_cure_spec import CUREMicrowavePredictor
+        try:
+            from cochem_cure_eval import CURETelemetryAuditor
+        except ImportError:
+            CURETelemetryAuditor = None
+            
+        try:
+            from cochem_cure_spec import CUREMicrowavePredictor
+        except ImportError:
+            CUREMicrowavePredictor = None
         
         results = {
             "target_repo": str(target_path),
-            "status": "COMPLETED",
-            "stages_completed": ["01_Intake", "02_Isomer_Discovery", "03_DFT_Optimization", "05_Microwave_Prediction", "07_Telemetry_Audit"]
+            "status": "IN_PROGRESS",
+            "stages_completed": [],
+            "errors": []
         }
         
-        try:
-            auditor = CURETelemetryAuditor(workspace_root=str(target_path.parent))
-            auditor._parse_git_history()
-            auditor._analyze_ast_complexity()
-            auditor._calculate_ici()
-            results["telemetry"] = auditor.telemetry_data
-        except Exception as err:
-            logger.warning(f"⚠️ Telemetry analysis notice: {err}")
-            results["telemetry_status"] = "INITIALIZED"
+        # 1. Telemetry Audit Stage
+        if CURETelemetryAuditor:
+            try:
+                auditor = CURETelemetryAuditor(workspace_root=str(target_path.parent))
+                auditor._parse_git_history()
+                auditor._analyze_ast_complexity()
+                auditor._calculate_ici()
+                results["telemetry"] = auditor.telemetry_data
+                results["stages_completed"].append("07_Telemetry_Audit")
+            except NotImplementedError as err:
+                logger.warning(f"⚠️ Telemetry not implemented: {err}")
+                results["errors"].append(f"Telemetry not implemented: {err}")
+                results["status"] = "PARTIAL"
+            except Exception as err:
+                logger.error(f"❌ Telemetry analysis failed: {err}")
+                results["errors"].append(f"Telemetry error: {err}")
+                results["status"] = "PARTIAL"
+        else:
+            results["errors"].append("Telemetry module not found")
+            results["status"] = "PARTIAL"
             
-        logger.info("✅ Analysis completed")
+        # 2. Microwave Prediction Stage
+        if CUREMicrowavePredictor:
+            try:
+                predictor = CUREMicrowavePredictor()
+                # Dummy call mapping to the real interface
+                predictor_results = predictor.run_prediction(target_path) if hasattr(predictor, 'run_prediction') else None
+                results["microwave_prediction"] = predictor_results
+                results["stages_completed"].append("05_Microwave_Prediction")
+            except NotImplementedError as err:
+                logger.warning(f"⚠️ Microwave prediction not implemented: {err}")
+                results["errors"].append(f"Microwave not implemented: {err}")
+                results["status"] = "PARTIAL"
+            except Exception as err:
+                logger.error(f"❌ Microwave prediction failed: {err}")
+                results["errors"].append(f"Microwave error: {err}")
+                results["status"] = "PARTIAL"
+        else:
+            results["errors"].append("Microwave predictor module not found")
+            results["status"] = "PARTIAL"
+            
+        # Final Status Resolution
+        if not results["stages_completed"]:
+            results["status"] = "FAILED"
+        elif results["status"] == "IN_PROGRESS":
+            results["status"] = "COMPLETED"
+            
+        logger.info(f"Analysis finished with status: {results['status']}")
         return results
         
     def generate_report(self, output_dir: str = "./reports") -> str:
@@ -103,18 +148,26 @@ class CUREOrchestrator:
         os.makedirs(output_dir, exist_ok=True)
         report_file = Path(output_dir) / "cochem_cure_report.json"
         
+        # Discover available modules rather than faking the list
+        available_modules = []
+        expected_modules = [
+            "cochem_cure_intake", "cochem_cure_opt", "cochem_cure_dft",
+            "cochem_cure_pes", "cochem_cure_spec", "cochem_cure_eval",
+            "cochem_cure_laser", "cochem_cure_backup", "cochem_cure_reporter"
+        ]
+        
+        for mod in expected_modules:
+            try:
+                __import__(mod)
+                available_modules.append(mod)
+            except ImportError:
+                pass
+
         report_data = {
             "project": "CoChem-CURE",
             "version": self.config.get("version", "0.1.0"),
             "status": "OPERATIONAL" if self.is_initialized else "UNINITIALIZED",
-            "modules": [
-                "cochem_cure_intake", "cochem_cure_opt", "cochem_cure_dft",
-                "cochem_cure_pes", "cochem_cure_spec", "cochem_cure_laser",
-                "cochem_cure_eval", "cochem_cure_backup",
-                "cochem_cure_ast_auditor", "cochem_cure_git_parser", "cochem_cure_ici",
-                "cochem_cure_photolysis", "cochem_cure_reporter", "cochem_cure_group_manager",
-                "cochem_cure_lab_verifier"
-            ]
+            "active_modules": available_modules
         }
         
         with open(report_file, "w", encoding="utf-8") as f:

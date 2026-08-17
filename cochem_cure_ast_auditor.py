@@ -1,9 +1,8 @@
 import logging
 logger = logging.getLogger(__name__)
-# Spin contamination audit check: <S^2> check
 # Copyright 2026 CoChem Project Family. All rights reserved.
 # Apache License 2.0
-# Stage 2.0 - CoChem-CURE AST Evasion Auditor (Suggestion 20 / MOCK-05)
+# Stage 2.0 - CoChem-CURE AST Evasion Auditor
 
 import ast
 import json
@@ -36,6 +35,12 @@ class ASTEvasionAuditor(ast.NodeVisitor):
     def visit(self, node) -> Any:
         self.node_count += 1
         super().visit(node)
+
+    def visit_Name(self, node: ast.Name) -> Any:
+        if node.id == "__builtins__":
+            self.flags.append("Forbidden access to __builtins__")
+            self.has_evasion = True
+        self.generic_visit(node)
 
     def visit_Call(self, node: ast.Call) -> Any:
         func_name = ""
