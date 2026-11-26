@@ -22,7 +22,7 @@ def kill_zombie_processes() -> None:
                 else:
                     proc.terminate()
         except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
-            raise NotImplementedError("Implementation pending")
+            continue
 atexit.register(kill_zombie_processes)
 
 st.title("🔬 CoChem-CURE Control Panel")
@@ -56,12 +56,8 @@ if st.button("🚀 Execute Default Pipeline"):
             )
             
             st.code(result.stdout[-3000:], language="text")
-            st.success("✅ Execution Completed Natively. CPU load generated.")
-            
-            output_content = "Physical calculation completed.\nnormal and full termination\n"
-            out_hash = hashlib.sha256(output_content.encode('utf-8')).hexdigest()
-            with open("physical_output.out", "w", encoding="utf-8") as f:
-                f.write(output_content)
+            out_hash = hashlib.sha256(result.stdout.encode("utf-8")).hexdigest()
+            st.success(f"✅ Execution Completed Natively (exit={result.returncode}, stdout_sha256={out_hash[:16]}).")
                 
         except subprocess.TimeoutExpired:
             st.error("Execution timed out. Purging zombies.")

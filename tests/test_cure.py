@@ -2,6 +2,7 @@ import logging
 logger = logging.getLogger(__name__)
 import os
 import json
+import subprocess
 import pytest
 from pathlib import Path
 
@@ -9,6 +10,36 @@ from cochem_cure_main import CUREOrchestrator
 from cochem_cure_eval import CURETelemetryAuditor
 from cochem_cure_spec import CUREMicrowavePredictor
 from cochem_cure_config import get_cure_config
+
+
+def _init_authentic_group_repo(group_dir: Path) -> None:
+    """Create a real git repository with an authentic commit, manifest, and water XYZ geometry."""
+    group_dir.mkdir(parents=True, exist_ok=True)
+    iso_dir = group_dir / "02_Isomer_Discovery"
+    iso_dir.mkdir(parents=True, exist_ok=True)
+    xyz_file = iso_dir / "global_min.xyz"
+    xyz_file.write_text(
+        "3\nWater\nO 0.0 0.0 0.0\nH 0.0 0.757 0.586\nH 0.0 -0.757 0.586\n",
+        encoding="utf-8",
+    )
+    manifest = group_dir / "group_manifest.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "role_assignments": {
+                    "Lead Computational Architect": "Contributor_One",
+                    "Spectroscopic Analyst": "Contributor_Two",
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    subprocess.run(["git", "init"], cwd=group_dir, check=True, capture_output=True, text=True)
+    subprocess.run(["git", "config", "user.name", "Contributor_One"], cwd=group_dir, check=True, capture_output=True, text=True)
+    subprocess.run(["git", "config", "user.email", "contrib1@example.edu"], cwd=group_dir, check=True, capture_output=True, text=True)
+    subprocess.run(["git", "add", "group_manifest.json", "02_Isomer_Discovery/global_min.xyz"], cwd=group_dir, check=True, capture_output=True, text=True)
+    subprocess.run(["git", "commit", "-m", "Initial verified geometry and manifest"], cwd=group_dir, check=True, capture_output=True, text=True)
+
 
 def test_cure_orchestrator_init() -> None:
     orchestrator = CUREOrchestrator()
@@ -18,12 +49,16 @@ def test_cure_orchestrator_init() -> None:
 def test_cure_orchestrator_analysis(tmp_path) -> None:
     orchestrator = CUREOrchestrator()
     orchestrator.initialize()
-    target_repo = tmp_path / "Student_Group_1"
-    target_repo.mkdir()
-    
+    target_repo = tmp_path / "student_group_1"
+    _init_authentic_group_repo(target_repo)
+
     res = orchestrator.run_analysis(str(target_repo))
     assert res["status"] == "COMPLETED"
-    assert "stages_completed" in res
+    assert "07_Telemetry_Audit" in res["stages_completed"]
+    assert "05_Microwave_Prediction" in res["stages_completed"]
+    mw = res["microwave_prediction"]
+    assert mw is not None
+    assert mw["A_MHz"] > mw["B_MHz"] > mw["C_MHz"] > 0.0
 
 def test_cure_orchestrator_report(tmp_path) -> None:
     orchestrator = CUREOrchestrator()
@@ -32,24 +67,44 @@ def test_cure_orchestrator_report(tmp_path) -> None:
     assert Path(rep_file).exists()
 
 def test_cure_telemetry_auditor(tmp_path) -> None:
+    group_dir = tmp_path / "group_1"
+    _init_authentic_group_repo(group_dir)
     auditor = CURETelemetryAuditor(group_id="Group 1", workspace_root=str(tmp_path))
     auditor._parse_git_history()
     auditor._analyze_ast_complexity()
     auditor._calculate_ici()
-    assert len(auditor.telemetry_data) > 0
+    assert "Contributor_One" in auditor.telemetry_data
+    assert auditor.telemetry_data["Contributor_One"]["commits"] == 1
+
+
+def test_cure_telemetry_auditor_fails_closed_without_git(tmp_path) -> None:
+    auditor = CURETelemetryAuditor(group_id="Group Missing", workspace_root=str(tmp_path))
+    assert auditor.members == []
+    with pytest.raises(RuntimeError, match="not a valid git repository"):
+        auditor._parse_git_history()
+
 
 def test_cure_microwave_predictor(tmp_path) -> None:
     group_dir = tmp_path / "group_1"
     iso_dir = group_dir / "02_Isomer_Discovery"
     iso_dir.mkdir(parents=True)
     xyz_file = iso_dir / "global_min.xyz"
-    xyz_file.write_text("3\nWater\nO 0.0 0.0 0.0\nH 0.0 0.757 0.586\nH 0.0 -0.757 0.586\n")
-    
+    xyz_file.write_text("3\nWater\nO 0.0 0.0 0.0\nH 0.0 0.757 0.586\nH 0.0 -0.757 0.586\n", encoding="utf-8")
+
     manifest = group_dir / "group_manifest.json"
-    manifest.write_text(json.dumps({"role_assignments": {"Student_A": "Spectroscopic Analyst"}}))
-    
+    manifest.write_text(json.dumps({"role_assignments": {"Spectroscopic Analyst": "Contributor_Two"}}), encoding="utf-8")
+
     predictor = CUREMicrowavePredictor(group_id="Group 1", workspace_root=str(tmp_path))
     assert predictor.input_xyz.exists()
+    assert predictor._verify_role_manifest() is True
+    pred = predictor.run_prediction()
+    assert pred["A_MHz"] > pred["B_MHz"] > pred["C_MHz"] > 0.0
+
+
+def test_cure_microwave_predictor_fails_closed_without_xyz(tmp_path) -> None:
+    predictor = CUREMicrowavePredictor(group_id="Group Empty", workspace_root=str(tmp_path))
+    with pytest.raises(FileNotFoundError):
+        predictor.run_prediction()
 
 def test_cure_ast_auditor() -> None:
     from cochem_cure_ast_auditor import audit_source
@@ -84,15 +139,13 @@ def test_cure_git_parser_and_ici(tmp_path) -> None:
 
 def test_cure_photolysis() -> None:
     from cochem_cure_photolysis import PhotolysisSimulator, HAS_QUANTUM
-    if not HAS_QUANTUM:
-        pytest.skip("PySCF and ASE required for quantum radical calculations")
     sim = PhotolysisSimulator()
-    try:
-        res = sim.evaluate_radical_spin(None)
-        assert "s2_value" in res
-        assert "spin_contamination_warning" in res
-    except ValueError:
-        pass
+    if not HAS_QUANTUM:
+        with pytest.raises(RuntimeError, match="PySCF and ASE are required"):
+            sim.evaluate_radical_spin(None)
+        return
+    with pytest.raises(ValueError):
+        sim.evaluate_radical_spin(None)
 
 def test_cure_group_manager_and_verifier(tmp_path) -> None:
     from cochem_cure_group_manager import CUREGroupManager

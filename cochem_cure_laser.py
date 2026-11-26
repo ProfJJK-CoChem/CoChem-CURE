@@ -19,7 +19,13 @@ import py3Dmol
 try:
     from ase.io import read, write
     from pyscf import gto, scf
+    HAS_QUANTUM = True
 except ImportError as e:
+    HAS_QUANTUM = False
+    read = None
+    write = None
+    gto = None
+    scf = None
     logger.warning(f"⚠️ Critical Dependency Missing: {e}")
 
 class CURELaserSimulator:
@@ -84,6 +90,11 @@ class CURELaserSimulator:
 
     def _evaluate_open_shell(self, atoms) -> Any:
         """Executes an Unrestricted Hartree-Fock (UHF) calculation to find <S^2>."""
+        if not HAS_QUANTUM or gto is None or scf is None:
+            raise RuntimeError(
+                "[MISSING DEPENDENCY] PySCF and ASE are required for open-shell UHF calculations; "
+                "synthetic fallbacks are prohibited."
+            )
         mol = gto.Mole()
         mol.atom = [(atom.symbol, atom.position) for atom in atoms]
         mol.basis = 'def2-svp'
@@ -94,10 +105,12 @@ class CURELaserSimulator:
         mf = scf.UHF(mol)
         mf.verbose = 0
         energy = mf.kernel()
+        if not mf.converged:
+            raise RuntimeError("PySCF UHF calculation failed to achieve SCF convergence.")
         
         # Extract Spin-Square expectation value
         s2, multiplicity = mf.spin_square()
-        return energy, s2
+        return float(energy), float(s2)
 
     def render_ui(self) -> Any:
         """Builds the execution, cleavage, and reflection UI."""

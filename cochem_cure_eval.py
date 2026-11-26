@@ -34,6 +34,7 @@ class NotebookContent(BaseModel):
 try:
     import git
 except ImportError as e:
+    git = None
     logger.warning(f"⚠️ Critical Dependency Missing: {e}")
 
 class CURETelemetryAuditor:
@@ -65,37 +66,47 @@ class CURETelemetryAuditor:
         """
         return widgets.HTML(value=html)
 
-    def _load_roster(self) -> Any:
-        """Loads assigned students from the Stage 0.2 manifest."""
+    def _load_roster(self) -> List[str]:
+        """Loads assigned students from the Stage 0.2 manifest without synthetic fallbacks."""
         if self.manifest_path.exists():
-            with open(self.manifest_path, "r") as f:
+            with open(self.manifest_path, "r", encoding="utf-8") as f:
                 data = GroupManifest.model_validate_json(f.read())
                 return list(data.role_assignments.values())
-        return ["Student_A", "Student_B", "Student_C", "Student_D"]
+        return []
 
     def _parse_git_history(self) -> Any:
-        """Extracts commit frequency and line additions per author."""
+        """Extracts commit frequency and line additions per author from a verified git repository."""
+        if git is None:
+            raise RuntimeError(
+                "GitPython is required for authentic git telemetry auditing; synthetic fallbacks are prohibited."
+            )
         try:
             repo = git.Repo(self.group_dir)
-            for commit in repo.iter_commits():
-                author = commit.author.name
-                # Simple heuristic matching to roster
-                matched_member = next((m for m in self.members if m.lower() in author.lower()), author)
-                
-                self.telemetry_data[matched_member]["commits"] += 1
-                self.telemetry_data[matched_member]["lines_added"] += commit.stats.total['insertions']
-        except git.exc.InvalidGitRepositoryError:
-            logger_msg = "Notice: Local workspace not a git repository. Initializing default roster telemetry tracking."
-            logger.info(f"ℹ️ {logger_msg}")
-            # Inject baseline roster metrics if testing locally without active git repo
-            for i, member in enumerate(self.members):
-                self.telemetry_data[member]["commits"] = 10 + (i * 2) if i != 3 else 1
-                self.telemetry_data[member]["lines_added"] = 150 + (i * 10) if i != 3 else 5
+            commits = list(repo.iter_commits())
+        except (git.exc.InvalidGitRepositoryError, git.exc.NoSuchPathError) as exc:
+            raise RuntimeError(
+                f"Workspace {self.group_dir} is not a valid git repository; synthetic telemetry fallback is prohibited."
+            ) from exc
+        except (git.exc.GitCommandError, ValueError) as exc:
+            raise RuntimeError(
+                f"Git repository {self.group_dir} has no verifiable commit history."
+            ) from exc
+
+        if not commits:
+            raise RuntimeError(
+                f"Git repository {self.group_dir} has no verifiable commit history."
+            )
+
+        for commit in commits:
+            author = commit.author.name
+            matched_member = next((m for m in self.members if m.lower() in author.lower()), author)
+            self.telemetry_data[matched_member]["commits"] += 1
+            self.telemetry_data[matched_member]["lines_added"] += commit.stats.total["insertions"]
 
     def _analyze_ast_complexity(self) -> Any:
         """
         Extracts code cells from Jupyter notebooks and evaluates structural complexity.
-        Simulates attribution of AST weight to primary authors based on git density.
+        Attributes AST weight to verified git authors proportionally to line insertions.
         """
         total_ast_nodes = 0
         for nb_file in self.group_dir.rglob("*.ipynb"):
@@ -134,7 +145,7 @@ class CURETelemetryAuditor:
             data["ici_score"] = round(c_score + a_score, 1)
 
     def _provide_socratic_feedback(self, error_trace: str) -> str:
-        """Queries a local vector store (mock) to return Socratic questions for tracebacks."""
+        """Returns deterministic rule-based Socratic prompts for quantum-chemistry tracebacks."""
         if "SCF_NONCONV" in error_trace:
             return "Pedagogical Prompt: Why might the Self-Consistent Field (SCF) cycle fail to converge? Have you checked your basis set or multiplicity?"
         return "Pedagogical Prompt: Review the stack trace. What specific input parameter triggered this?"

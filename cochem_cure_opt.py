@@ -19,7 +19,14 @@ try:
     from ase.io import read, write
     from ase import Atoms
     from pyscf import gto, scf
+    HAS_QUANTUM = True
 except ImportError as e:
+    HAS_QUANTUM = False
+    read = None
+    write = None
+    Atoms = Any
+    gto = None
+    scf = None
     logger.warning(f"⚠️ Critical Dependency Missing: {e}")
 
 class CUREIsomerDiscovery:
@@ -53,6 +60,11 @@ class CUREIsomerDiscovery:
 
     def _fast_pyscf_eval(self, atoms: Atoms) -> float:
         """Runs a lightweight PySCF single point energy check for pedagogical speed."""
+        if not HAS_QUANTUM or gto is None or scf is None:
+            raise RuntimeError(
+                "[MISSING DEPENDENCY] PySCF and ASE are required for authentic conformer energy evaluation; "
+                "synthetic fallbacks are prohibited."
+            )
         mol = gto.Mole()
         mol.atom = [(atom.symbol, atom.position) for atom in atoms]
         mol.basis = 'def2-svp' # Lightweight basis for rapid CURE lab screening
@@ -63,7 +75,9 @@ class CUREIsomerDiscovery:
         mf = scf.RHF(mol)
         mf.verbose = 0 # Suppress noisy standard output in notebook
         energy = mf.kernel()
-        return energy
+        if not mf.converged:
+            raise RuntimeError("PySCF RHF calculation failed to achieve SCF convergence.")
+        return float(energy)
 
     def _generate_conformers(self, base_atoms: Atoms, num_samples: int = 3, seed: float = None) -> Any:
         """Generates stochastic structural variations and screens their energies."""
