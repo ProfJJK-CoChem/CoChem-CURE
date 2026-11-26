@@ -48,7 +48,7 @@ class CUREMicrowavePredictor:
             'O': 15.9949146196,
             'F': 18.9984031627,
             'Cl': 34.968852682,
-            'S': 34.9690336
+            'S': 31.97207100
         }
         
         # Conversion factor: amu * Angstrom^2 to MHz (derived from h / 8*pi^2*c*I)
