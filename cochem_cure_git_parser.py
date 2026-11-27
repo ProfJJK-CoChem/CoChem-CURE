@@ -6,7 +6,7 @@ logger = logging.getLogger(__name__)
 
 import subprocess
 from pathlib import Path
-from typing import Dict, Any, List, Union, Optional
+from typing import Dict, Any, Union
 
 class GitCollusionParser:
     """

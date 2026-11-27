@@ -7,7 +7,6 @@ This is the central entry point for the CURE (Course-Based Undergraduate Researc
 """
 
 import os
-import sys
 import json
 from pathlib import Path
 from typing import Any
@@ -95,11 +94,14 @@ class CUREOrchestrator:
         # 1. Telemetry Audit Stage
         if CURETelemetryAuditor:
             try:
-                auditor = CURETelemetryAuditor(workspace_root=str(target_path.parent))
+                auditor = CURETelemetryAuditor(
+                    group_id=target_path.name,
+                    workspace_root=str(target_path.parent),
+                )
                 auditor._parse_git_history()
                 auditor._analyze_ast_complexity()
                 auditor._calculate_ici()
-                results["telemetry"] = auditor.telemetry_data
+                results["telemetry"] = dict(auditor.telemetry_data)
                 results["stages_completed"].append("07_Telemetry_Audit")
             except NotImplementedError as err:
                 logger.warning(f"⚠️ Telemetry not implemented: {err}")
@@ -116,9 +118,11 @@ class CUREOrchestrator:
         # 2. Microwave Prediction Stage
         if CUREMicrowavePredictor:
             try:
-                predictor = CUREMicrowavePredictor()
-                # Dummy call mapping to the real interface
-                predictor_results = predictor.run_prediction(target_path) if hasattr(predictor, 'run_prediction') else None
+                predictor = CUREMicrowavePredictor(
+                    group_id=target_path.name,
+                    workspace_root=str(target_path.parent),
+                )
+                predictor_results = predictor.run_prediction()
                 results["microwave_prediction"] = predictor_results
                 results["stages_completed"].append("05_Microwave_Prediction")
             except NotImplementedError as err:

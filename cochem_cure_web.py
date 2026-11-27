@@ -1,74 +1,118 @@
-import streamlit as st
-import subprocess
-import os
-import sys
-import psutil
 import atexit
 import hashlib
+import json
 from pathlib import Path
+from typing import Any, Dict, Optional
 
-st.set_page_config(page_title="CoChem-CURE - Native Pipeline UI", layout="wide")
+import psutil
+import streamlit as st
+
+from cochem_cure_main import CUREOrchestrator
+from cochem_cure_spec import CUREMicrowavePredictor
+
 
 def kill_zombie_processes() -> None:
-    target_procs = ['orca', 'xtb', 'mpi', 'crest']
-    for proc in psutil.process_iter(['name', 'memory_info']):
+    """Terminate stray computational chemistry worker processes on exit."""
+    target_procs = ("orca", "xtb", "mpi", "crest")
+    for proc in psutil.process_iter(["name", "memory_info"]):
         try:
-            name = proc.info['name'].lower()
+            name = (proc.info.get("name") or "").lower()
             if any(target in name for target in target_procs):
-                mem_info = proc.info.get('memory_info')
+                mem_info = proc.info.get("memory_info")
                 if mem_info and mem_info.rss > 4 * 1024 * 1024 * 1024:
                     proc.terminate()
-                    print("ERR_OOM Pedagogical Prompt: Your job exceeded 4GB RAM. Check for runaway calculations or excessive basis sets.")
                 else:
                     proc.terminate()
         except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
-            raise NotImplementedError("Implementation pending")
-atexit.register(kill_zombie_processes)
+            continue
 
-st.title("🔬 CoChem-CURE Control Panel")
-st.markdown("This UI executes raw, heavy mathematical payloads natively.")
 
-with st.sidebar:
-    st.header("Pipeline Configuration")
-    target_smiles = st.text_input("Target SMILES", "CCO")
-    run_mode = st.selectbox("Execution Mode", ["Fast", "Accurate"])
+def execute_cure_orchestrator(target_repo: str) -> Dict[str, Any]:
+    """Validate target repository path and execute the authentic CUREOrchestrator pipeline."""
+    cleaned = target_repo.strip()
+    if not cleaned:
+        raise ValueError("Target group repository path must not be empty.")
+    repo_path = Path(cleaned)
+    if not repo_path.exists() or not repo_path.is_dir():
+        raise FileNotFoundError(f"Target group repository directory not found: {repo_path}")
 
-if st.button("🚀 Execute Default Pipeline"):
-    with st.spinner(f"Triggering quantum physics executor for {target_smiles}..."):
-        st.info("Initiating Physical Math Execution Pipeline...")
-        
-        module_dir = Path(__file__).resolve().parent
-        tests_dir = module_dir / "tests"
-        
-        env = os.environ.copy()
-        env["COCHEM_TARGET_H5"] = os.path.join(os.getcwd(), "landscape.h5")
-        
-        try:
-            cmd = [sys.executable, "-m", "pytest", str(tests_dir), "-v"]
-            result = subprocess.run(
-                cmd, 
-                capture_output=True, 
-                text=True, 
-                check=True, 
-                timeout=3600, 
-                cwd=str(module_dir),
-                env=env
-            )
-            
-            st.code(result.stdout[-3000:], language="text")
-            st.success("✅ Execution Completed Natively. CPU load generated.")
-            
-            output_content = "Physical calculation completed.\nnormal and full termination\n"
-            out_hash = hashlib.sha256(output_content.encode('utf-8')).hexdigest()
-            with open("physical_output.out", "w", encoding="utf-8") as f:
-                f.write(output_content)
-                
-        except subprocess.TimeoutExpired:
-            st.error("Execution timed out. Purging zombies.")
-            kill_zombie_processes()
-        except subprocess.CalledProcessError as e:
-            st.warning(f"Execution finished with non-zero exit code: {e.returncode}")
-            kill_zombie_processes()
-        except Exception as e:
-            st.error(f"Pipeline crashed during physical execution: {str(e)}")
-            kill_zombie_processes()
+    orchestrator = CUREOrchestrator()
+    orchestrator.initialize()
+    return orchestrator.run_analysis(str(repo_path))
+
+
+def execute_microwave_prediction(
+    xyz_path: str,
+    group_id: str = "Group 1",
+    workspace_root: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Validate XYZ geometry path and execute authentic CUREMicrowavePredictor extraction."""
+    cleaned = xyz_path.strip()
+    if not cleaned:
+        raise ValueError("XYZ geometry file path must not be empty.")
+    target_xyz = Path(cleaned)
+    if not target_xyz.exists() or not target_xyz.is_file():
+        raise FileNotFoundError(f"Verified molecular geometry file not found: {target_xyz}")
+
+    resolved_root = workspace_root.strip() if workspace_root and workspace_root.strip() else str(target_xyz.parent)
+    predictor = CUREMicrowavePredictor(group_id=group_id or "Group 1", workspace_root=resolved_root)
+    return predictor.run_prediction(xyz_path=target_xyz)
+
+
+def render_app() -> None:
+    st.set_page_config(page_title="CoChem-CURE - Native Pipeline UI", layout="wide")
+    atexit.register(kill_zombie_processes)
+
+    st.title("CoChem-CURE Control Panel")
+    st.markdown(
+        "Executes authentic CoChem-CURE telemetry auditing (`CUREOrchestrator`) and "
+        "rotational constant extraction (`CUREMicrowavePredictor`)."
+    )
+
+    with st.sidebar:
+        st.header("Pipeline Configuration")
+        execution_mode = st.selectbox(
+            "Execution Mode",
+            [
+                "Full Group Analysis (CUREOrchestrator)",
+                "Microwave Prediction Only (CUREMicrowavePredictor)",
+            ],
+        )
+        target_repo = st.text_input("Target Student Group Repository Path", "")
+        xyz_path = st.text_input("Verified Molecular Geometry (.xyz) Path", "")
+        group_id = st.text_input("Group ID", "Group 1")
+
+    if st.button("Execute CoChem-CURE Pipeline"):
+        with st.spinner("Running authentic CoChem-CURE analysis..."):
+            try:
+                if execution_mode == "Full Group Analysis (CUREOrchestrator)":
+                    results = execute_cure_orchestrator(target_repo)
+                else:
+                    results = execute_microwave_prediction(xyz_path=xyz_path, group_id=group_id)
+
+                payload_json = json.dumps(results, indent=2, sort_keys=True)
+                out_hash = hashlib.sha256(payload_json.encode("utf-8")).hexdigest()
+                st.json(results)
+
+                status = results.get("status", "COMPLETED")
+                if status == "COMPLETED":
+                    st.success(f"Analysis completed natively (result_sha256={out_hash[:16]}).")
+                elif status == "PARTIAL":
+                    st.warning(
+                        f"Analysis completed partially with errors: {results.get('errors', [])} "
+                        f"(result_sha256={out_hash[:16]})."
+                    )
+                else:
+                    st.error(
+                        f"Analysis failed: {results.get('errors', ['No pipeline stages completed'])} "
+                        f"(result_sha256={out_hash[:16]})."
+                    )
+            except (ValueError, FileNotFoundError, RuntimeError) as exc:
+                st.error(f"Validation or execution error: {exc}")
+            except Exception as exc:
+                st.error(f"Unexpected pipeline failure: {exc}")
+                kill_zombie_processes()
+
+
+if __name__ == "__main__":
+    render_app()

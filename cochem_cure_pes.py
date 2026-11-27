@@ -1,11 +1,9 @@
 import logging
 logger = logging.getLogger(__name__)
-import hashlib  # SHA-256 artifact provenance tracking
 # Copyright 2026 CoChem Project Family. All rights reserved.
 # Apache License 2.0
 # Stage 4.0 - CoChem-CURE PES Mapping & Counterpoise Correction
 
-import os
 import json
 import time
 import numpy as np
@@ -13,13 +11,18 @@ import ipywidgets as widgets
 import plotly.graph_objects as go
 from pathlib import Path
 from typing import Any
-from IPython.display import display, HTML, clear_output
+from IPython.display import display, clear_output
 
 # Safe imports for computational engines
 try:
     from ase.io import read
     from pyscf import gto, scf
+    HAS_QUANTUM = True
 except ImportError as e:
+    HAS_QUANTUM = False
+    read = None
+    gto = None
+    scf = None
     logger.warning(f"⚠️ Critical Dependency Missing: {e}")
 
 class CUREPESMapper:
@@ -68,28 +71,48 @@ class CUREPESMapper:
         Calculates the Counterpoise-corrected interaction energy.
         E_int^CP = E_complex - E_A(ghost_B) - E_B(ghost_A)
         """
+        if not HAS_QUANTUM or gto is None or scf is None:
+            raise RuntimeError(
+                "[MISSING DEPENDENCY] PySCF and ASE are required for Counterpoise PES calculations; "
+                "synthetic fallbacks are prohibited."
+            )
         # 1. Complex Energy
         mol_ab = gto.M(atom=[(a.symbol, a.position) for a in atoms], basis='def2-svp')
-        e_ab = scf.RHF(mol_ab).run(verbose=0).e_tot
+        mf_ab = scf.RHF(mol_ab).run(verbose=0)
+        if not mf_ab.converged:
+            raise RuntimeError("PySCF RHF failed to converge for complex AB.")
+        e_ab = float(mf_ab.e_tot)
         
         # 2. Fragment A with Ghost B
-        ghost_b = [(f"GH:{atoms[i].symbol}", atoms[i].position) for i in frag_b_idx]
+        ghost_b = [(f"ghost:{atoms[i].symbol}", atoms[i].position) for i in frag_b_idx]
         real_a = [(atoms[i].symbol, atoms[i].position) for i in frag_a_idx]
         mol_a_ghost = gto.M(atom=real_a + ghost_b, basis='def2-svp')
-        e_a_ghost = scf.RHF(mol_a_ghost).run(verbose=0).e_tot
+        mf_ag = scf.RHF(mol_a_ghost).run(verbose=0)
+        if not mf_ag.converged:
+            raise RuntimeError("PySCF RHF failed to converge for Fragment A with ghost B.")
+        e_a_ghost = float(mf_ag.e_tot)
         
         # 3. Fragment B with Ghost A
-        ghost_a = [(f"GH:{atoms[i].symbol}", atoms[i].position) for i in frag_a_idx]
+        ghost_a = [(f"ghost:{atoms[i].symbol}", atoms[i].position) for i in frag_a_idx]
         real_b = [(atoms[i].symbol, atoms[i].position) for i in frag_b_idx]
         mol_b_ghost = gto.M(atom=real_b + ghost_a, basis='def2-svp')
-        e_b_ghost = scf.RHF(mol_b_ghost).run(verbose=0).e_tot
+        mf_bg = scf.RHF(mol_b_ghost).run(verbose=0)
+        if not mf_bg.converged:
+            raise RuntimeError("PySCF RHF failed to converge for Fragment B with ghost A.")
+        e_b_ghost = float(mf_bg.e_tot)
         
         # 4. Isolated Monomers (for uncorrected comparison)
         mol_a = gto.M(atom=real_a, basis='def2-svp')
-        e_a = scf.RHF(mol_a).run(verbose=0).e_tot
+        mf_a = scf.RHF(mol_a).run(verbose=0)
+        if not mf_a.converged:
+            raise RuntimeError("PySCF RHF failed to converge for isolated Fragment A.")
+        e_a = float(mf_a.e_tot)
         
         mol_b = gto.M(atom=real_b, basis='def2-svp')
-        e_b = scf.RHF(mol_b).run(verbose=0).e_tot
+        mf_b = scf.RHF(mol_b).run(verbose=0)
+        if not mf_b.converged:
+            raise RuntimeError("PySCF RHF failed to converge for isolated Fragment B.")
+        e_b = float(mf_b.e_tot)
         
         uncorrected_int = e_ab - (e_a + e_b)
         cp_corrected_int = e_ab - (e_a_ghost + e_b_ghost)

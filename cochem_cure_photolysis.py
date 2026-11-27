@@ -8,14 +8,13 @@ Zero fake/mocked energy or spin contamination returns.
 """
 
 import logging
-from pathlib import Path
-from typing import Dict, Any, Optional, Tuple
+from typing import Dict, Any, Tuple
 import numpy as np
 
 logger = logging.getLogger(__name__)
 
 try:
-    from ase import Atoms
+    from ase import Atoms  # noqa: F401
     from pyscf import gto, scf
     HAS_QUANTUM = True
 except ImportError:

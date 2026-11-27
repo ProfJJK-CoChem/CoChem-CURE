@@ -1,0 +1,195 @@
+{
+  "schema_version": "cochem.course-provider/1",
+  "course_id": "CHEM411",
+  "display_code": "CHEM 411",
+  "aliases": [
+    "CHEM411",
+    "CHEM 411",
+    "CHEM-411",
+    "CHEM_411",
+    "PCHEM2",
+    "PCHEMII"
+  ],
+  "title": "Physical Chemistry II (Quantum Chemistry & Molecular Spectroscopy)",
+  "subtitle": "Local WSL2 Quantum Mechanics Demonstrators, Ab Initio Electronic Structure, Rotational/Vibrational Spectroscopy, and CoChem-LABS",
+  "institution": "Cumberland University",
+  "collaborator_institution": "Tennessee Tech University",
+  "instructor": "Dr. Joshua J. Klaassen",
+  "summary": "Physical Chemistry II pathway on local WSL2 pairing CoChem-LABS quantum/spectroscopy demonstrators with PySCF, local ORCA 6.1.1, IsotopologueSpectroscopyEngine, Pickett SPCAT, and cryptographic FactLedger verification.",
+  "execution_stack": {
+    "primary": "Local WSL2 Ubuntu",
+    "activation_command": "source ~/CoChem_Workstation_Direct/activate_cochem_wsl.sh",
+    "submission_surface": "Canvas (Lab Report PDF + FactLedger SHA-256 + cochem.student-handoff/2 .zip + .zip.sha256)",
+    "auditing_model": "CoChem-ORACLE (zero-LLM Student Data Auditing Model)"
+  },
+  "deprecated_surfaces": [
+    "classroom50",
+    "GitHub Codespaces",
+    "GitHub Actions compute"
+  ],
+  "engines": [
+    "CoChem-LABS",
+    "PySCF",
+    "ORCA 6.1.1",
+    "GFN2-xTB",
+    "CoChem-BASE IsotopologueSpectroscopyEngine",
+    "Pickett SPCAT/SPFIT",
+    "CoChem-SCRIBE"
+  ],
+  "tools_and_scripts": [
+    "cochem-labs",
+    "cochem_base.spectroscopy.isotopologue.IsotopologueSpectroscopyEngine",
+    "scripts/spcat_runner.py",
+    "cochem-scribe",
+    "scripts/fact_ledger.py",
+    "student/handoff.py"
+  ],
+  "handoff_contract": {
+    "schema": "cochem.student-handoff/2",
+    "course_id": "CHEM411",
+    "collaborator_institution": "Tennessee Tech University",
+    "allowed_target_continuations": [
+      "workstation",
+      "colab_gpu",
+      "gcp_spot"
+    ],
+    "default_target_continuation": "workstation",
+    "dlpno_allowed": false
+  },
+  "milestones": [
+    {
+      "milestone_id": "M1",
+      "title": "Model Quantum Systems & Variational Principles (CoChem-LABS)",
+      "module_ids": [
+        "M1"
+      ],
+      "deliverables": [
+        "Verified WSL2 environment receipt",
+        "CoChem-LABS quantum-mechanics demonstrator outputs (particle-in-a-box, harmonic oscillator, rigid rotor, NMR multiplet checks)"
+      ],
+      "verification_checks": [
+        "cochem-labs runs cleanly in local WSL2",
+        "Eigenvalues and degeneracy patterns match exact analytical benchmarks"
+      ]
+    },
+    {
+      "milestone_id": "M2",
+      "title": "Ab Initio Electronic Structure, Hartree-Fock & Electron Correlation (PySCF / ORCA 6.1.1)",
+      "module_ids": [
+        "M2"
+      ],
+      "deliverables": [
+        "Basis-set convergence study (def2-SVP -> def2-TZVP / cc-pVTZ) and correlation energy analysis"
+      ],
+      "verification_checks": [
+        "All SCF calculations reach strict convergence (mf.converged is True)",
+        "Zero DLPNO methods used (canonical correlation or DFT only)"
+      ]
+    },
+    {
+      "milestone_id": "M3",
+      "title": "Rotational, Rovibrational & Isotopologue Molecular Spectroscopy",
+      "module_ids": [
+        "M3"
+      ],
+      "deliverables": [
+        "Isotopologue rotational constant and vibrational frequency shift tables",
+        "Pickett SPCAT microwave spectrum prediction via scripts/spcat_runner.py"
+      ],
+      "verification_checks": [
+        "IsotopologueSpectroscopyEngine computes authentic A_e_MHz, B_e_MHz, C_e_MHz, and inertial_defect_amu_A2",
+        "scripts/spcat_runner.py runs compiled local spcat cleanly"
+      ]
+    },
+    {
+      "milestone_id": "M4",
+      "title": "Spectroscopy Capstone, Publication Figures & FactLedger Verification",
+      "module_ids": [
+        "M4"
+      ],
+      "deliverables": [
+        "CoChem-SCRIBE figures",
+        "FactLedger.json and FactLedger.md",
+        "Verified CHEM411 cochem.student-handoff/2 .zip + .zip.sha256"
+      ],
+      "verification_checks": [
+        "python scripts/fact_ledger.py --verify results/FactLedger.json prints verified: true",
+        "python student/handoff.py verification exits 0"
+      ]
+    }
+  ],
+  "pathway_modules": [
+    {
+      "id": "M1",
+      "order": 1,
+      "title": "WSL2 Setup & CoChem-LABS Quantum Mechanics Demonstrators",
+      "objective": "Activate local WSL2 Ubuntu and run authentic CoChem-LABS quantum-mechanics and spectroscopy demonstrators.",
+      "engines": [
+        "WSL2 Ubuntu",
+        "CoChem-BASE",
+        "CoChem-LABS"
+      ],
+      "key_commands": [
+        "source ~/CoChem_Workstation_Direct/activate_cochem_wsl.sh",
+        "cochem-cli status --json",
+        "cochem-labs --help"
+      ],
+      "expected_outputs": [
+        "Quantum mechanics demonstrator report"
+      ]
+    },
+    {
+      "id": "M2",
+      "order": 2,
+      "title": "Electronic Structure & Basis-Set Convergence (PySCF / ORCA 6.1.1)",
+      "objective": "Compare RHF, DFT, and canonical correlated energies across systematic basis sets in PySCF and local ORCA 6.1.1.",
+      "engines": [
+        "PySCF",
+        "ORCA 6.1.1"
+      ],
+      "key_commands": [
+        "python -c \"import pyscf; print(pyscf.__version__)\""
+      ],
+      "expected_outputs": [
+        "Basis-set convergence JSON and energy table"
+      ]
+    },
+    {
+      "id": "M3",
+      "order": 3,
+      "title": "Rotational & Vibrational Spectroscopy (IsotopologueSpectroscopyEngine & SPCAT)",
+      "objective": "Calculate equilibrium rotational constants, inertial defects, isotopic frequency shifts, and Pickett SPCAT transition catalogs.",
+      "engines": [
+        "GFN2-xTB",
+        "IsotopologueSpectroscopyEngine",
+        "Pickett SPCAT"
+      ],
+      "key_commands": [
+        "python scripts/spcat_runner.py --help"
+      ],
+      "expected_outputs": [
+        "Isotopologue observables JSON",
+        "SPCAT catalog JSON"
+      ]
+    },
+    {
+      "id": "M4",
+      "order": 4,
+      "title": "FactLedger Provenance & CHEM411 Handoff Verification",
+      "objective": "Render figures with CoChem-SCRIBE, build FactLedger.json, and verify a CHEM411 cochem.student-handoff/2 bundle.",
+      "engines": [
+        "CoChem-SCRIBE",
+        "scripts/fact_ledger.py",
+        "student/handoff.py"
+      ],
+      "key_commands": [
+        "python scripts/fact_ledger.py --verify results/FactLedger.json"
+      ],
+      "expected_outputs": [
+        "results/FactLedger.json",
+        "Verified CHEM411 handoff archive"
+      ]
+    }
+  ],
+  "guide_filename": "CHEM411_STEP_BY_STEP_GUIDE.md"
+}

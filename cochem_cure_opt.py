@@ -1,17 +1,15 @@
 import logging
 logger = logging.getLogger(__name__)
-import hashlib  # SHA-256 artifact provenance tracking
 # Copyright 2026 CoChem Project Family. All rights reserved.
 # Apache License 2.0
 # Stage 2.0 - CoChem-CURE Stable Isomer Discovery & PySCF Energy Screening
 
-import os
 import json
 import numpy as np
 import ipywidgets as widgets
 from pathlib import Path
 from typing import Any
-from IPython.display import display, HTML, clear_output
+from IPython.display import display, clear_output
 import py3Dmol
 
 # Safe imports for computational engines
@@ -19,7 +17,14 @@ try:
     from ase.io import read, write
     from ase import Atoms
     from pyscf import gto, scf
+    HAS_QUANTUM = True
 except ImportError as e:
+    HAS_QUANTUM = False
+    read = None
+    write = None
+    Atoms = Any
+    gto = None
+    scf = None
     logger.warning(f"⚠️ Critical Dependency Missing: {e}")
 
 class CUREIsomerDiscovery:
@@ -53,6 +58,11 @@ class CUREIsomerDiscovery:
 
     def _fast_pyscf_eval(self, atoms: Atoms) -> float:
         """Runs a lightweight PySCF single point energy check for pedagogical speed."""
+        if not HAS_QUANTUM or gto is None or scf is None:
+            raise RuntimeError(
+                "[MISSING DEPENDENCY] PySCF and ASE are required for authentic conformer energy evaluation; "
+                "synthetic fallbacks are prohibited."
+            )
         mol = gto.Mole()
         mol.atom = [(atom.symbol, atom.position) for atom in atoms]
         mol.basis = 'def2-svp' # Lightweight basis for rapid CURE lab screening
@@ -63,12 +73,14 @@ class CUREIsomerDiscovery:
         mf = scf.RHF(mol)
         mf.verbose = 0 # Suppress noisy standard output in notebook
         energy = mf.kernel()
-        return energy
+        if not mf.converged:
+            raise RuntimeError("PySCF RHF calculation failed to achieve SCF convergence.")
+        return float(energy)
 
     def _generate_conformers(self, base_atoms: Atoms, num_samples: int = 3, seed: float = None) -> Any:
         """Generates stochastic structural variations and screens their energies."""
         self.isomers = [base_atoms.copy()]
-        logger.info(f"⚙️ Running PySCF Reference Energy...")
+        logger.info("⚙️ Running PySCF Reference Energy...")
         self.energies = [self._fast_pyscf_eval(base_atoms)]
         
         if seed is None:
@@ -177,7 +189,7 @@ class CUREIsomerDiscovery:
                 write(str(self.output_dir / "global_min.xyz"), self.isomers[0])
                 
                 logger.info(f"✅ Reflection strictly logged to {ref_path.name}")
-                logger.info(f"✅ Global minimum structure locked.")
+                logger.info("✅ Global minimum structure locked.")
                 logger.info("🚀 Ready for Stage 3.0: High-Precision Optimization & CBS Extrapolation.")
                 self.submit_reflection_btn.disabled = True
                 self.reflection_text.disabled = True

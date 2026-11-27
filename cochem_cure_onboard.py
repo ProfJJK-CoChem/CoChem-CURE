@@ -1,16 +1,14 @@
 import logging
 logger = logging.getLogger(__name__)
-import hashlib  # SHA-256 artifact provenance tracking
 # Copyright 2026 CoChem Project Family. All rights reserved.
 # Apache License 2.0
 # Stage 0.2 - CoChem-CURE Interactive Student Onboarding Dashboard
 
-import os
 import json
 import pathlib
 from typing import Any
 import ipywidgets as widgets
-from IPython.display import display, HTML, clear_output
+from IPython.display import display, clear_output
 
 class CoChemCUREOnboarder:
     """
@@ -142,7 +140,7 @@ class CoChemCUREOnboarder:
                         
                     logger.info(f"✅ Workspace safely provisioned at: {group_dir}")
                     logger.info(f"✅ Role assignments locked to {manifest_path.name}")
-                    logger.info(f"✅ Didactic conceptual mapping acknowledged.")
+                    logger.info("✅ Didactic conceptual mapping acknowledged.")
                     logger.info("\n🚀 Ready for Stage 1.1: Initial Geometry Intake & Validation.")
                     
                 except Exception as e:

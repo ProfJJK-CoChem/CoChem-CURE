@@ -1,11 +1,9 @@
 import logging
 logger = logging.getLogger(__name__)
-import hashlib  # SHA-256 artifact provenance tracking
 # Copyright 2026 CoChem Project Family. All rights reserved.
 # Apache License 2.0
 # Stage 3.0 - CoChem-CURE High-Precision DFT Optimization & Dispatch
 
-import os
 import json
 import time
 import h5py
@@ -13,8 +11,7 @@ import numpy as np
 import ipywidgets as widgets
 from pathlib import Path
 from typing import Any
-from IPython.display import display, HTML, clear_output
-import py3Dmol
+from IPython.display import display, clear_output
 
 class CUREDFTOptimizer:
     """
@@ -107,7 +104,7 @@ class CUREDFTOptimizer:
                     return
                 try:
                     job_file = self.dispatch_to_queue()
-                    logger.info(f"✅ Job successfully packaged and dispatched to batch queue.")
+                    logger.info("✅ Job successfully packaged and dispatched to batch queue.")
                     logger.info(f"📁 Payload: {job_file.name}")
                     logger.info("⏳ The GitHub Actions / Local worker will process this shortly.")
                     logger.info("👉 Click 'Poll Job Status' to check for completion.")
@@ -132,11 +129,11 @@ class CUREDFTOptimizer:
                     with h5py.File(completed_file, 'r') as h5:
                         energy = h5['energy'][()]
                         frequencies = h5['frequencies'][:]
-                        opt_coords = h5['optimized_geometry'][:]
-                        symbols = [sym.decode('utf-8') for sym in h5['symbols'][:]]
+                        _ = h5['optimized_geometry'][:]
+                        _ = [sym.decode('utf-8') for sym in h5['symbols'][:]]
                         
                     logger.info(f"⚡ Final Electronic Energy: {energy:.6f} Hartrees")
-                    logger.info(f"〰️ Lowest 5 Vibrational Frequencies (cm^-1):")
+                    logger.info("〰️ Lowest 5 Vibrational Frequencies (cm^-1):")
                     for i, freq in enumerate(frequencies[:5]):
                         marker = "⚠️ IMAGINARY" if freq < 0 else "✅ REAL"
                         logger.info(f"   Mode {i+1}: {freq:.2f} cm^-1  {marker}")

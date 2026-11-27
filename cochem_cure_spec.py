@@ -1,6 +1,5 @@
 import logging
 logger = logging.getLogger(__name__)
-import hashlib  # SHA-256 artifact provenance tracking
 # Copyright 2026 CoChem Project Family. All rights reserved.
 # Apache License 2.0
 # Stage 5.0 - CoChem-CURE Rotational Constant Extraction (Prediction Only)
@@ -10,13 +9,19 @@ import time
 import numpy as np
 import ipywidgets as widgets
 from pathlib import Path
-from typing import Any
-from IPython.display import display, HTML, clear_output
+from typing import Any, Dict, Optional, Union
+from IPython.display import display, clear_output
 
 # Safe imports
 try:
     from ase.io import read
+    from ase.data import atomic_masses, atomic_numbers
+    HAS_ASE = True
 except ImportError as e:
+    HAS_ASE = False
+    read = None
+    atomic_masses = None
+    atomic_numbers = None
     logger.warning(f"⚠️ Critical Dependency Missing: {e}")
 
 class CUREMicrowavePredictor:
@@ -27,9 +32,10 @@ class CUREMicrowavePredictor:
     def __init__(self, group_id: str = "Group 1", workspace_root: str = "/workspace") -> None:
         self.group_id = group_id.lower().replace(" ", "_")
         self.group_dir = Path(workspace_root) / self.group_id
-        
-        # We fall back to Stage 2's global_min if Stage 3's HDF5/XYZ isn't explicitly extracted in this mock
-        self.input_xyz = self.group_dir / "02_Isomer_Discovery" / "global_min.xyz"
+
+        stage3_xyz = self.group_dir / "03_DFT_Optimization" / "opt_geometry.xyz"
+        stage2_xyz = self.group_dir / "02_Isomer_Discovery" / "global_min.xyz"
+        self.input_xyz = stage3_xyz if stage3_xyz.exists() else stage2_xyz
         self.output_dir = self.group_dir / "05_Microwave_Prediction"
         self.output_dir.mkdir(parents=True, exist_ok=True)
         
@@ -41,7 +47,7 @@ class CUREMicrowavePredictor:
             'O': 15.9949146196,
             'F': 18.9984031627,
             'Cl': 34.968852682,
-            'S': 34.9690336
+            'S': 31.97207100
         }
         
         # Conversion factor: amu * Angstrom^2 to MHz (derived from h / 8*pi^2*c*I)
@@ -66,17 +72,28 @@ class CUREMicrowavePredictor:
         manifest_path = self.group_dir / "group_manifest.json"
         if not manifest_path.exists():
             return False
-        with open(manifest_path, "r") as f:
+        with open(manifest_path, "r", encoding="utf-8") as f:
             data = json.loads(f.read())
-            return "Spectroscopic Analyst" in data.get("role_assignments", {})
+            roles = data.get("role_assignments", {})
+            return "Spectroscopic Analyst" in roles or "Spectroscopic Analyst" in roles.values()
+
+    def _resolve_atomic_mass(self, symbol: str) -> float:
+        """Returns exact principal isotopic mass or IUPAC atomic mass; fails closed on unknown symbols."""
+        if symbol in self.exact_masses:
+            return self.exact_masses[symbol]
+        if HAS_ASE and atomic_numbers is not None and atomic_masses is not None and symbol in atomic_numbers:
+            return float(atomic_masses[atomic_numbers[symbol]])
+        raise ValueError(f"Unsupported or unknown atomic symbol for inertia tensor calculation: {symbol!r}")
 
     def _calculate_tensors(self, atoms) -> Any:
         """Computes Center of Mass and Principal Axes of Inertia."""
         positions = atoms.positions
         symbols = atoms.get_chemical_symbols()
-        
+        if len(symbols) == 0:
+            raise ValueError("Cannot compute inertia tensor for an empty molecular geometry.")
+
         # 1. Map Exact Masses
-        masses = np.array([self.exact_masses.get(sym, 12.0) for sym in symbols])
+        masses = np.array([self._resolve_atomic_mass(sym) for sym in symbols], dtype=float)
         total_mass = np.sum(masses)
         
         # 2. Shift to Center of Mass
@@ -99,6 +116,37 @@ class CUREMicrowavePredictor:
         principal_moments = np.sort(eigenvalues)
         
         return principal_moments
+
+    def run_prediction(self, xyz_path: Optional[Union[str, Path]] = None) -> Dict[str, Any]:
+        """Computes authentic principal moments of inertia and rotational constants (A, B, C in MHz)."""
+        if not HAS_ASE or read is None:
+            raise RuntimeError(
+                "ASE is required for authentic geometry ingestion and rotational constant extraction."
+            )
+
+        target_xyz = Path(xyz_path) if xyz_path is not None else self.input_xyz
+        if not target_xyz.exists():
+            raise FileNotFoundError(
+                f"Verified molecular geometry file not found at {target_xyz}; synthetic predictions are prohibited."
+            )
+
+        atoms = read(str(target_xyz))
+        moments = self._calculate_tensors(atoms)
+        constants = [0.0 if moment < 1e-4 else float(self.I_TO_MHZ / moment) for moment in moments]
+        A, B, C = constants
+        kappa = float((2 * B - A - C) / (A - C)) if (A - C) != 0 else 0.0
+
+        out_data: Dict[str, Any] = {
+            "A_MHz": A,
+            "B_MHz": B,
+            "C_MHz": C,
+            "kappa": kappa,
+            "moments_amu_A2": [float(m) for m in moments],
+            "source_xyz": str(target_xyz),
+        }
+        with open(self.output_dir / "predicted_constants.json", "w", encoding="utf-8") as f:
+            json.dump(out_data, f, indent=4)
+        return out_data
 
     def render_ui(self) -> Any:
         """Builds the execution and reflection UI."""

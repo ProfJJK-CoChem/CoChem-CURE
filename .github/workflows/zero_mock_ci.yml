@@ -1,0 +1,24 @@
+name: Zero-Mock and Authentic Engines CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  zero-mock-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: python -B -m pip install pytest
+      - name: Run zero-mock, anti-spoof, and mockup-leak firewall gate
+        run: python -B -m pytest -p no:cacheprovider -q tests/test_zero_mock_and_no_sim_gate.py
