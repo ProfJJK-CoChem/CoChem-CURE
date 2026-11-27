@@ -1,0 +1,188 @@
+{
+  "schema_version": "cochem.course-provider/1",
+  "course_id": "CHEM410",
+  "display_code": "CHEM 410",
+  "aliases": [
+    "CHEM410",
+    "CHEM 410",
+    "CHEM-410",
+    "CHEM_410",
+    "PCHEM1",
+    "PCHEMI"
+  ],
+  "title": "Physical Chemistry I (Thermodynamics, Statistical Mechanics & Kinetics)",
+  "subtitle": "Local WSL2 Statistical Thermodynamics, Partition Functions, Reaction Kinetics, and CoChem-LABS Interactive Demonstrators",
+  "institution": "Cumberland University",
+  "collaborator_institution": "Tennessee Tech University",
+  "instructor": "Dr. Joshua J. Klaassen",
+  "summary": "Physical Chemistry I pathway on local WSL2 pairing CoChem-LABS authentic thermodynamic/kinetic demonstrators with GFN2-xTB, PySCF thermochemistry, CoChem-KINETIC reaction barriers, and cryptographic FactLedger verification.",
+  "execution_stack": {
+    "primary": "Local WSL2 Ubuntu",
+    "activation_command": "source ~/CoChem_Workstation_Direct/activate_cochem_wsl.sh",
+    "submission_surface": "Canvas (Lab Report PDF + FactLedger SHA-256 + cochem.student-handoff/2 .zip + .zip.sha256)",
+    "auditing_model": "CoChem-ORACLE (zero-LLM Student Data Auditing Model)"
+  },
+  "deprecated_surfaces": [
+    "classroom50",
+    "GitHub Codespaces",
+    "GitHub Actions compute"
+  ],
+  "engines": [
+    "CoChem-LABS",
+    "GFN2-xTB",
+    "PySCF",
+    "CoChem-KINETIC",
+    "CoChem-SCRIBE"
+  ],
+  "tools_and_scripts": [
+    "cochem-labs",
+    "cochem-kinetic",
+    "cochem-scribe",
+    "scripts/fact_ledger.py",
+    "student/handoff.py"
+  ],
+  "handoff_contract": {
+    "schema": "cochem.student-handoff/2",
+    "course_id": "CHEM410",
+    "collaborator_institution": "Tennessee Tech University",
+    "allowed_target_continuations": [
+      "workstation",
+      "colab_gpu",
+      "gcp_spot"
+    ],
+    "default_target_continuation": "workstation",
+    "dlpno_allowed": false
+  },
+  "milestones": [
+    {
+      "milestone_id": "M1",
+      "title": "WSL2 Environment Verification & Non-Ideal Gas / Phase Equilibria (CoChem-LABS)",
+      "module_ids": [
+        "M1"
+      ],
+      "deliverables": [
+        "Verified WSL2 environment receipt",
+        "CoChem-LABS thermodynamics and equation-of-state analysis JSON/CSV"
+      ],
+      "verification_checks": [
+        "cochem-cli --version and cochem-labs --help succeed locally",
+        "All numerical tables originate from authentic local calculations"
+      ]
+    },
+    {
+      "milestone_id": "M2",
+      "title": "Statistical Mechanics, Partition Functions & Boltzmann Conformational Thermochemistry",
+      "module_ids": [
+        "M2"
+      ],
+      "deliverables": [
+        "Molecular partition functions and Delta G / Delta H / Delta S thermochemical tables from local xTB/PySCF Hessians"
+      ],
+      "verification_checks": [
+        "Harmonic Hessian contains zero imaginary modes for equilibrium minima",
+        "298.15 K Boltzmann weights sum cleanly to 1.0"
+      ]
+    },
+    {
+      "milestone_id": "M3",
+      "title": "Chemical Kinetics, Transition States & Eyring Rate Constants (CoChem-KINETIC + CoChem-LABS)",
+      "module_ids": [
+        "M3"
+      ],
+      "deliverables": [
+        "Activation barrier and Eyring rate constant analysis from local CoChem-KINETIC / CoChem-LABS runs"
+      ],
+      "verification_checks": [
+        "Transition-state candidates verified with a single imaginary mode",
+        "Temperature dependence matches Arrhenius / Eyring thermodynamics"
+      ]
+    },
+    {
+      "milestone_id": "M4",
+      "title": "Cryptographic FactLedger Provenance & Capstone Synthesis",
+      "module_ids": [
+        "M4"
+      ],
+      "deliverables": [
+        "FactLedger.json and FactLedger.md",
+        "Verified CHEM410 cochem.student-handoff/2 .zip + .zip.sha256"
+      ],
+      "verification_checks": [
+        "python scripts/fact_ledger.py --verify results/FactLedger.json prints verified: true",
+        "python student/handoff.py verification exits 0"
+      ]
+    }
+  ],
+  "pathway_modules": [
+    {
+      "id": "M1",
+      "order": 1,
+      "title": "WSL2 Setup & CoChem-LABS Thermodynamics Demonstrators",
+      "objective": "Activate local WSL2 Ubuntu, verify CoChem-BASE and CoChem-LABS tooling, and analyze real-gas equations of state and safety checks.",
+      "engines": [
+        "WSL2 Ubuntu",
+        "CoChem-BASE",
+        "CoChem-LABS"
+      ],
+      "key_commands": [
+        "source ~/CoChem_Workstation_Direct/activate_cochem_wsl.sh",
+        "cochem-cli status --json",
+        "cochem-labs --help"
+      ],
+      "expected_outputs": [
+        "Thermodynamics demonstrator report"
+      ]
+    },
+    {
+      "id": "M2",
+      "order": 2,
+      "title": "Statistical Thermodynamics & Molecular Partition Functions",
+      "objective": "Compute translational, rotational, and vibrational partition functions from authentic local xTB/PySCF frequencies and evaluate Boltzmann ensembles.",
+      "engines": [
+        "GFN2-xTB",
+        "PySCF",
+        "CoChem-LABS"
+      ],
+      "key_commands": [
+        "xtb molecule.xyz --gfn 2 --ohess"
+      ],
+      "expected_outputs": [
+        "Partition function and thermochemistry JSON"
+      ]
+    },
+    {
+      "id": "M3",
+      "order": 3,
+      "title": "Reaction Kinetics & Barrier Modeling (CoChem-KINETIC)",
+      "objective": "Evaluate reaction barriers, Eyring rate constants, and multi-step kinetic networks locally with CoChem-KINETIC and CoChem-LABS.",
+      "engines": [
+        "CoChem-KINETIC",
+        "CoChem-LABS"
+      ],
+      "key_commands": [
+        "cochem-kinetic --help"
+      ],
+      "expected_outputs": [
+        "Kinetics barrier and rate-constant table"
+      ]
+    },
+    {
+      "id": "M4",
+      "order": 4,
+      "title": "FactLedger Provenance & CHEM410 Handoff Verification",
+      "objective": "Seal primary artifacts into FactLedger.json and verify a CHEM410 cochem.student-handoff/2 archive before Canvas submission.",
+      "engines": [
+        "scripts/fact_ledger.py",
+        "student/handoff.py"
+      ],
+      "key_commands": [
+        "python scripts/fact_ledger.py --verify results/FactLedger.json"
+      ],
+      "expected_outputs": [
+        "results/FactLedger.json",
+        "Verified CHEM410 handoff archive"
+      ]
+    }
+  ],
+  "guide_filename": "CHEM410_STEP_BY_STEP_GUIDE.md"
+}

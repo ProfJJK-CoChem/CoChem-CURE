@@ -1,0 +1,281 @@
+{
+  "schema_version": "cochem.course-provider/1",
+  "course_id": "CHEM311",
+  "display_code": "CHEM 311",
+  "aliases": [
+    "CHEM311",
+    "CHEM 311",
+    "CHEM-311",
+    "CHEM_311",
+    "CoChem-QUEST",
+    "QUEST"
+  ],
+  "title": "Organic Chemistry I (CoChem-QUEST)",
+  "subtitle": "Foundations of 3D Molecular Structure, Conformational Ensembles, Bonding, and Rotational/Vibrational Spectroscopy",
+  "institution": "Cumberland University",
+  "collaborator_institution": "Tennessee Tech University",
+  "instructor": "Dr. Joshua J. Klaassen",
+  "summary": "Modules M0-M5 local WSL2 computational organic chemistry pathway using RDKit ETKDGv3, GFN2-xTB 6.7.1, CREST 3.0.2 (--legacy --xnam \"$(which xtb)\" --nocross), PySCF 2.14.0 RHF/def2-svp Lowdin Wiberg bond indices & charges, IsotopologueSpectroscopyEngine, and Pickett SPCAT / CoChem-SPYFY.",
+  "execution_stack": {
+    "primary": "Local WSL2 Ubuntu",
+    "activation_command": "source ~/CoChem_Workstation_Direct/activate_cochem_wsl.sh",
+    "submission_surface": "Canvas (cochem.student-handoff/2 .zip + .zip.sha256)",
+    "auditing_model": "CoChem-ORACLE (zero-LLM Student Data Auditing Model)"
+  },
+  "deprecated_surfaces": [
+    "classroom50",
+    "GitHub Codespaces",
+    "GitHub Actions compute"
+  ],
+  "engines": [
+    "RDKit ETKDGv3",
+    "GFN2-xTB 6.7.1",
+    "CREST 3.0.2 (--legacy --xnam \"$(which xtb)\" --nocross)",
+    "PySCF 2.14.0 (RHF/def2-svp)",
+    "Pickett SPCAT/SPFIT",
+    "CoChem-BASE IsotopologueSpectroscopyEngine",
+    "CoChem-TOPOS",
+    "CoChem-TORQ",
+    "CoChem-SPYFY"
+  ],
+  "tools_and_scripts": [
+    "cochem_base.spectroscopy.isotopologue.IsotopologueSpectroscopyEngine",
+    "scripts/spcat_runner.py",
+    "cochem-spyfy",
+    "student/handoff.py",
+    "scripts/student_voila.py"
+  ],
+  "handoff_contract": {
+    "schema": "cochem.student-handoff/2",
+    "course_id": "CHEM311",
+    "collaborator_institution": "Tennessee Tech University",
+    "allowed_target_continuations": [
+      "workstation",
+      "colab_gpu",
+      "gcp_spot"
+    ],
+    "default_target_continuation": "workstation",
+    "dlpno_allowed": false
+  },
+  "milestones": [
+    {
+      "milestone_id": "M0",
+      "title": "Local WSL2 Workspace Setup & Verification",
+      "module_ids": [
+        "M0"
+      ],
+      "deliverables": [
+        "Verified WSL2 activation and PATH check for cochem-cli, xtb, crest, spcat, spfit, rdkit, and pyscf"
+      ],
+      "verification_checks": [
+        "cochem-cli --version exits 0",
+        "xtb --version and crest --version resolve locally",
+        "python imports rdkit, pyscf, numpy, scipy, cochem_base cleanly"
+      ]
+    },
+    {
+      "milestone_id": "M1",
+      "title": "Constitutional Isomers of C3H6O (Acetone vs. Propanal)",
+      "module_ids": [
+        "M1"
+      ],
+      "deliverables": [
+        "mod1_results.json",
+        "GFN2-xTB optimized acetone and propanal geometries"
+      ],
+      "verification_checks": [
+        "total_mass_amu = 58.0419 (window 58.00-58.09)",
+        "Acetone A_e_MHz in 9950-10250 MHz; propanal A_e_MHz in 16300-17100 MHz",
+        "Delta E (propanal - acetone) > 0 (~ +36.3 kJ/mol)"
+      ]
+    },
+    {
+      "milestone_id": "M2",
+      "title": "Stereoisomers & Inertial Defect Flatness Test",
+      "module_ids": [
+        "M2"
+      ],
+      "deliverables": [
+        "mod2_results.json",
+        "Enantiomer and cis/trans diastereomer rotational constant & dipole comparisons"
+      ],
+      "verification_checks": [
+        "(1R) and (1S)-1-chloro-1-fluoroethane have identical mass (81.9986 amu), A_e_MHz (~9001 MHz), and energy",
+        "cis- and trans-1,2-dichloroethene both yield inertial_defect_amu_A2 ~ 0.0000 amu*A^2",
+        "cis dipole ~1.88 D (1.70-2.05 D) vs trans dipole ~0.000 D"
+      ]
+    },
+    {
+      "milestone_id": "M3",
+      "title": "Conformational Analysis of Butane (CREST 3.0.2 + Boltzmann)",
+      "module_ids": [
+        "M3"
+      ],
+      "deliverables": [
+        "crest_conformers.xyz",
+        "mod3_results.json",
+        "Sealed CHEM311 cochem.student-handoff/2 bundle"
+      ],
+      "verification_checks": [
+        "CREST 3.0.2 executed with --gfn2 --legacy --xnam \"$(which xtb)\" --nocross",
+        "Anti-butane A_e_MHz in 22800-23600 MHz; gauche-butane delta_E ~ +2.52 kJ/mol",
+        "298.15 K Boltzmann population reported for g=1 (~73.4%/26.6%) and g=2 (~58.0%/42.0%)"
+      ]
+    },
+    {
+      "milestone_id": "M4",
+      "title": "Bonding, Hybridization & Lowdin Charge Polarization (PySCF)",
+      "module_ids": [
+        "M4"
+      ],
+      "deliverables": [
+        "mod4_results.json",
+        "RHF/def2-svp Lowdin Wiberg bond indices and partial charges for ethane, ethene, ethyne, formaldehyde, acetone"
+      ],
+      "verification_checks": [
+        "Ethane C1-C2 Wiberg ~1.07 (1.01-1.12), Ethene C1=C2 ~2.07, Ethyne C1#C2 ~3.05 (2.95-3.15)",
+        "Formaldehyde C1=O2 ~2.37 (q_C1 > 0, q_O2 < 0); Acetone C2=O3 ~2.27"
+      ]
+    },
+    {
+      "milestone_id": "M5",
+      "title": "Vibrational Frequencies, Isotope Shifts & SPCAT Microwave Spectrum",
+      "module_ids": [
+        "M5"
+      ],
+      "deliverables": [
+        "mod5_isotopologues.json",
+        "spcat_parent_H2_12C_16O.json",
+        "spcat_13C_H2_13C_16O.json",
+        "Verified cochem.student-handoff/2 .zip + .zip.sha256"
+      ],
+      "verification_checks": [
+        "IsotopologueSpectroscopyEngine(..., cartesian_hessian=hess) diagonalizes Parent, 13C, 18O, and 2H",
+        "Parent C=O stretch ~1806.51 cm^-1 (1795-1818 cm^-1); 13C shift ~ -39.69 cm^-1",
+        "13C and 18O show Delta A_e = 0.00 MHz (a-axis); 2H drops A_e by ~30%",
+        "scripts/spcat_runner.py predicts J=1_01 <- 0_00 transition cleanly"
+      ]
+    }
+  ],
+  "pathway_modules": [
+    {
+      "id": "M0",
+      "order": 0,
+      "title": "Local WSL2 Workspace Setup & Verification",
+      "objective": "Activate the pre-provisioned WSL2 CoChem environment and confirm all local binaries and Python libraries resolve on PATH.",
+      "engines": [
+        "WSL2 Ubuntu",
+        "CoChem-BASE",
+        "GFN2-xTB 6.7.1",
+        "CREST 3.0.2",
+        "Pickett SPCAT/SPFIT"
+      ],
+      "key_commands": [
+        "source ~/CoChem_Workstation_Direct/activate_cochem_wsl.sh",
+        "cochem-cli --version",
+        "xtb --version | head -n 4",
+        "crest --version | head -n 4",
+        "which spcat spfit"
+      ],
+      "expected_outputs": [
+        "Verified tool versions and Python imports"
+      ]
+    },
+    {
+      "id": "M1",
+      "order": 1,
+      "title": "Constitutional Isomers of C3H6O: Acetone vs. Propanal",
+      "objective": "Generate 3D structures via RDKit ETKDGv3, optimize with GFN2-xTB 6.7.1, and compare A_e_MHz, B_e_MHz, C_e_MHz, inertial_defect_amu_A2, dipoles, and relative energy.",
+      "engines": [
+        "RDKit ETKDGv3",
+        "GFN2-xTB 6.7.1",
+        "IsotopologueSpectroscopyEngine"
+      ],
+      "key_commands": [
+        "xtb acetone_start.xyz --opt --gfn 2",
+        "xtb propanal_start.xyz --opt --gfn 2",
+        "python run_mod1.py"
+      ],
+      "expected_outputs": [
+        "mod1_results.json"
+      ]
+    },
+    {
+      "id": "M2",
+      "order": 2,
+      "title": "Stereoisomers: Enantiomers vs. Diastereomers & Inertial Defect Flatness Test",
+      "objective": "Verify achiral equivalence of (1R)/(1S)-1-chloro-1-fluoroethane and planarity (inertial_defect_amu_A2 = 0) plus dipole/A_e contrast of cis- vs. trans-1,2-dichloroethene.",
+      "engines": [
+        "RDKit ETKDGv3",
+        "GFN2-xTB 6.7.1",
+        "IsotopologueSpectroscopyEngine"
+      ],
+      "key_commands": [
+        "python run_mod2.py"
+      ],
+      "expected_outputs": [
+        "mod2_results.json"
+      ]
+    },
+    {
+      "id": "M3",
+      "order": 3,
+      "title": "Conformational Analysis of Butane via CREST 3.0.2 + GFN2-xTB",
+      "objective": "Discover anti- and gauche-butane with CREST 3.0.2 legacy flags and compute 298.15 K Boltzmann populations for g=1 and g=2.",
+      "engines": [
+        "RDKit ETKDGv3",
+        "CREST 3.0.2",
+        "GFN2-xTB 6.7.1",
+        "IsotopologueSpectroscopyEngine"
+      ],
+      "key_commands": [
+        "crest butane.xyz --gfn2 --legacy --xnam \"$(which xtb)\" --nocross -T 2 --quick > crest_butane.out 2>&1"
+      ],
+      "expected_outputs": [
+        "crest_conformers.xyz",
+        "mod3_results.json"
+      ]
+    },
+    {
+      "id": "M4",
+      "order": 4,
+      "title": "Bonding, Hybridization & Charge Polarization (PySCF)",
+      "objective": "Compute RHF/def2-svp Lowdin orthogonalized Wiberg bond indices and partial atomic charges across C-C, C=C, C#C, and C=O bonds.",
+      "engines": [
+        "RDKit ETKDGv3",
+        "GFN2-xTB 6.7.1",
+        "PySCF 2.14.0 (RHF/def2-svp)"
+      ],
+      "key_commands": [
+        "python run_mod4.py"
+      ],
+      "expected_outputs": [
+        "mod4_results.json"
+      ]
+    },
+    {
+      "id": "M5",
+      "order": 5,
+      "title": "Vibrational Frequencies, Isotope Shifts & SPCAT Microwave Spectrum (Formaldehyde)",
+      "objective": "Compute the GFN2-xTB Cartesian Hessian (--ohess), re-diagonalize for Parent, 13C, 18O, and 2H via IsotopologueSpectroscopyEngine(cartesian_hessian=hess), and predict microwave lines with Pickett SPCAT.",
+      "engines": [
+        "GFN2-xTB 6.7.1 (--ohess)",
+        "IsotopologueSpectroscopyEngine",
+        "Pickett SPCAT (scripts/spcat_runner.py)",
+        "CoChem-SPYFY"
+      ],
+      "key_commands": [
+        "xtb h2co.xyz --gfn 2 --ohess > xtb_ohess.out 2>&1",
+        "python run_mod5.py",
+        "python /mnt/d/__CoChem/GitHub-Repo/CoChem-BASE/student/handoff.py seal --source-dir ./mod3 --manifest ./chem311_manifest.json --output ./handoff_out"
+      ],
+      "expected_outputs": [
+        "mod5_isotopologues.json",
+        "spcat_parent_H2_12C_16O.json",
+        "spcat_13C_H2_13C_16O.json",
+        "handoff_out/CoChem-chem311-*.zip"
+      ]
+    }
+  ],
+  "guide_filename": "CHEM311_STEP_BY_STEP_GUIDE.md"
+}

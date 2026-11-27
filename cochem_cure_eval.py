@@ -1,15 +1,12 @@
 import logging
 logger = logging.getLogger(__name__)
-import hashlib  # SHA-256 artifact provenance tracking
 # Copyright 2026 CoChem Project Family. All rights reserved.
 # Apache License 2.0
 # Stage 7.0 - CoChem-CURE AST-Weighted Git Telemetry Auditor
 
-import os
 import json
 import ast
 import csv
-import time
 from pathlib import Path
 from typing import Any
 from collections import defaultdict
@@ -18,7 +15,7 @@ from IPython.display import display, clear_output
 import subprocess
 import sqlite3
 from pydantic import BaseModel
-from typing import Dict, List, Any
+from typing import Dict, List
 
 class GroupManifest(BaseModel):
     role_assignments: Dict[str, str] = {}

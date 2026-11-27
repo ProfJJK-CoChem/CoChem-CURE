@@ -1,6 +1,5 @@
 import logging
 logger = logging.getLogger(__name__)
-import hashlib  # SHA-256 artifact provenance tracking
 # Copyright 2026 CoChem Project Family. All rights reserved.
 # Apache License 2.0
 # Stage 5.0 - CoChem-CURE Rotational Constant Extraction (Prediction Only)
@@ -11,7 +10,7 @@ import numpy as np
 import ipywidgets as widgets
 from pathlib import Path
 from typing import Any, Dict, Optional, Union
-from IPython.display import display, HTML, clear_output
+from IPython.display import display, clear_output
 
 # Safe imports
 try:

@@ -1,18 +1,16 @@
 import logging
 logger = logging.getLogger(__name__)
-import hashlib  # SHA-256 artifact provenance tracking
 # Copyright 2026 CoChem Project Family. All rights reserved.
 # Apache License 2.0
 # Stage 6.0 - CoChem-CURE High-Energy Laser Reaction Simulation
 
-import os
 import json
 import time
 import numpy as np
 import ipywidgets as widgets
 from pathlib import Path
 from typing import Any
-from IPython.display import display, HTML, clear_output
+from IPython.display import display, clear_output
 import py3Dmol
 
 # Safe imports for computational engines
