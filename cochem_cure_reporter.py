@@ -6,7 +6,7 @@ logger = logging.getLogger(__name__)
 
 import json
 from pathlib import Path
-from typing import Dict, Any, List, Union
+from typing import Dict, Any, Union
 from pydantic import BaseModel, Field
 
 class CERForm(BaseModel):
@@ -25,7 +25,7 @@ class CUREReporter:
     def validate_cer_gateway(self, cer_json: str) -> bool:
         """CER (Claim, Evidence, Reasoning) Gateway validation before PDF export."""
         try:
-            form = CERForm.model_validate_json(cer_json)
+            CERForm.model_validate_json(cer_json)
             logger.info("CER Gateway passed. PDF export permitted.")
             return True
         except Exception as e:

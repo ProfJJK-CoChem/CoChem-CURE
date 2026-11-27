@@ -1,56 +1,70 @@
-# CoChem-CURE: Course-Based Undergraduate Research Experience
+# CoChem-CURE (`cochem-cure 5.0.0`) — Canonical Course Profiles & Pathways Registry
 
-**Author/PI:** Dr. Joshua John Klaassen  
+**Author / PI:** Dr. Joshua John Klaassen (Cumberland University)  
+**External Collaborator:** Tennessee Tech University (CP-FTMW Microwave Spectroscopy)  
 **ORCiD:** [https://orcid.org/0009-0007-1506-4401](https://orcid.org/0009-0007-1506-4401)  
-**GitHub Organization:** [https://github.com/ProfJJK-CoChem](https://github.com/ProfJJK-CoChem)  
-**Master Manual:** [CoChem User Manual v4.1](../CoChem-BASE/CoChem_User_Manual.md)
+**Repository:** [https://github.com/ProfJJK-CoChem/CoChem-CURE](https://github.com/ProfJJK-CoChem/CoChem-CURE)  
+**Provider Schema:** `cochem.course-provider/1`
 
 ---
 
-## 1. Module Overview
+## Overview
 
-A federated data aggregation framework for distributed academic research.
+`CoChem-CURE` (`cochem-cure 5.0.0`) is the canonical, pure-stdlib installable **Course Profiles, Milestones, and Pathways Registry** for the CoChem Pipeline 5.0.0 ecosystem.
 
-As part of the CoChem v4.1 ecosystem, this module is built to rigorous *ab initio* standards, designed to interface seamlessly with the Valeev stack (MPQC, TiledArray, Libint) and ORCA 6.1.0/CFOUR 2.1.
+Under the `CoChem-BASE` ↔ `CoChem-CURE` split:
+- **`CoChem-BASE`** asks the user *"Is this a course?"*.
+- If **No**, `CoChem-BASE` runs standalone for general research.
+- If **Yes**, `CoChem-BASE` obtains **`ProfJJK-CoChem/CoChem-CURE`** and dynamically loads course selections, profiles, milestones, and step-by-step pathways via the `cochem.course_providers` entry point (`cure = "cochem_cure.provider:cure_provider"`).
 
-## 2. Theoretical Framework & Methodology
+## Registered Courses
 
-Utilizes the Academic Elo Tiering system to gate computational capabilities and employs rigorous Abstract Syntax Tree (AST) Evasion Auditing to maintain academic integrity.
+| Canonical ID | Display Code | Course | Pathway Scope |
+| --- | --- | --- | --- |
+| `CHEM311` | CHEM 311 | Organic Chemistry I (`CoChem-QUEST`) | Modules `M0`–`M5` (local WSL2: RDKit ETKDGv3, GFN2-xTB 6.7.1, CREST 3.0.2 `--legacy`, PySCF `RHF/def2-svp`, `IsotopologueSpectroscopyEngine`, `SPCAT`) |
+| `CHEM312` | CHEM 312 / 312L | Organic Chemistry II Lab CURE | Milestones `M1`–`M4` (local WSL2: xTB, CREST `--legacy`, PySCF, AIMNet2, `kk_atr_correct.py`, `fermi_deperturb.py`, `vdw_titration_diff.py`, `gvpt2_shard_runner.py`, `cochem-kinetic`, `cochem-scribe`, `kraitchman_rs.py`, `spcat_runner.py`, `fact_ledger.py`, `student/handoff.py`) |
+| `CHEM490` | CHEM 490 | Directed Research in Computational Chemistry | Weeks `W1`–`W16` (local WSL2 `revDSD-PBEP86-D4/2021` + VPT2, `cochem_workstation_job_runner` canonical `CCSD`/`CCSD(T)` with strict `DLPNOExclusionFirewall`, `TOPOS`, `TORQ`, `BENCH`, `GEOM`, optional `SPYFY`/`SURF`, `SCRIBE`, `FactLedger`) |
+| `CHEM410` | CHEM 410 | Physical Chemistry I | Milestones `M1`–`M4` (local WSL2 + `CoChem-LABS` thermodynamics/kinetics demonstrators) |
+| `CHEM411` | CHEM 411 | Physical Chemistry II | Milestones `M1`–`M4` (local WSL2 + `CoChem-LABS` quantum/spectroscopy demonstrators) |
 
-### Architectural Directives
+## Installation
 
-- **Reproducibility**: All calculations are automatically tagged with `[M]`, `[D]`, and `[E]` provenance arrays.
-- **Constraints**: Follows the strict Phase 1 crossover physics guidelines.
-- **Data Standard**: Emits strictly to the FAIR-compliant `PESStore` HDF5 format via QCSchema v1.
+Pure Python standard-library runtime (zero mandatory third-party dependencies for the course provider):
 
-## 3. Configuration & Usage
-
-### 3.1 Command Line Interface (CLI)
 ```bash
-# Fetch CURE assignment
-cochem-cure --fetch Catalyst_Screening_2026
+pip install --no-deps .
 ```
 
-### 3.2 Internal API Usage
-For programmatic execution within the 11-Arrow Canonical Pipeline, the module must be invoked through the Parsl-based DAG executor (`CoChem-NODE`) to prevent thread-thrashing on the HPC hardware.
+## CLI Usage (`cochem-cure`)
+
+```bash
+cochem-cure info --json
+cochem-cure list-courses --json
+cochem-cure show-course CHEM312L --json
+cochem-cure pathway CHEM490 --json
+cochem-cure milestones CHEM311 --json
+cochem-cure guide CHEM311
+cochem-cure validate-course-id "CHEM 312L" --json
+```
+
+## Python Provider API (`cochem.course-provider/1`)
 
 ```python
-import cochem
-from cochem.orchestrator import CanonicalPipeline
+from cochem_cure import provider
 
-# Standard pipeline execution
-pipeline = CanonicalPipeline(config="cochem_system_config.json")
-pipeline.run(target_module="CoChem-CURE")
+info = provider.cure_provider()
+courses = provider.list_courses()
+profile = provider.get_course_profile("CHEM312L")   # resolves -> "CHEM312"
+pathway = provider.get_course_pathway("CHEM490")
+milestones = provider.get_course_milestones("CHEM311")
+allowed = provider.get_allowed_course_ids()
+canonical = provider.validate_course_id("CHEM 312L")
 ```
 
-## 4. Citation Policy
+## Legacy Phase-1 CURE Modules Preserved
 
-If this module is utilized in the generation of published data, you must cite both the primary CoChem ecosystem and the specific module integration:
-- *Klaassen, J. J. et al. "CoChem v4: A Differentiable Tensor Framework for Heterogeneous Ab Initio Workflows." (2026)*
+All existing root `cochem_cure_*.py` modules (including $^{32}\text{S}$ exact mass `31.972071 amu` in `cochem_cure_spec.py` and fail-closed HMAC-SHA256 signing in `cochem_cure_lab_verifier.py`) remain preserved and packaged in `cochem-cure 5.0.0`.
 
-## 5. License
+## License
 
-This module is licensed under the standard CoChem Academic License. 
-
----
-*Generated by the CoChem Swarm Agent Protocol.*
+Apache License 2.0 (see `LICENSE`).

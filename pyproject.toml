@@ -1,3 +1,56 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cochem-cure"
+version = "5.0.0"
+description = "CoChem-CURE canonical course profiles, milestones, and step-by-step pathways registry for CoChem Pipeline 5.0.0."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Dr. Joshua J. Klaassen" },
+]
+keywords = ["chemistry", "computational-chemistry", "cure", "education", "cochem"]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/ProfJJK-CoChem/CoChem-CURE"
+
+[project.scripts]
+cochem-cure = "cochem_cure.cli:main"
+
+[project.entry-points."cochem.course_providers"]
+cure = "cochem_cure.provider:cure_provider"
+
+[tool.setuptools]
+packages = ["cochem_cure"]
+py-modules = [
+  "cochem_cure_ast_auditor",
+  "cochem_cure_backup",
+  "cochem_cure_config",
+  "cochem_cure_dft",
+  "cochem_cure_eval",
+  "cochem_cure_git_parser",
+  "cochem_cure_group_manager",
+  "cochem_cure_ici",
+  "cochem_cure_intake",
+  "cochem_cure_lab_verifier",
+  "cochem_cure_laser",
+  "cochem_cure_main",
+  "cochem_cure_onboard",
+  "cochem_cure_opt",
+  "cochem_cure_pes",
+  "cochem_cure_photolysis",
+  "cochem_cure_reporter",
+  "cochem_cure_spec",
+  "cochem_cure_web",
+]
+
+[tool.setuptools.package-data]
+cochem_cure = ["profiles/*.json", "guides/*.md"]
+
 [tool.ruff]
 line-length = 88
 target-version = "py310"

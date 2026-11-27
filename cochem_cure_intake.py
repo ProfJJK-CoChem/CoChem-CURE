@@ -1,18 +1,16 @@
 import logging
 logger = logging.getLogger(__name__)
-import hashlib  # SHA-256 artifact provenance tracking
 # Copyright 2026 CoChem Project Family. All rights reserved.
 # Apache License 2.0
 # Stage 1.1 - CoChem-CURE Initial Geometry Intake & Pydantic Validation
 
-import json
 import numpy as np
 import ipywidgets as widgets
 from pathlib import Path
 from pydantic import BaseModel, Field, ValidationError
 from typing import Any, List, Tuple
 import py3Dmol
-from IPython.display import display, HTML, clear_output
+from IPython.display import display, clear_output
 from ase.io import read
 from io import StringIO
 
@@ -140,7 +138,7 @@ class CUREIntakeGatekeeper:
                     with open(json_file, "w") as f:
                         f.write(record.model_dump_json(indent=4))
                         
-                    logger.info(f"✅ Schema Validated. Serialized to ML Catalog format.")
+                    logger.info("✅ Schema Validated. Serialized to ML Catalog format.")
                     logger.info(f"✅ Geometry locked to: {geom_file}")
                     logger.info("\n🚀 Ready for Stage 2.0: Stable Isomer Discovery & PySCF Energy Screening.")
                     

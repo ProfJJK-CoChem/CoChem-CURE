@@ -1,0 +1,260 @@
+{
+  "schema_version": "cochem.course-provider/1",
+  "course_id": "CHEM312",
+  "display_code": "CHEM 312 / 312L",
+  "aliases": [
+    "CHEM312",
+    "CHEM 312",
+    "CHEM-312",
+    "CHEM_312",
+    "CHEM312L",
+    "CHEM 312L",
+    "CHEM-312L",
+    "CHEM_312L",
+    "CHEM312/312L",
+    "CHEM 312 / 312L"
+  ],
+  "title": "Organic Chemistry II Laboratory CURE (CHEM 312 / 312L)",
+  "subtitle": "Conformers, Diamond ATR-FTIR & Kramers-Kronig Correction, Anharmonicity/Fermi Deperturbation, 1:1 BSSE, NAS Kinetics, Kraitchman r_s, and Cryptographic Provenance",
+  "institution": "Cumberland University",
+  "collaborator_institution": "Tennessee Tech University",
+  "instructor": "Dr. Joshua J. Klaassen",
+  "summary": "Milestones M1-M4 local WSL2 Organic Chemistry II CURE pathway combining wet-lab Nicolet iS50 diamond ATR-FTIR (0.5 cm^-1, n_1=2.417, 45.0 deg) with xtb, CREST 3.0.2 --legacy, PySCF, AIMNet2, kk_atr_correct.py, fermi_deperturb.py, vdw_titration_diff.py, gvpt2_shard_runner.py, cochem-kinetic, cochem-scribe, kraitchman_rs.py, spcat_runner.py, fact_ledger.py, and verified student/handoff.py bundles to cochem_workstation_job_runner.",
+  "execution_stack": {
+    "primary": "Local WSL2 Ubuntu",
+    "activation_command": "source ~/CoChem_Workstation_Direct/activate_cochem_wsl.sh",
+    "submission_surface": "Canvas (Milestone PDF + AI_Usage_Log.md + FactLedger SHA-256 + cochem.student-handoff/2 .zip + .zip.sha256)",
+    "auditing_model": "CoChem-ORACLE (zero-LLM Student Data Auditing Model)",
+    "wet_lab_conventions": {
+      "instrument": "Nicolet iS50 diamond ATR-FTIR",
+      "resolution_cm1": 0.5,
+      "crystal_refractive_index": 2.417,
+      "incidence_angle_deg": 45.0,
+      "ai_disclosure_log": "AI_Usage_Log.md"
+    }
+  },
+  "deprecated_surfaces": [
+    "classroom50",
+    "GitHub Codespaces",
+    "GitHub Actions compute"
+  ],
+  "engines": [
+    "GFN2-xTB",
+    "CREST 3.0.2 (--legacy --xnam \"$(which xtb)\" --nocross)",
+    "PySCF (B3LYP-D3BJ/def2-SVP, Boys-Bernardi counterpoise BSSE)",
+    "AIMNet2",
+    "Pickett SPCAT/SPFIT",
+    "CoChem-KINETIC",
+    "CoChem-TOPOS",
+    "CoChem-TORQ",
+    "CoChem-SCRIBE"
+  ],
+  "tools_and_scripts": [
+    "student/conformers.py",
+    "scripts/kk_atr_correct.py",
+    "scripts/fermi_deperturb.py",
+    "scripts/vdw_titration_diff.py",
+    "scripts/gvpt2_shard_runner.py",
+    "cochem-kinetic",
+    "cochem-scribe",
+    "scripts/kraitchman_rs.py",
+    "scripts/spcat_runner.py",
+    "scripts/fact_ledger.py",
+    "student/handoff.py"
+  ],
+  "handoff_contract": {
+    "schema": "cochem.student-handoff/2",
+    "course_id": "CHEM312",
+    "collaborator_institution": "Tennessee Tech University",
+    "continuation_runner": "cochem_workstation_job_runner",
+    "allowed_target_continuations": [
+      "workstation",
+      "colab_gpu",
+      "gcp_spot"
+    ],
+    "default_target_continuation": "workstation",
+    "dlpno_allowed": false
+  },
+  "milestones": [
+    {
+      "milestone_id": "M1",
+      "weeks": "Weeks 1-4",
+      "title": "Conformers, MLFF Screening & CPU PySCF",
+      "module_ids": [
+        "S0",
+        "M1"
+      ],
+      "deliverables": [
+        "Day-1 ethanol.xyz CREST smoke test",
+        "results/m1_<target>/ conformer + AIMNet2 + PySCF B3LYP-D3BJ/def2-SVP outputs",
+        "targets/team_card.yaml",
+        "AI_Usage_Log.md",
+        "Milestone 1 PDF + cochem.student-handoff/2 bundle"
+      ],
+      "verification_checks": [
+        "CREST 3.0.2 invoked with --gfn2 --legacy --xnam \"$(which xtb)\" --nocross",
+        "student/conformers.py executed with --course-id CHEM312 --frequencies",
+        "FactLedger.json passes --verify (verified: true)"
+      ]
+    },
+    {
+      "milestone_id": "M2",
+      "weeks": "Weeks 5-8",
+      "title": "Diamond ATR-FTIR & Kramers-Kronig Optical Correction",
+      "module_ids": [
+        "M2"
+      ],
+      "deliverables": [
+        "Wet-lab Nicolet iS50 ATR-FTIR CSV (0.5 cm^-1, n_1=2.417, 45.0 deg)",
+        "results/*_kk.csv and results/*_kk.json from scripts/kk_atr_correct.py",
+        "Milestone 2 PDF + updated AI_Usage_Log.md + FactLedger"
+      ],
+      "verification_checks": [
+        "scripts/kk_atr_correct.py executed with --angle-deg 45.0 --n-crystal 2.417",
+        "Optical red-shift correction documented against harmonic DFT IR bands"
+      ]
+    },
+    {
+      "milestone_id": "M3",
+      "weeks": "Weeks 9-12",
+      "title": "Fermi Deperturbation, 1:1 Complexation BSSE, 6-Shard GVPT2 & NAS Reaction Profiles",
+      "module_ids": [
+        "M3"
+      ],
+      "deliverables": [
+        "results/fermi_dyad.json and .md (scripts/fermi_deperturb.py)",
+        "results/vdw_diff.csv, .md, and .json (scripts/vdw_titration_diff.py with PySCF counterpoise BSSE)",
+        "results/gvpt2_out/gvpt2_shard_manifest.json (6-shard Barone GVPT2)",
+        "Week 10 NAS reaction profile via cochem-kinetic rxn-profile ($COCHEM_AIMNET_PYTHON)",
+        "Milestone 3 PDF + cochem.student-handoff/2 bundle"
+      ],
+      "verification_checks": [
+        "CREST NCI dimer search uses --gfn2 --nci --legacy --xnam \"$(which xtb)\" --nocross",
+        "All 6 GVPT2 shards aggregated fail-closed into gvpt2_shard_manifest.json",
+        "Unmeasured titration slots honestly marked PENDING (no fabricated entries)"
+      ]
+    },
+    {
+      "milestone_id": "M4",
+      "weeks": "Weeks 13-16",
+      "title": "Kraitchman |r_s|, 8-18 GHz SPCAT, Publication Figures & Cryptographic Handoff",
+      "module_ids": [
+        "M4"
+      ],
+      "deliverables": [
+        "results/kraitchman_rs.json and .md (scripts/kraitchman_rs.py)",
+        "8-18 GHz CP-FTMW prediction via scripts/spcat_runner.py",
+        "Publication figures via cochem-scribe",
+        "results/FactLedger.json and FactLedger.md",
+        "Verified cochem.student-handoff/2 .zip + .zip.sha256 for cochem_workstation_job_runner"
+      ],
+      "verification_checks": [
+        "Costain imaginary Kraitchman coordinates (r_s^2 < 0) flagged honestly (imaginary: true, abs_rs_angstrom: null)",
+        "python scripts/fact_ledger.py --verify results/FactLedger.json prints verified: true",
+        "python student/handoff.py <bundle.zip> --sidecar <bundle.zip.sha256> --stage ./received exits 0"
+      ]
+    }
+  ],
+  "pathway_modules": [
+    {
+      "id": "S0",
+      "order": 0,
+      "title": "Stage 0: Day-1 Local WSL2 Setup & Ethanol Smoke Test",
+      "objective": "Activate the WSL2 CoChem environment, verify xtb/crest/spcat/PySCF, inspect starter templates, and run the ethanol.xyz CREST smoke test.",
+      "engines": [
+        "WSL2 Ubuntu",
+        "GFN2-xTB",
+        "CREST 3.0.2",
+        "PySCF"
+      ],
+      "key_commands": [
+        "source ~/CoChem_Workstation_Direct/activate_cochem_wsl.sh",
+        "crest ethanol.xyz --gfn2 --legacy --xnam \"$(which xtb)\" --nocross -T 2 --quick > crest_ethanol.out 2>&1"
+      ],
+      "expected_outputs": [
+        "crest_ethanol.out",
+        "crest_conformers.xyz"
+      ]
+    },
+    {
+      "id": "M1",
+      "order": 1,
+      "title": "M1 (Weeks 1-4): Conformers, MLFF Screening & CPU PySCF",
+      "objective": "Run CREST 3.0.2 conformer searches and integrated AIMNet2/MACE + PySCF B3LYP-D3BJ/def2-SVP refinement and harmonic frequency calculations.",
+      "engines": [
+        "CREST 3.0.2",
+        "AIMNet2",
+        "PySCF"
+      ],
+      "key_commands": [
+        "python student/conformers.py --xyz examples/student_inputs/hcooh_start.xyz --charge 0 --multiplicity 1 --mlff auto --method B3LYP-D3BJ --basis def2-SVP --solvation gas --frequencies --course-id CHEM312 --output-dir results/m1_hcooh"
+      ],
+      "expected_outputs": [
+        "results/m1_hcooh/"
+      ]
+    },
+    {
+      "id": "M2",
+      "order": 2,
+      "title": "M2 (Weeks 5-8): Kramers-Kronig Diamond ATR-FTIR Correction",
+      "objective": "Correct optical red-shifts in 0.5 cm^-1 Nicolet iS50 single-bounce diamond ATR-FTIR spectra (n_1 = 2.417, 45.0 deg).",
+      "engines": [
+        "scripts/kk_atr_correct.py"
+      ],
+      "key_commands": [
+        "python scripts/kk_atr_correct.py --input data/nicolet_is50_hcooh_atr.csv --n-inf 1.3714 --angle-deg 45.0 --n-crystal 2.417 --output-csv results/hcooh_kk.csv --output-json results/hcooh_kk.json"
+      ],
+      "expected_outputs": [
+        "results/hcooh_kk.csv",
+        "results/hcooh_kk.json"
+      ]
+    },
+    {
+      "id": "M3",
+      "order": 3,
+      "title": "M3 (Weeks 9-12): Fermi Deperturbation, 1:1 BSSE, 6-Shard GVPT2 & NAS Kinetics",
+      "objective": "Deperturb Fermi doublets, evaluate 1:1 non-covalent complexation shifts with PySCF Boys-Bernardi counterpoise BSSE, run deterministic 6-shard Barone GVPT2, and compute Week 10 NAS reaction profiles via CoChem-KINETIC.",
+      "engines": [
+        "CREST 3.0.2 (--nci --legacy)",
+        "PySCF",
+        "AIMNet2",
+        "CoChem-KINETIC"
+      ],
+      "key_commands": [
+        "python scripts/fermi_deperturb.py --nu-plus 1742.0 --nu-minus 1712.0 --intensity-ratio 0.65 --label HCOOH_CO_dyad --output-json results/fermi_dyad.json --output-md results/fermi_dyad.md",
+        "python scripts/vdw_titration_diff.py --complex-label \"HCOOH...H2O\" --monomer-json results/monomer_ir.json --bsse-json results/bsse_counterpoise.json --output-csv results/vdw_diff.csv --output-md results/vdw_diff.md --output-json results/vdw_diff.json",
+        "python scripts/gvpt2_shard_runner.py plan --xyz examples/student_inputs/hcooh_start.xyz --output-dir results/gvpt2_plan --n-shards 6 --step-size 0.01",
+        "cochem-kinetic rxn-profile --help"
+      ],
+      "expected_outputs": [
+        "results/fermi_dyad.json",
+        "results/vdw_diff.json",
+        "results/gvpt2_out/gvpt2_shard_manifest.json"
+      ]
+    },
+    {
+      "id": "M4",
+      "order": 4,
+      "title": "M4 (Weeks 13-16): Kraitchman |r_s|, SPCAT Prediction, SCRIBE Figures & FactLedger Handoff",
+      "objective": "Compute single-substitution Kraitchman coordinates, generate 8-18 GHz Pickett SPCAT predictions, render CoChem-SCRIBE figures, seal L1-L3 cryptographic FactLedger provenance, and verify cochem.student-handoff/2 bundles for cochem_workstation_job_runner.",
+      "engines": [
+        "Pickett SPCAT",
+        "CoChem-SCRIBE",
+        "cochem_workstation_job_runner"
+      ],
+      "key_commands": [
+        "python scripts/kraitchman_rs.py --parent-abc 77512.23 12055.11 10416.12 --iso-abc 75900.10 11680.45 10112.88 --parent-mass-amu 46.005479 --delta-mass-amu 1.006277 --mode planar --output-json results/kraitchman_rs.json --output-md results/kraitchman_rs.md",
+        "python scripts/fact_ledger.py --artifacts results/hcooh_kk.json results/fermi_dyad.json results/kraitchman_rs.json --output-json results/FactLedger.json --output-md results/FactLedger.md",
+        "python scripts/fact_ledger.py --verify results/FactLedger.json",
+        "python student/handoff.py path/to/CoChem-bundle.zip --sidecar path/to/CoChem-bundle.zip.sha256 --stage ./received"
+      ],
+      "expected_outputs": [
+        "results/kraitchman_rs.json",
+        "results/FactLedger.json",
+        "results/FactLedger.md",
+        "Verified cochem.student-handoff/2 .zip + .zip.sha256"
+      ]
+    }
+  ],
+  "guide_filename": "CHEM312L_STEP_BY_STEP_GUIDE.md"
+}

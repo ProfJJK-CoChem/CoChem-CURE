@@ -7,7 +7,6 @@ This is the central entry point for the CURE (Course-Based Undergraduate Researc
 """
 
 import os
-import sys
 import json
 from pathlib import Path
 from typing import Any

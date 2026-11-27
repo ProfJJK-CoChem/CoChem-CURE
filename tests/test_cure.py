@@ -9,7 +9,6 @@ from pathlib import Path
 from cochem_cure_main import CUREOrchestrator
 from cochem_cure_eval import CURETelemetryAuditor
 from cochem_cure_spec import CUREMicrowavePredictor
-from cochem_cure_config import get_cure_config
 
 
 def _init_authentic_group_repo(group_dir: Path) -> None:
