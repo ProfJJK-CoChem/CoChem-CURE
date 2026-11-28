@@ -24,7 +24,7 @@
       "double_hybrid_keyword": "revDSD-PBEP86-D4/2021",
       "double_hybrid_typical_walltime_5atoms": "~54 seconds (def2-TZVPP AutoAux TightOpt TightSCF DefGrid3)",
       "mp2_analytic_hessian_caveat": "ORCA 6.1.1 removed analytic MP2 Hessians, so native ! VPT2 cannot run directly on revDSD-PBEP86-D4/2021.",
-      "route_a_composite_hybrid_dft": "revDSD-PBEP86-D4/2021 B_e (~54 s) + native ! B3LYP-D4 def2-TZVPP VPT2 Delta B_vib (~4.2 min for 5 atoms)",
+      "route_a_composite_hybrid_dft": "revDSD-PBEP86-D4/2021 B_e (~54 s) + two-step B3LYP-D4 (`! B3LYP D4 def2-TZVPP TightOpt` then standalone `! B3LYP D4 def2-TZVPP VPT2`) Delta B_vib (~4.2 min for 5 atoms)",
       "route_b_external_displaced_numfreq": "External displaced-NumFreq VPT2 around revDSD-PBEP86-D4/2021 minimum (~16-22 min for small complexes)"
     }
   },
