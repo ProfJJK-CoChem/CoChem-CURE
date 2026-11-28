@@ -11,11 +11,11 @@
     "PCHEMI"
   ],
   "title": "Physical Chemistry I (Thermodynamics, Statistical Mechanics & Kinetics)",
-  "subtitle": "Local WSL2 Statistical Thermodynamics, Partition Functions, Reaction Kinetics, and CoChem-LABS Interactive Demonstrators",
+  "subtitle": "Local WSL2 Real-Gas EOS, Phase Equilibria, Statistical Thermodynamics, Partition Functions, CH3NC -> CH3CN Reaction Kinetics, and Cryptographic Provenance",
   "institution": "Cumberland University",
   "collaborator_institution": "Tennessee Tech University",
   "instructor": "Dr. Joshua J. Klaassen",
-  "summary": "Physical Chemistry I pathway on local WSL2 pairing CoChem-LABS authentic thermodynamic/kinetic demonstrators with GFN2-xTB, PySCF thermochemistry, CoChem-KINETIC reaction barriers, and cryptographic FactLedger verification.",
+  "summary": "Physical Chemistry I pathway on local WSL2 pairing CoChem-LABS thermo (EOS & Clausius-Clapeyron), safety, titration, GC-MS, and HMAC grading with GFN2-xTB/PySCF ethanol partition functions, CoChem-KINETIC 3-point CH3NC -> CH3CN barrier + Eyring/Eckart tunneling, CoChem-SCRIBE 3-point figure rendering, and FactLedger/handoff verification.",
   "execution_stack": {
     "primary": "Local WSL2 Ubuntu",
     "activation_command": "source ~/CoChem_Workstation_Direct/activate_cochem_wsl.sh",
@@ -38,8 +38,8 @@
     "cochem-labs",
     "cochem-kinetic",
     "cochem-scribe",
-    "scripts/fact_ledger.py",
-    "student/handoff.py"
+    "~/CoChem_Workstation_Direct/dashboard/scripts/fact_ledger.py",
+    "~/CoChem_Workstation_Direct/dashboard/student/handoff.py"
   ],
   "handoff_contract": {
     "schema": "cochem.student-handoff/2",
@@ -61,12 +61,15 @@
         "M1"
       ],
       "deliverables": [
-        "Verified WSL2 environment receipt",
-        "CoChem-LABS thermodynamics and equation-of-state analysis JSON/CSV"
+        "results/m1_course_setup.json and results/m1_status.json",
+        "results/m1_thermo_eos.json (CO2 real-gas EOS at 310 K, 73.773 bar)",
+        "results/m1_phase_eq.json (H2O Clausius-Clapeyron vapor pressure)",
+        "results/m1_safety.json, m1_titration.json, m1_gcms.json, and m1_grade_verify.json"
       ],
       "verification_checks": [
-        "cochem-cli --version and cochem-labs --help succeed locally",
-        "All numerical tables originate from authentic local calculations"
+        "cochem-cli course-setup --is-course yes --course CHEM410 --show-pathway --json exits 0",
+        "cochem-labs thermo --mode eos and --mode clausius-clapeyron produce authentic JSON receipts",
+        "cochem-labs grade verification prints verified: true"
       ]
     },
     {
@@ -76,40 +79,45 @@
         "M2"
       ],
       "deliverables": [
-        "Molecular partition functions and Delta G / Delta H / Delta S thermochemical tables from local xTB/PySCF Hessians"
+        "results/m2_xtb_trans_ohess.out and results/m2_xtb_gauche_ohess.out",
+        "results/m2_statmech_boltzmann.json (PySCF B3LYP/def2-SVP q_trans, q_rot, q_vib and 298.15 K Boltzmann weights)"
       ],
       "verification_checks": [
-        "Harmonic Hessian contains zero imaginary modes for equilibrium minima",
+        "Harmonic Hessian contains zero imaginary modes for both trans- and gauche-ethanol minima",
         "298.15 K Boltzmann weights sum cleanly to 1.0"
       ]
     },
     {
       "milestone_id": "M3",
-      "title": "Chemical Kinetics, Transition States & Eyring Rate Constants (CoChem-KINETIC + CoChem-LABS)",
+      "title": "Chemical Kinetics, Transition States & Eyring Rate Constants (CoChem-KINETIC + CoChem-SCRIBE)",
       "module_ids": [
         "M3"
       ],
       "deliverables": [
-        "Activation barrier and Eyring rate constant analysis from local CoChem-KINETIC / CoChem-LABS runs"
+        "results/m3_validate_stoich.json and results/m3_stationary_table.csv (CH3NC -> CH3CN 3-point profile)",
+        "results/m3_eyring_tunneling.json (Eyring k(T) with Wigner and exact Eckart tunneling)",
+        "results/m3_ch3nc_profile.png, .pdf, and m3_ch3nc_figure_manifest.json"
       ],
       "verification_checks": [
-        "Transition-state candidates verified with a single imaginary mode",
-        "Temperature dependence matches Arrhenius / Eyring thermodynamics"
+        "Transition state verified with a single imaginary mode (~ -897 cm^-1) and strict IRC connectivity",
+        "cochem-kinetic eyring reproduces physical Wigner and Johnston-Heicklen Eckart tunneling factors",
+        "cochem-scribe render-kinetic and audit-farir pass with zero violations"
       ]
     },
     {
       "milestone_id": "M4",
-      "title": "Cryptographic FactLedger Provenance & Capstone Synthesis",
+      "title": "Cryptographic FactLedger Provenance & CHEM410 Handoff Verification",
       "module_ids": [
         "M4"
       ],
       "deliverables": [
-        "FactLedger.json and FactLedger.md",
+        "chem410_manifest.json and results/m4_handoff_seal.json",
+        "results/FactLedger.json and results/FactLedger.md",
         "Verified CHEM410 cochem.student-handoff/2 .zip + .zip.sha256"
       ],
       "verification_checks": [
-        "python scripts/fact_ledger.py --verify results/FactLedger.json prints verified: true",
-        "python student/handoff.py verification exits 0"
+        "python ~/CoChem_Workstation_Direct/dashboard/scripts/fact_ledger.py --verify results/FactLedger.json prints verified: true and pending_milestone_count: 0",
+        "python ~/CoChem_Workstation_Direct/dashboard/student/handoff.py seal and verify exit 0"
       ]
     }
   ],
@@ -118,7 +126,7 @@
       "id": "M1",
       "order": 1,
       "title": "WSL2 Setup & CoChem-LABS Thermodynamics Demonstrators",
-      "objective": "Activate local WSL2 Ubuntu, verify CoChem-BASE and CoChem-LABS tooling, and analyze real-gas equations of state and safety checks.",
+      "objective": "Activate local WSL2 Ubuntu, confirm CHEM410 course setup, and evaluate real-gas equations of state, Clausius-Clapeyron phase equilibria, and analytical lab checks.",
       "engines": [
         "WSL2 Ubuntu",
         "CoChem-BASE",
@@ -126,60 +134,73 @@
       ],
       "key_commands": [
         "source ~/CoChem_Workstation_Direct/activate_cochem_wsl.sh",
-        "cochem-cli status --json",
-        "cochem-labs --help"
+        "cochem-cli course-setup --is-course yes --course CHEM410 --show-pathway --json",
+        "cochem-labs thermo --mode eos --gas CO2 --temp-k 310 --pressure-bar 73.773 --json > results/m1_thermo_eos.json",
+        "cochem-labs thermo --mode clausius-clapeyron --gas H2O --temp-k 298.15 --dh-vap-kj 40.66 --t-ref-k 373.15 --p-ref-bar 1.01325 --json > results/m1_phase_eq.json"
       ],
       "expected_outputs": [
-        "Thermodynamics demonstrator report"
+        "results/m1_thermo_eos.json",
+        "results/m1_phase_eq.json"
       ]
     },
     {
       "id": "M2",
       "order": 2,
-      "title": "Statistical Thermodynamics & Molecular Partition Functions",
-      "objective": "Compute translational, rotational, and vibrational partition functions from authentic local xTB/PySCF frequencies and evaluate Boltzmann ensembles.",
+      "title": "Statistical Thermodynamics & Ethanol Partition Functions",
+      "objective": "Compute trans/gauche ethanol translational, rotational, and vibrational partition functions from authentic local GFN2-xTB and PySCF B3LYP/def2-SVP Hessians and evaluate 298.15 K Boltzmann populations.",
       "engines": [
         "GFN2-xTB",
         "PySCF",
         "CoChem-LABS"
       ],
       "key_commands": [
-        "xtb molecule.xyz --gfn 2 --ohess"
+        "xtb ethanol_trans.xyz --gfn 2 --ohess",
+        "xtb ethanol_gauche.xyz --gfn 2 --ohess",
+        "python m2_ethanol/run_m2_statmech.py"
       ],
       "expected_outputs": [
-        "Partition function and thermochemistry JSON"
+        "results/m2_statmech_boltzmann.json"
       ]
     },
     {
       "id": "M3",
       "order": 3,
-      "title": "Reaction Kinetics & Barrier Modeling (CoChem-KINETIC)",
-      "objective": "Evaluate reaction barriers, Eyring rate constants, and multi-step kinetic networks locally with CoChem-KINETIC and CoChem-LABS.",
+      "title": "CH3NC -> CH3CN 3-Point Reaction Kinetics & Eyring Tunneling",
+      "objective": "Validate stoichiometry, run the elementary 3-point CH3NC -> CH3CN pathway, compute Eyring + Wigner/Eckart tunneling rates, and render a FARIR-audited figure with CoChem-SCRIBE.",
       "engines": [
         "CoChem-KINETIC",
+        "CoChem-SCRIBE",
         "CoChem-LABS"
       ],
       "key_commands": [
-        "cochem-kinetic --help"
+        "cochem-kinetic validate-stoich --input-dir ./m3_ch3nc_in --charge 0 --multiplicity 1 --expected-formula C2H3N --states R P",
+        "cochem-kinetic rxn-profile --input-dir ./m3_ch3nc_in --output-dir ./m3_ch3nc_out --pathway-mode 3pt --charge 0 --multiplicity 1 --solvation-model gas --xc b3lyp --disp d3bj --basis def2-svp",
+        "cochem-kinetic eyring --dh-ddagger-kcal 43.05 --ds-ddagger-cal 1.21 --nu-imag-cm1 896.9 --vf-kcal 43.05 --vr-kcal 65.63 --temps 298.15,400,500,600 --json > results/m3_eyring_tunneling.json",
+        "cochem-scribe render-kinetic --input ./results/m3_stationary_table.csv --out-png ./results/m3_ch3nc_profile.png --out-pdf ./results/m3_ch3nc_profile.pdf"
       ],
       "expected_outputs": [
-        "Kinetics barrier and rate-constant table"
+        "results/m3_stationary_table.csv",
+        "results/m3_eyring_tunneling.json",
+        "results/m3_ch3nc_profile.pdf"
       ]
     },
     {
       "id": "M4",
       "order": 4,
       "title": "FactLedger Provenance & CHEM410 Handoff Verification",
-      "objective": "Seal primary artifacts into FactLedger.json and verify a CHEM410 cochem.student-handoff/2 archive before Canvas submission.",
+      "objective": "Seal primary artifacts into a verified CHEM410 cochem.student-handoff/2 bundle and build/verify FactLedger.json with m1_..m4_ filename prefixes (zero pending milestones).",
       "engines": [
-        "scripts/fact_ledger.py",
-        "student/handoff.py"
+        "~/CoChem_Workstation_Direct/dashboard/scripts/fact_ledger.py",
+        "~/CoChem_Workstation_Direct/dashboard/student/handoff.py"
       ],
       "key_commands": [
-        "python scripts/fact_ledger.py --verify results/FactLedger.json"
+        "python ~/CoChem_Workstation_Direct/dashboard/student/handoff.py seal --source-dir ./m4_handoff_stage --manifest ./chem410_manifest.json --output ./handoff_out",
+        "python ~/CoChem_Workstation_Direct/dashboard/scripts/fact_ledger.py --course-id CHEM410 --artifacts results/m1_thermo_eos.json results/m2_statmech_boltzmann.json results/m3_eyring_tunneling.json results/m4_handoff_seal.json --output-json results/FactLedger.json --output-md results/FactLedger.md",
+        "python ~/CoChem_Workstation_Direct/dashboard/scripts/fact_ledger.py --verify results/FactLedger.json"
       ],
       "expected_outputs": [
         "results/FactLedger.json",
+        "results/FactLedger.md",
         "Verified CHEM410 handoff archive"
       ]
     }

@@ -2,40 +2,43 @@
 
 Welcome to **CHEM 311 Organic Chemistry I (`CoChem-QUEST`)** at **Cumberland University** (Dr. Joshua J. Klaassen), partnering with **Tennessee Tech University** (external CP-FTMW rotational spectroscopy collaborator).
 
-This guide covers the complete **Modules 0–5 (`M0`–`M5`)** local WSL2 computational workflow. Every Python API attribute, engine flag, and verification check below matches the live `CoChem-BASE` and `CoChem-CURE` (`cochem.course-provider/1`) repositories verbatim.
+This guide covers the complete **Modules 0–5 (`M0`–`M5`)** local WSL2 computational workflow. Every Python API attribute, engine flag, manifest field, and verification check below matches the live `CoChem-BASE` and `CoChem-CURE` (`cochem.course-provider/1`) repositories verbatim.
 
-> **2026-11-27 Course Architecture & Boundaries (Read First):**
+> **Course Architecture & Boundaries (Read First):**
 > - **Authoritative Course Registry (`CoChem-CURE` ↔ `CoChem-BASE`):** Course profiles, selections, milestones, and step-by-step pathways live authoritatively in **`ProfJJK-CoChem/CoChem-CURE`** (`cochem-cure 5.0.0`, `cochem.course-provider/1`) and are loaded dynamically by **`CoChem-BASE`** when you answer **Yes** to *"Is this a course?"*.
 > - **Primary Execution Stack (Local WSL2):** All CHEM 311 calculations run locally in WSL2 Ubuntu via `source ~/CoChem_Workstation_Direct/activate_cochem_wsl.sh` using authentic quantum chemistry engines (`RDKit ETKDGv3`, `GFN2-xTB 6.7.1`, `CREST 3.0.2`, `PySCF 2.14.0`, `Pickett SPCAT`, `CoChem-BASE`, `CoChem-TOPOS`, `CoChem-TORQ`, `CoChem-SPYFY`).
-> - **Retired / Deprecated Compute Surfaces:** `classroom50`, GitHub Codespaces, and GitHub Actions compute workflows are **retired** and must not be used for CHEM 311 calculations.
-> - **Auditing & Integrity:** `CoChem-ORACLE` is the **zero-LLM Student Data Auditing Model**. Every numerical result must come from an authentic local calculation in your scratch directory—never hardcode or fabricate values. Package verified handoff bundles with `student/handoff.py` (`course_id: "CHEM311"`).
+> - **Script Paths:** Always invoke dashboard scripts via `~/CoChem_Workstation_Direct/dashboard/scripts/...` and `~/CoChem_Workstation_Direct/dashboard/student/...` so commands work cleanly from your scratch directory.
+> - **Retired / Deprecated Compute Surfaces:** `classroom50`, GitHub Codespaces, and GitHub Actions compute workflows are **retired** and must not be used for CHEM 311 calculations. `DLPNO-CCSD(T)` is banned under Pipeline 5.0.0.
+> - **Auditing & Integrity:** `CoChem-ORACLE` is the **zero-LLM Student Data Auditing Model**. Every numerical result must come from an authentic local calculation in your scratch directory—never hardcode or fabricate values. Package verified handoff bundles with `~/CoChem_Workstation_Direct/dashboard/student/handoff.py seal` (`course_id: "CHEM311"`).
 
 ---
 
 ## Module 0 — Local WSL2 Workspace Setup & Verification
 
-1. Open a WSL2 Ubuntu terminal and activate the pre-provisioned CoChem workstation environment:
+1. Open a WSL2 Ubuntu terminal, activate the pre-provisioned CoChem workstation environment, and register `CHEM311` course mode:
 
 ```bash
 source ~/CoChem_Workstation_Direct/activate_cochem_wsl.sh
-mkdir -p ~/CoChem_Workstation_Direct/Scratch/chem311_run
+mkdir -p ~/CoChem_Workstation_Direct/Scratch/chem311_run/results
 cd ~/CoChem_Workstation_Direct/Scratch/chem311_run
+
+cochem-cli course-setup --is-course yes --course CHEM311 --show-pathway --json > results/m0_course_setup.json
 ```
 
-2. Verify that all required local binaries and Python libraries resolve cleanly on `PATH`:
+2. Verify that all required local binaries and Python libraries resolve cleanly on `PATH` (using `head -n 15` so version banner lines are not clipped):
 
 ```bash
 cochem-cli --version
 cochem-topos --version
 cochem-torq recipes | head -n 12
 cochem-spyfy info | head -n 15
-xtb --version | head -n 4
-crest --version | head -n 4
+xtb --version | head -n 15
+crest --version | head -n 15
 which spcat spfit
 python -c "import rdkit, pyscf, numpy, scipy, cochem_base; print('OK:', rdkit.__version__, pyscf.__version__)"
 ```
 
-*(Optional Interactive Dashboard: To inspect the Voilà GUI locally in WSL2, run `python /mnt/d/__CoChem/GitHub-Repo/CoChem-BASE/scripts/student_voila.py /mnt/d/__CoChem/GitHub-Repo/CoChem-BASE/Start_Here.ipynb --port=8866 --no-browser` and open `http://localhost:8866`.)*
+*(Optional Interactive Dashboard: To inspect the Voilà GUI locally in WSL2, run `python ~/CoChem_Workstation_Direct/dashboard/scripts/student_voila.py ~/CoChem_Workstation_Direct/dashboard/Start_Here.ipynb --port=8866 --no-browser` and open `http://localhost:8866`.)*
 
 ---
 
@@ -105,7 +108,8 @@ for name, smiles in [("acetone", "CC(=O)C"), ("propanal", "CCC=O")]:
 
 de_kj = (results["propanal"]["gfn2_xtb_energy_eh"] - results["acetone"]["gfn2_xtb_energy_eh"]) * 2625.50
 results["delta_E_propanal_minus_acetone_kj_mol"] = round(de_kj, 2)
-Path("mod1_results.json").write_text(json.dumps(results, indent=2))
+Path("mod1_results.json").write_text(json.dumps(results, indent=2) + "\n")
+Path("../results/m1_c3h6o_isomers.json").write_text(json.dumps(results, indent=2) + "\n")
 print(json.dumps(results, indent=2))
 PY
 python run_mod1.py
@@ -174,7 +178,8 @@ for name, smiles in species:
         "dipole_D": float(d_m[-1]) if d_m else None,
     }
 
-Path("mod2_results.json").write_text(json.dumps(results, indent=2))
+Path("mod2_results.json").write_text(json.dumps(results, indent=2) + "\n")
+Path("../results/m2_stereoisomers.json").write_text(json.dumps(results, indent=2) + "\n")
 print(json.dumps(results, indent=2))
 PY
 python run_mod2.py
@@ -212,7 +217,7 @@ PY
 crest butane.xyz --gfn2 --legacy --xnam "$(which xtb)" --nocross -T 2 --quick > crest_butane.out 2>&1
 ```
 
-Parse `crest_conformers.xyz` to extract rotational constants, inertial defects, $\Delta E$, and Boltzmann populations (`g=1` and `g=2` degeneracy for enantiomeric *gauche*+ / *gauche*−):
+Parse `crest_conformers.xyz` to extract rotational constants, inertial defects, $\Delta E$, lowest-energy `anti_butane.xyz`, and Boltzmann populations (`g=1` and `g=2` degeneracy for enantiomeric *gauche*+ / *gauche*−):
 
 ```bash
 python - <<'PY'
@@ -228,6 +233,9 @@ while idx < len(lines):
         idx += 1; continue
     n = int(lines[idx].strip())
     energy = float(lines[idx+1].strip().split()[0])
+    frame_lines = lines[idx:idx+2+n]
+    if not confs:
+        Path("anti_butane.xyz").write_text("\n".join(frame_lines) + "\n")
     syms, coords = [], []
     for l in lines[idx+2:idx+2+n]:
         p = l.split()
@@ -255,7 +263,8 @@ if len(confs) >= 2:
     summary["boltzmann_298K_g1_pct"] = {"anti": round(100 / (1 + w_g1), 1), "gauche": round(100 * w_g1 / (1 + w_g1), 1)}
     summary["boltzmann_298K_g2_pct"] = {"anti": round(100 / (1 + 2*w_g1), 1), "gauche": round(100 * 2*w_g1 / (1 + 2*w_g1), 1)}
 
-Path("mod3_results.json").write_text(json.dumps(summary, indent=2))
+Path("mod3_results.json").write_text(json.dumps(summary, indent=2) + "\n")
+Path("../results/m3_butane_conformers.json").write_text(json.dumps(summary, indent=2) + "\n")
 print(json.dumps(summary, indent=2))
 PY
 cd ..
@@ -340,7 +349,8 @@ for name, smiles, (a1, a2) in molecules:
         "lowdin_charges_e": {f"{syms[i]}{i+1}": charges[i] for i in range(pmol.natm)},
     }
 
-Path("mod4_results.json").write_text(json.dumps(results, indent=2))
+Path("mod4_results.json").write_text(json.dumps(results, indent=2) + "\n")
+Path("../results/m4_bonding_wiberg.json").write_text(json.dumps(results, indent=2) + "\n")
 print(json.dumps(results, indent=2))
 PY
 python run_mod4.py
@@ -353,9 +363,9 @@ cd ..
 
 ---
 
-## Module 5 — Vibrational Frequencies, Isotope Shifts & `SPCAT` Microwave Spectrum (Formaldehyde `C=O`)
+## Module 5 — Vibrational Frequencies, Isotope Shifts, Kraitchman $|r_s|$ & `SPCAT` Microwave Spectrum (Formaldehyde `C=O`)
 
-**Learning Goal:** Compute the GFN2-xTB harmonic vibrational spectrum of formaldehyde (`C=O`), re-diagonalize the Cartesian Hessian for Parent, $^{13}\text{C}$, $^{18}\text{O}$, and $^{2}\text{H}$ isotopologues via `IsotopologueSpectroscopyEngine(..., cartesian_hessian=hess)`, and predict the microwave $J = 1_{01} \leftarrow 0_{00}$ rotational transition via `Pickett SPCAT`.
+**Learning Goal:** Compute the GFN2-xTB harmonic vibrational spectrum of formaldehyde (`C=O`), re-diagonalize the Cartesian Hessian for Parent, $^{13}\text{C}$, $^{18}\text{O}$, and $^{2}\text{H}$ isotopologues via `IsotopologueSpectroscopyEngine(..., cartesian_hessian=hess)`, compute Kraitchman substitution coordinates via `kraitchman_rs.py --course-id CHEM311`, and predict the microwave $J = 1_{01} \leftarrow 0_{00}$ rotational transition via `Pickett SPCAT`.
 
 1. Optimize formaldehyde and compute its Cartesian Hessian (`--ohess`):
 
@@ -379,7 +389,7 @@ PY
 xtb h2co.xyz --gfn 2 --ohess > xtb_ohess.out 2>&1
 ```
 
-2. Diagonalize `hessian` across all four isotopologues and generate the predicted microwave catalogs:
+2. Diagonalize `hessian` across all four isotopologues, run `spcat_runner.py`, and compute Kraitchman $|r_s|$ coordinates:
 
 ```bash
 cat <<'PY' > run_mod5.py
@@ -426,21 +436,40 @@ for label, sub in cases:
         "harmonic_freqs_cm1": freqs,
     }
 
-Path("mod5_isotopologues.json").write_text(json.dumps(out, indent=2))
+Path("mod5_isotopologues.json").write_text(json.dumps(out, indent=2) + "\n")
+Path("../results/m5_isotopologues.json").write_text(json.dumps(out, indent=2) + "\n")
 print(json.dumps(out, indent=2))
+
+dash_scripts = Path.home() / "CoChem_Workstation_Direct/dashboard/scripts"
 
 # Predict microwave spectrum via CoChem-BASE Pickett SPCAT runner (Parent & 13C)
 for label in ("parent_H2_12C_16O", "13C_H2_13C_16O"):
     rec = out[label]
     subprocess.run([
-        "python", "/mnt/d/__CoChem/GitHub-Repo/CoChem-BASE/scripts/spcat_runner.py",
+        "python", str(dash_scripts / "spcat_runner.py"),
         "--a-mhz", str(rec["A_e_MHz"]), "--b-mhz", str(rec["B_e_MHz"]), "--c-mhz", str(rec["C_e_MHz"]),
         "--mu-a", "2.587", "--temperature-k", "298.15",
         "--freq-min-ghz", "60.0", "--freq-max-ghz", "90.0",
         "--constant-type", "Be", "--allow-unvibrated-be",
         "--scratch-dir", f"spcat_{label}",
-        "--output-json", f"spcat_{label}.json",
+        "--output-json", f"../results/m5_spcat_{label}.json",
     ], check=True)
+
+# Compute Kraitchman |r_s| substitution coordinate for 13C in H2CO:
+p_rec = out["parent_H2_12C_16O"]
+c_rec = out["13C_H2_13C_16O"]
+subprocess.run([
+    "python", str(dash_scripts / "kraitchman_rs.py"),
+    "--parent-abc", str(p_rec["A_e_MHz"]), str(p_rec["B_e_MHz"]), str(p_rec["C_e_MHz"]),
+    "--iso-abc", str(c_rec["A_e_MHz"]), str(c_rec["B_e_MHz"]), str(c_rec["C_e_MHz"]),
+    "--parent-mass-amu", str(p_rec["mass_amu"]),
+    "--delta-mass-amu", "1.003355",
+    "--mode", "planar",
+    "--course-id", "CHEM311",
+    "--label", "H2CO_13C",
+    "--output-json", "../results/m5_kraitchman_13C.json",
+    "--output-md", "../results/m5_kraitchman_13C.md",
+], check=True)
 PY
 python run_mod5.py
 cd ..
@@ -454,22 +483,94 @@ cd ..
 
 ---
 
-## Sealing Your `CHEM311` Handoff Bundle (`student/handoff.py`)
+## Cryptographic `FactLedger` (`m0_..m5_`) & Sealing Your `CHEM311` Handoff Bundle (`student/handoff.py`)
 
-Package and self-verify your `cochem.student-handoff/2` archive natively with `course_id: "CHEM311"` before uploading to Canvas:
+### Step 1: Create `chem311_manifest.json`, Seal & Verify `cochem.student-handoff/2`
+
+> **Manifest & Continuation Rule:** Stage the butane conformer inputs and all `M0`–`M5` JSON summaries into `./handoff_stage`, generate `chem311_manifest.json` with a 40-char git SHA and valid `continuation_calc_kind: "opt_freq"`, then seal and verify fail-closed.
 
 ```bash
-python /mnt/d/__CoChem/GitHub-Repo/CoChem-BASE/student/handoff.py seal \
-  --source-dir ./mod3 \
+mkdir -p handoff_stage handoff_out received
+cp mod3/butane.xyz handoff_stage/input.xyz
+cp mod3/anti_butane.xyz handoff_stage/anti_butane.xyz
+cp mod3/crest_conformers.xyz handoff_stage/crest_conformers.xyz
+cp results/m0_course_setup.json results/m1_c3h6o_isomers.json results/m2_stereoisomers.json \
+   results/m3_butane_conformers.json results/m4_bonding_wiberg.json results/m5_isotopologues.json \
+   handoff_stage/
+
+DASH_SHA=$(git -C ~/CoChem_Workstation_Direct/dashboard rev-parse HEAD 2>/dev/null || echo "0000000000000000000000000000000000000000")
+
+cat <<EOF > chem311_manifest.json
+{
+  "schema": "cochem.student-handoff/2",
+  "course_id": "CHEM311",
+  "collaborator_institution": "Tennessee Tech University",
+  "workflow_type": "conformer",
+  "input_name": "butane.xyz",
+  "starting_xyz": "input.xyz",
+  "primary_xyz": "anti_butane.xyz",
+  "ensemble_xyz": "crest_conformers.xyz",
+  "selected": "anti_butane.xyz",
+  "candidate_count": 2,
+  "charge": 0,
+  "multiplicity": 1,
+  "length_unit": "angstrom",
+  "method": "GFN2-xTB",
+  "basis": "minimal-valence",
+  "solvation": "gas",
+  "solvent_name": null,
+  "hessian_calculated": false,
+  "n_imaginary_modes": null,
+  "target_continuation": "workstation",
+  "continuation_calc_kind": "opt_freq",
+  "repository": "ProfJJK-CoChem/CoChem-BASE",
+  "commit": "${DASH_SHA}",
+  "run_id": "chem311-butane-2026",
+  "attempt": "1",
+  "student_id": "chem311_student",
+  "metadata": {
+    "modules_completed": ["M0", "M1", "M2", "M3", "M4", "M5"]
+  }
+}
+EOF
+
+# Seal verified cochem.student-handoff/2 .zip + .zip.sha256:
+python ~/CoChem_Workstation_Direct/dashboard/student/handoff.py seal \
+  --source-dir ./handoff_stage \
   --manifest ./chem311_manifest.json \
-  --output ./handoff_out
+  --output ./handoff_out > results/m5_handoff_seal.json
+
+# Verify sealed bundle locally with pure Python stdlib:
+ZIP_PATH=$(ls handoff_out/CoChem-chem311-*.zip | head -n 1)
+python ~/CoChem_Workstation_Direct/dashboard/student/handoff.py \
+  "$ZIP_PATH" \
+  --sidecar "${ZIP_PATH}.sha256" \
+  --stage ./received > results/m5_handoff_verify.json
 ```
 
-Verify any sealed bundle locally with pure Python stdlib:
+### Step 2: Build & Verify `FactLedger` (`m0_..m5_` Filename Convention -> 0 Pending!)
+
+> **Important Milestone Mapping Rule:** `fact_ledger.py --course-id CHEM311` maps filenames prefixed with `m0_`..`m5_` (or `mod1_`..`mod5_`) directly onto milestones `M0`–`M5`, producing **`pending_milestone_count: 0`**.
 
 ```bash
-python /mnt/d/__CoChem/GitHub-Repo/CoChem-BASE/student/handoff.py \
-  handoff_out/CoChem-chem311-*.zip \
-  --sidecar handoff_out/CoChem-chem311-*.zip.sha256 \
-  --stage ./received
+python ~/CoChem_Workstation_Direct/dashboard/scripts/fact_ledger.py \
+  --course-id CHEM311 \
+  --project-label CHEM311_QUEST_Dossier \
+  --artifacts \
+    results/m0_course_setup.json \
+    results/m1_c3h6o_isomers.json \
+    results/m2_stereoisomers.json \
+    results/m3_butane_conformers.json \
+    results/m4_bonding_wiberg.json \
+    results/m5_isotopologues.json \
+    results/m5_spcat_parent_H2_12C_16O.json \
+    results/m5_kraitchman_13C.json \
+    results/m5_handoff_seal.json \
+    "$ZIP_PATH" \
+  --output-json results/FactLedger.json \
+  --output-md results/FactLedger.md
+
+# Verify fail-closed (must print "verified": true and "pending_milestone_count": 0):
+python ~/CoChem_Workstation_Direct/dashboard/scripts/fact_ledger.py \
+  --verify results/FactLedger.json
 ```

@@ -9,11 +9,11 @@
     "CHEM_490"
   ],
   "title": "Directed Research in Computational Chemistry (CHEM 490)",
-  "subtitle": "Local WSL2 revDSD-PBEP86-D4/2021 + VPT2, Canonical CCSD/CCSD(T) Workstation Handoff (Zero DLPNO), CP-FTMW Rotational Spectroscopy, and Publication Provenance",
+  "subtitle": "Local WSL2 revDSD-PBEP86-D4/2021 + Split Opt/VPT2, Canonical CCSD/CCSD(T) Workstation Handoff (Zero DLPNO), CP-FTMW Rotational Spectroscopy, and Publication Provenance",
   "institution": "Cumberland University",
   "collaborator_institution": "Tennessee Tech University",
   "instructor": "Dr. Joshua J. Klaassen",
-  "summary": "Weeks W1-W16 local WSL2 directed research pathway featuring local ORCA 6.1.1 revDSD-PBEP86-D4/2021 equilibrium geometries + composite hybrid-DFT B3LYP-D4/def2-TZVPP native ! VPT2 (~4.2 min) or external displaced-NumFreq VPT2 (~16-22 min; accounting for ORCA 6.1.1 MP2 analytic Hessian removal), cochem_workstation_job_runner canonical CCSD / CCSD(T) handoff under strict DLPNOExclusionFirewall (zero DLPNO), plus TOPOS, TORQ, BENCH, GEOM, optional SPYFY/SURF, SCRIBE, and FactLedger.",
+  "summary": "Weeks W1-W16 local WSL2 directed research pathway featuring local ORCA 6.1.1 revDSD-PBEP86-D4/2021 RIJCOSX AutoAux equilibrium geometries + split two-deck hybrid-DFT B3LYP D4/def2-TZVPP Opt then standalone VPT2 (~4.2-5.5 min) or external displaced-NumFreq VPT2 (~16-22 min; accounting for ORCA 6.1.1 MP2 analytic Hessian removal), cochem_workstation_job_runner canonical CCSD / CCSD(T) handoff under strict DLPNOExclusionFirewall (zero DLPNO), plus TOPOS, TORQ, BENCH, GEOM, optional SPYFY/SURF, SCRIBE, and FactLedger.",
   "execution_stack": {
     "primary": "Local WSL2 Ubuntu",
     "activation_command": "source ~/CoChem_Workstation_Direct/activate_cochem_wsl.sh",
@@ -22,9 +22,10 @@
     "local_vpt2_routes": {
       "orca_version": "6.1.1",
       "double_hybrid_keyword": "revDSD-PBEP86-D4/2021",
-      "double_hybrid_typical_walltime_5atoms": "~54 seconds (def2-TZVPP AutoAux TightOpt TightSCF DefGrid3)",
-      "mp2_analytic_hessian_caveat": "ORCA 6.1.1 removed analytic MP2 Hessians, so native ! VPT2 cannot run directly on revDSD-PBEP86-D4/2021.",
-      "route_a_composite_hybrid_dft": "revDSD-PBEP86-D4/2021 B_e (~54 s) + native ! B3LYP-D4 def2-TZVPP VPT2 Delta B_vib (~4.2 min for 5 atoms)",
+      "double_hybrid_typical_walltime_5atoms": "~54-65 seconds (def2-TZVPP RIJCOSX AutoAux TightSCF DefGrid3 Opt NumFreq; %pal nprocs 2 end; %maxcore 1500)",
+      "mp2_analytic_hessian_caveat": "ORCA 6.1.1 removed analytic MP2 Hessians, so native VPT2 cannot run directly on revDSD-PBEP86-D4/2021.",
+      "opt_vpt2_split_rule": "ORCA 6.1.1 skips VPT2 if Opt and VPT2 are combined on one route line; always run Opt and standalone VPT2 in two separate decks with space-separated B3LYP D4.",
+      "route_a_composite_hybrid_dft": "revDSD-PBEP86-D4/2021 B_e (~54-65 s) + two-deck B3LYP D4 def2-TZVPP RIJCOSX def2/J Opt then standalone VPT2 Delta B_vib (~4.2-5.5 min for 4-5 atoms)",
       "route_b_external_displaced_numfreq": "External displaced-NumFreq VPT2 around revDSD-PBEP86-D4/2021 minimum (~16-22 min for small complexes)"
     }
   },
@@ -35,7 +36,7 @@
     "DLPNO-CCSD(T) (banned under Pipeline 5.0.0 DLPNOExclusionFirewall)"
   ],
   "engines": [
-    "ORCA 6.1.1 (local revDSD-PBEP86-D4/2021 + composite B3LYP-D4/def2-TZVPP VPT2 or external displaced-NumFreq VPT2)",
+    "ORCA 6.1.1 (local revDSD-PBEP86-D4/2021 RIJCOSX AutoAux + split B3LYP D4/def2-TZVPP Opt and standalone VPT2)",
     "Canonical CCSD / CCSD(T) via cochem_workstation_job_runner (strict DLPNOExclusionFirewall, zero DLPNO)",
     "GFN2-xTB",
     "CREST 3.0.2 (--legacy --xnam \"$(which xtb)\" --nocross)",
@@ -54,12 +55,12 @@
     "cochem-bench",
     "cochem-geom",
     "cochem-spyfy",
-    "scripts/install_optional_spyfy.sh",
+    "~/CoChem_Workstation_Direct/dashboard/scripts/install_optional_spyfy.sh",
     "cochem-scribe",
-    "scripts/kraitchman_rs.py",
-    "scripts/spcat_runner.py",
-    "scripts/fact_ledger.py",
-    "student/handoff.py",
+    "~/CoChem_Workstation_Direct/dashboard/scripts/kraitchman_rs.py",
+    "~/CoChem_Workstation_Direct/dashboard/scripts/spcat_runner.py",
+    "~/CoChem_Workstation_Direct/dashboard/scripts/fact_ledger.py",
+    "~/CoChem_Workstation_Direct/dashboard/student/handoff.py",
     "cochem_workstation_job_runner"
   ],
   "handoff_contract": {
@@ -89,31 +90,31 @@
         "W1_W4"
       ],
       "deliverables": [
-        "cochem-cli status --json and cochem-cli audit receipts",
+        "results/m1_course_setup.json and results/m1_status.json",
         "Target complex/monomer research plan and starting geometries"
       ],
       "verification_checks": [
-        "cochem-cli status --json and cochem-cli audit succeed locally",
+        "cochem-cli course-setup --is-course yes --course CHEM490 --show-pathway --json and cochem-cli audit succeed locally",
         "xtb, crest, orca, spfit, spcat, topos, cochem-bench, cochem-torq, cochem-geom, cochem-scribe resolve on PATH"
       ]
     },
     {
       "milestone_id": "M2",
       "weeks": "Weeks 5-8",
-      "title": "Conformer Discovery, Local revDSD-PBEP86-D4/2021 + VPT2, Torsional PES & Canonical CCSD(T) Handoff",
+      "title": "Conformer Discovery, Local revDSD-PBEP86-D4/2021 + Split VPT2, Torsional PES & Canonical CCSD(T) Handoff",
       "module_ids": [
         "W5",
         "W6",
         "W7_W8"
       ],
       "deliverables": [
-        "CREST 3.0.2 / TOPOS conformer ensemble",
-        "Local ORCA 6.1.1 revDSD-PBEP86-D4/2021 geometry + VPT2 anharmonic Delta B_vib (Route A ~4.2 min or Route B ~16-22 min)",
-        "Sealed CHEM490 cochem.student-handoff/2 bundle targeting cochem_workstation_job_runner for canonical CCSD / CCSD(T)",
-        "CoChem-BENCH Helgaker CBS extrapolation + CoChem-TORQ 1D torsional PES"
+        "CREST 3.0.2 / TOPOS conformer ensemble (results/m2_crest_nci.out)",
+        "Local ORCA 6.1.1 revDSD-PBEP86-D4/2021 RIJCOSX AutoAux geometry + split B3LYP D4 Opt & standalone VPT2 anharmonic Delta B_vib",
+        "Sealed CHEM490 cochem.student-handoff/2 bundle targeting cochem_workstation_job_runner for revDSD or canonical CCSD / CCSD(T)",
+        "CoChem-BENCH ORCA parsing & Helgaker CBS extrapolation (results/m2_bench_revdsd.json)"
       ],
       "verification_checks": [
-        "ORCA 6.1.1 functional uses explicit revDSD-PBEP86-D4/2021 keyword",
+        "ORCA 6.1.1 decks use revDSD-PBEP86-D4/2021 RIJCOSX AutoAux, space-separated B3LYP D4, Opt only (Method Matrix 4.4), split Opt/VPT2 decks, %pal nprocs 2 end, and %maxcore 1500",
         "Zero DLPNO requests (DLPNOExclusionFirewall compliance; canonical CCSD or CCSD(T) only)",
         "CREST 3.0.2 uses --legacy --xnam \"$(which xtb)\" --nocross"
       ]
@@ -127,9 +128,9 @@
         "W11_W12"
       ],
       "deliverables": [
-        "CoChem-GEOM weighted r_0 structural fit",
-        "scripts/kraitchman_rs.py --course-id CHEM490 JSON & Markdown report",
-        "8-18 GHz T_rot=2.0 K Pickett SPCAT prediction (scripts/spcat_runner.py)",
+        "CoChem-GEOM weighted r_0 structural fit (results/m3_geom_h2o.json)",
+        "results/m3_h2o_hdo_kraitchman.json & .md (kraitchman_rs.py --course-id CHEM490)",
+        "results/m3_h2o_hf_8_18ghz.json & .csv (8-18 GHz T_rot=2.0 K Pickett SPCAT prediction)",
         "Optional CoChem-SPYFY / GruLab SURF rotational assignment session"
       ],
       "verification_checks": [
@@ -145,12 +146,13 @@
         "W13_W16"
       ],
       "deliverables": [
-        "CoChem-SCRIBE publication figures",
-        "SHA-256 verified FactLedger.json and FactLedger.md",
+        "CoChem-SCRIBE publication figures & results/m4_farir_audit.json",
+        "chem490_manifest.json and results/m4_handoff_seal.json",
+        "SHA-256 verified results/FactLedger.json and results/FactLedger.md",
         "Dual-Path J. Phys. Chem. A capstone manuscript + verified cochem.student-handoff/2 archive"
       ],
       "verification_checks": [
-        "python scripts/fact_ledger.py --verify results/FactLedger.json prints verified: true",
+        "python ~/CoChem_Workstation_Direct/dashboard/scripts/fact_ledger.py --verify results/FactLedger.json prints verified: true and pending_milestone_count: 0",
         "All primary L1/L2 computational artifacts traceable to authentic local WSL2 or canonical workstation runs"
       ]
     }
@@ -161,7 +163,7 @@
       "order": 1,
       "weeks": "Weeks 1-4",
       "title": "Local WSL2 Environment Health Check & Optional Voilà Dashboard",
-      "objective": "Activate the WSL2 research environment, audit installed CoChem modules and binaries, and define the target molecular system.",
+      "objective": "Activate the WSL2 research environment, register CHEM490, audit installed CoChem modules and binaries, and define the target molecular system.",
       "engines": [
         "WSL2 Ubuntu",
         "CoChem-BASE",
@@ -170,37 +172,39 @@
       ],
       "key_commands": [
         "source ~/CoChem_Workstation_Direct/activate_cochem_wsl.sh",
-        "cochem-cli status --json",
+        "cochem-cli course-setup --is-course yes --course CHEM490 --show-pathway --json > results/m1_course_setup.json",
+        "cochem-cli status --json > results/m1_status.json",
         "cochem-cli audit",
-        "cochem-cli addons",
         "which xtb crest orca spfit spcat topos cochem-bench cochem-torq cochem-geom cochem-scribe"
       ],
       "expected_outputs": [
-        "Verified workstation environment receipt"
+        "results/m1_course_setup.json",
+        "results/m1_status.json"
       ]
     },
     {
       "id": "W5",
       "order": 2,
       "weeks": "Week 5",
-      "title": "Conformer Discovery & Local revDSD-PBEP86-D4/2021 + VPT2",
-      "objective": "Map non-covalent conformers with TOPOS/xTB/CREST 3.0.2, optimize equilibrium structures with local ORCA 6.1.1 revDSD-PBEP86-D4/2021 (~54 s for 5 atoms), and compute anharmonic Delta B_vib via Route A composite B3LYP-D4/def2-TZVPP native ! VPT2 (~4.2 min) or Route B external displaced-NumFreq VPT2 (~16-22 min).",
+      "title": "Conformer Discovery & Local revDSD-PBEP86-D4/2021 + Split Opt/VPT2",
+      "objective": "Map non-covalent conformers with TOPOS/xTB/CREST 3.0.2, optimize equilibrium structures with local ORCA 6.1.1 revDSD-PBEP86-D4/2021 RIJCOSX AutoAux, and compute anharmonic Delta B_vib via split two-deck B3LYP D4 def2-TZVPP Opt then standalone VPT2.",
       "engines": [
         "CoChem-TOPOS",
         "GFN2-xTB",
         "CREST 3.0.2",
-        "ORCA 6.1.1 (revDSD-PBEP86-D4/2021 + VPT2)"
+        "ORCA 6.1.1 (revDSD-PBEP86-D4/2021 + split B3LYP D4 Opt / VPT2)"
       ],
       "key_commands": [
         "xtb h2o_hf_dimer.xyz --opt tight --gfn 2",
         "crest h2o_hf_dimer.xyz --gfn2 --nci --legacy --xnam \"$(which xtb)\" --nocross -T 2",
-        "orca revdsd_opt.inp > revdsd_opt.out",
-        "orca b3lyp_d4_vpt2.inp > b3lyp_d4_vpt2.out"
+        "orca m2_revdsd_opt.inp > results/m2_revdsd_opt.out",
+        "orca m2_b3lyp_d4_opt.inp > results/m2_b3lyp_d4_opt.out",
+        "orca m2_b3lyp_d4_vpt2.inp > results/m2_b3lyp_d4_vpt2.out"
       ],
       "expected_outputs": [
         "crest_conformers.xyz",
-        "revdsd_opt.xyz",
-        "b3lyp_d4_vpt2.out"
+        "results/m2_revdsd_opt.out",
+        "results/m2_b3lyp_d4_vpt2.out"
       ]
     },
     {
@@ -208,18 +212,18 @@
       "order": 3,
       "weeks": "Week 6",
       "title": "Canonical CCSD / CCSD(T) Workstation Handoff & Helgaker CBS Extrapolation",
-      "objective": "Seal verified cochem.student-handoff/2 bundles (course_id: CHEM490, target_continuation: workstation) for canonical CCSD / CCSD(T) on cochem_workstation_job_runner (zero DLPNO) and parse returned ORCA outputs with CoChem-BENCH for two-point Helgaker CBS extrapolation.",
+      "objective": "Seal verified cochem.student-handoff/2 bundles (course_id: CHEM490, target_continuation: workstation) for revDSD or canonical CCSD / CCSD(T) on cochem_workstation_job_runner (zero DLPNO) and parse ORCA outputs with CoChem-BENCH.",
       "engines": [
         "cochem_workstation_job_runner (canonical CCSD / CCSD(T))",
         "CoChem-BENCH"
       ],
       "key_commands": [
-        "python student/handoff.py seal --source-dir ./work_dir --manifest ./chem490_manifest.json --output ./handoff_out",
-        "cochem-bench --help"
+        "python ~/CoChem_Workstation_Direct/dashboard/student/handoff.py seal --source-dir ./m4_handoff_stage --manifest ./chem490_manifest.json --output ./handoff_out",
+        "cochem-bench parse-orca results/m2_revdsd_opt.out > results/m2_bench_revdsd.json"
       ],
       "expected_outputs": [
         "Verified CHEM490 handoff .zip + .zip.sha256",
-        "Helgaker CBS extrapolation table"
+        "results/m2_bench_revdsd.json"
       ]
     },
     {
@@ -244,22 +248,22 @@
       "order": 5,
       "weeks": "Weeks 9-10",
       "title": "Weighted r_0, Kraitchman r_s, 8-18 GHz CP-FTMW Prediction & Optional SPYFY/SURF",
-      "objective": "Perform weighted r_0 structural fits with CoChem-GEOM, compute Kraitchman |r_s| coordinates with scripts/kraitchman_rs.py --course-id CHEM490, predict 8-18 GHz CP-FTMW spectra at T_rot=2.0 K with scripts/spcat_runner.py, and optionally install CoChem-SPYFY for GruLab SURF / Pickett workflows.",
+      "objective": "Perform weighted r_0 structural fits with CoChem-GEOM, compute Kraitchman |r_s| coordinates with kraitchman_rs.py --course-id CHEM490, predict 8-18 GHz CP-FTMW spectra at T_rot=2.0 K with spcat_runner.py, and optionally install CoChem-SPYFY for GruLab SURF / Pickett workflows.",
       "engines": [
         "CoChem-GEOM",
         "Pickett SPFIT/SPCAT",
         "CoChem-SPYFY / GruLab SURF"
       ],
       "key_commands": [
-        "cochem-geom --help",
-        "python scripts/kraitchman_rs.py --parent-abc 835840.3 435351.7 278139.8 --iso-abc 701931.5 272912.6 192055.2 --parent-mass-amu 18.010565 --delta-mass-amu 1.006277 --course-id CHEM490 --label H2O_HDO --output-json results/h2o_hdo_kraitchman.json --output-md results/h2o_hdo_kraitchman.md",
-        "python scripts/spcat_runner.py --a-mhz 410000 --b-mhz 7260 --c-mhz 7140 --mu-a 4.07 --temperature-k 2.0 --freq-min-ghz 8.0 --freq-max-ghz 18.0 --constant-type Be --allow-unvibrated-be --output-json results/h2o_hf_8_18ghz.json --output-csv results/h2o_hf_8_18ghz.csv",
-        "bash scripts/install_optional_spyfy.sh"
+        "cochem-geom benchmark-h2o --output-json results/m3_geom_h2o.json",
+        "python ~/CoChem_Workstation_Direct/dashboard/scripts/kraitchman_rs.py --parent-abc 835840.3 435351.7 278139.8 --iso-abc 701931.5 272912.6 192055.2 --parent-mass-amu 18.010565 --delta-mass-amu 1.006277 --course-id CHEM490 --label H2O_HDO --output-json results/m3_h2o_hdo_kraitchman.json --output-md results/m3_h2o_hdo_kraitchman.md",
+        "python ~/CoChem_Workstation_Direct/dashboard/scripts/spcat_runner.py --a-mhz 410000 --b-mhz 7260 --c-mhz 7140 --mu-a 4.07 --temperature-k 2.0 --freq-min-ghz 8.0 --freq-max-ghz 18.0 --constant-type Be --allow-unvibrated-be --output-json results/m3_h2o_hf_8_18ghz.json --output-csv results/m3_h2o_hf_8_18ghz.csv",
+        "bash ~/CoChem_Workstation_Direct/dashboard/scripts/install_optional_spyfy.sh"
       ],
       "expected_outputs": [
-        "results/h2o_hdo_kraitchman.json",
-        "results/h2o_hf_8_18ghz.json",
-        "results/h2o_hf_8_18ghz.csv"
+        "results/m3_geom_h2o.json",
+        "results/m3_h2o_hdo_kraitchman.json",
+        "results/m3_h2o_hf_8_18ghz.json"
       ]
     },
     {
@@ -267,17 +271,18 @@
       "order": 6,
       "weeks": "Weeks 11-12",
       "title": "Publication Figures & Cryptographic FactLedger Provenance (CoChem-SCRIBE)",
-      "objective": "Generate publication-grade figures with CoChem-SCRIBE and build SHA-256-verified FactLedger.json / FactLedger.md manifests.",
+      "objective": "Generate FARIR-audited publication figures with CoChem-SCRIBE and build SHA-256-verified FactLedger.json / FactLedger.md manifests using m1_..m4_ filename prefixes.",
       "engines": [
         "CoChem-SCRIBE",
-        "scripts/fact_ledger.py"
+        "~/CoChem_Workstation_Direct/dashboard/scripts/fact_ledger.py"
       ],
       "key_commands": [
-        "cochem-scribe --help",
-        "python scripts/fact_ledger.py --help"
+        "cochem-scribe render-geom --input ./results/m3_geom_h2o.json --out-png ./results/m4_geom_h2o.png --out-pdf ./results/m4_geom_h2o.pdf --manifest ./results/m4_geom_h2o_manifest.json",
+        "cochem-scribe audit-farir --path ./results",
+        "python ~/CoChem_Workstation_Direct/dashboard/scripts/fact_ledger.py --course-id CHEM490 --artifacts results/m1_course_setup.json results/m2_bench_revdsd.json results/m3_h2o_hdo_kraitchman.json results/m4_handoff_seal.json --output-json results/FactLedger.json --output-md results/FactLedger.md"
       ],
       "expected_outputs": [
-        "Publication figures",
+        "results/m4_geom_h2o.pdf",
         "results/FactLedger.json",
         "results/FactLedger.md"
       ]
@@ -287,15 +292,15 @@
       "order": 7,
       "weeks": "Weeks 13-16",
       "title": "J. Phys. Chem. A Dual-Path Capstone Manuscript & Final Archive",
-      "objective": "Synthesize theory (local revDSD-PBEP86-D4/2021 + VPT2 + canonical CCSD(T)/CBS) with Tennessee Tech CP-FTMW experimental benchmarks and submit final verified provenance archive.",
+      "objective": "Synthesize theory (local revDSD-PBEP86-D4/2021 + split VPT2 + canonical CCSD(T)/CBS) with Tennessee Tech CP-FTMW experimental benchmarks and submit final verified provenance archive.",
       "engines": [
         "CoChem-SCRIBE",
-        "scripts/fact_ledger.py",
-        "student/handoff.py"
+        "~/CoChem_Workstation_Direct/dashboard/scripts/fact_ledger.py",
+        "~/CoChem_Workstation_Direct/dashboard/student/handoff.py"
       ],
       "key_commands": [
-        "python scripts/fact_ledger.py --verify results/FactLedger.json",
-        "python student/handoff.py handoff_out/CoChem-chem490-*.zip --sidecar handoff_out/CoChem-chem490-*.zip.sha256 --stage ./received"
+        "python ~/CoChem_Workstation_Direct/dashboard/scripts/fact_ledger.py --verify results/FactLedger.json",
+        "python ~/CoChem_Workstation_Direct/dashboard/student/handoff.py handoff_out/CoChem-chem490-*.zip --sidecar handoff_out/CoChem-chem490-*.zip.sha256 --stage ./received"
       ],
       "expected_outputs": [
         "J. Phys. Chem. A Dual-Path Capstone Manuscript",

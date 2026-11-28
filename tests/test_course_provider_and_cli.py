@@ -279,3 +279,114 @@ def test_pyproject_metadata_pure_stdlib_and_entry_points() -> None:
     pkg_data = data["tool"]["setuptools"]["package-data"]["cochem_cure"]
     assert "profiles/*.json" in pkg_data
     assert "guides/*.md" in pkg_data
+
+
+def test_all_five_guides_wave3_quality_and_contract_gates() -> None:
+    """Enforce Wave-3 E2E guide & profile hygiene across all 5 canonical courses."""
+    for cid in provider.get_allowed_course_ids():
+        pathway = provider.get_course_pathway(cid)
+        guide_text = pathway["guide_markdown"]
+        profile_text = json.dumps(pathway["profile"], ensure_ascii=False)
+        line_count = len(guide_text.splitlines())
+
+        assert line_count >= 150, f"{cid} guide has only {line_count} lines (< 150)"
+        if cid in ("CHEM410", "CHEM411"):
+            assert line_count >= 200, (
+                f"{cid} guide has only {line_count} lines (< 200)"
+            )
+
+        for forbidden in (
+            "! B3LYP-D4",
+            "! TightOpt",
+            "/mnt/d/__CoChem/GitHub-Repo/CoChem-BASE",
+            "head -n 4",
+        ):
+            assert forbidden not in guide_text, (
+                f"{cid} guide contains forbidden token {forbidden!r}"
+            )
+            assert forbidden not in profile_text, (
+                f"{cid} profile contains forbidden token {forbidden!r}"
+            )
+
+        for required in (
+            "handoff.py seal",
+            "fact_ledger.py",
+            "~/CoChem_Workstation_Direct/dashboard",
+            "activate_cochem_wsl.sh",
+            f"--course-id {cid}",
+        ):
+            assert required in guide_text, (
+                f"{cid} guide missing required token {required!r}"
+            )
+
+    g410 = provider.get_course_pathway("CHEM410")["guide_markdown"]
+    for token in (
+        "cochem-labs thermo",
+        "--mode eos",
+        "--mode clausius-clapeyron",
+        "m1_thermo_eos.json",
+        "m2_statmech_boltzmann.json",
+        "cochem-kinetic validate-stoich",
+        "--pathway-mode 3pt",
+        "cochem-kinetic eyring",
+        "m3_eyring_tunneling.json",
+        "cochem-scribe render-kinetic",
+        "chem410_manifest.json",
+    ):
+        assert token in g410, f"CHEM410 guide missing required token: {token}"
+
+    g411 = provider.get_course_pathway("CHEM411")["guide_markdown"]
+    for token in (
+        "cochem-labs quantum",
+        "--system pib1d",
+        "--system pib3d",
+        "--system ho",
+        "--system rigid-rotor",
+        "m1_quantum_models.json",
+        "B3LYP5",
+        "VWN3",
+        "%pal nprocs 2 end",
+        "%maxcore 1500",
+        "m2_basis_convergence.json",
+        "cochem-scribe render-convergence",
+        "m3_isotopologues.json",
+        "--constant-type Be --allow-unvibrated-be",
+        "m3_spcat_catalog.json",
+        "cochem-scribe audit-farir",
+        "chem411_manifest.json",
+    ):
+        assert token in g411, f"CHEM411 guide missing required token: {token}"
+
+    g490 = provider.get_course_pathway("CHEM490")["guide_markdown"]
+    for token in (
+        "! B3LYP D4 def2-TZVPP RIJCOSX def2/J TightSCF DefGrid3 Opt",
+        "! B3LYP D4 def2-TZVPP RIJCOSX def2/J TightSCF DefGrid3 VPT2",
+        "! revDSD-PBEP86-D4/2021 def2-TZVPP RIJCOSX AutoAux",
+        "%pal nprocs 2 end",
+        "%maxcore 1500",
+        "chem490_manifest.json",
+    ):
+        assert token in g490, f"CHEM490 guide missing required token: {token}"
+    assert "TightOpt" not in json.dumps(
+        provider.get_course_profile("CHEM490"), ensure_ascii=False
+    )
+
+    g311 = provider.get_course_pathway("CHEM311")["guide_markdown"]
+    for token in (
+        "chem311_manifest.json",
+        "kraitchman_rs.py",
+        "m0_course_setup.json",
+    ):
+        assert token in g311, f"CHEM311 guide missing required token: {token}"
+
+    g312 = provider.get_course_pathway("CHEM312")["guide_markdown"]
+    for token in (
+        "chem312_manifest.json",
+        "student/starter_inputs.py --write-dir .",
+        "hcooh_start.xyz",
+        "hcooh_water_dimer.xyz",
+        "student/bsse_counterpoise.py",
+        "--co-window 1650,1950",
+    ):
+        assert token in g312, f"CHEM312 guide missing required token: {token}"
+
