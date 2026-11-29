@@ -27,5 +27,12 @@ def test_chem490_guide_fixes_orca6_b3lyp_d4_syntax_and_two_step_vpt2() -> None:
 
     assert any("! B3LYP D4" in blk and "TightOpt" in blk for blk in orca_blocks)
     assert any("! B3LYP D4" in blk and "VPT2" in blk for blk in orca_blocks)
-    assert "OMPI_MCA_hwloc_base_use_hwthreads_as_cpus=1" in guide
-    assert "cochem-torq torsional-scan" in guide
+    assert "cochem-torq recipes" in guide
+    assert "activate_cochem_wsl.sh" not in guide
+    assert "CoChem_Workstation_Direct" not in guide
+
+    p312 = provider.get_course_pathway("CHEM312")
+    assert "activate_cochem_wsl.sh" not in p312["guide_markdown"]
+    assert "CoChem_Workstation_Direct" not in p312["guide_markdown"]
+    assert "GitHub Actions" in p312["guide_markdown"]
+    assert "GitHub Codespaces" in p312["guide_markdown"]
