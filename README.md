@@ -21,11 +21,11 @@ Under the `CoChem-BASE` ↔ `CoChem-CURE` split:
 
 | Canonical ID | Display Code | Course | Pathway Scope |
 | --- | --- | --- | --- |
-| `CHEM311` | CHEM 311 | Organic Chemistry I (`CoChem-QUEST`) | Modules `M0`–`M5` (local WSL2: RDKit ETKDGv3, GFN2-xTB 6.7.1, CREST 3.0.2 `--legacy`, PySCF `RHF/def2-svp`, `IsotopologueSpectroscopyEngine`, `SPCAT`) |
-| `CHEM312` | CHEM 312 / 312L | Organic Chemistry II Lab CURE | Milestones `M1`–`M4` (local WSL2: xTB, CREST `--legacy`, PySCF, AIMNet2, `kk_atr_correct.py`, `fermi_deperturb.py`, `vdw_titration_diff.py`, `gvpt2_shard_runner.py`, `cochem-kinetic`, `cochem-scribe`, `kraitchman_rs.py`, `spcat_runner.py`, `fact_ledger.py`, `student/handoff.py`) |
-| `CHEM490` | CHEM 490 | Directed Research in Computational Chemistry | Weeks `W1`–`W16` (local WSL2 `revDSD-PBEP86-D4/2021` + VPT2, `cochem_workstation_job_runner` canonical `CCSD`/`CCSD(T)` with strict `DLPNOExclusionFirewall`, `TOPOS`, `TORQ`, `BENCH`, `GEOM`, optional `SPYFY`/`SURF`, `SCRIBE`, `FactLedger`) |
-| `CHEM410` | CHEM 410 | Physical Chemistry I | Milestones `M1`–`M4` (local WSL2 + `CoChem-LABS` thermodynamics/kinetics demonstrators) |
-| `CHEM411` | CHEM 411 | Physical Chemistry II | Milestones `M1`–`M4` (local WSL2 + `CoChem-LABS` quantum/spectroscopy demonstrators) |
+| `CHEM311` | CHEM 311 | Organic Chemistry I (`CoChem-QUEST`) | Modules `M0`–`M5` (GitHub Codespaces & Actions: RDKit ETKDGv3, GFN2-xTB 6.7.1, CREST 3.0.2 `--legacy`, PySCF `RHF/def2-SVP`, `IsotopologueSpectroscopyEngine`, `SPCAT`) |
+| `CHEM312` | CHEM 312 / 312L | Organic Chemistry II Lab CURE | Milestones `M1`–`M4` (Public Fork GitHub Actions & Codespaces `basicLinux32gb`: xTB, CREST 3.0.2 `--legacy`, PySCF Method Matrix v4, AIMNet2, `kk_atr_correct.py`, `fermi_deperturb.py`, `vdw_titration_diff.py`, `gvpt2_shard_runner.py`, `cochem-kinetic`, `cochem-scribe`, `kraitchman_rs.py`, `spcat_runner.py`, `fact_ledger.py`, sealed `cochem.student-handoff/2` ZIP) |
+| `CHEM490` | CHEM 490 | Directed Research in Computational Chemistry | Weeks `W1`–`W16` (Private Template GitHub Codespaces `basicLinux32gb` Voilà `port 8866` & GitHub Actions: `PySCF 2.14.0`, `xTB`, `CREST 3.0.2`, `TOPOS`, `TORQ`, `BENCH`, `GEOM`, optional `SPYFY`/`SURF`, `SCRIBE`, `FactLedger`; sealed `cochem.student-handoff/2` ZIP workstation handoff for `>= 8` heavy-atom `revDSD-PBEP86-D4/2021` + VPT2 and canonical `CCSD`/`CCSD(T)` with strict `DLPNOExclusionFirewall`) |
+| `CHEM410` | CHEM 410 | Physical Chemistry I | Milestones `M1`–`M4` (GitHub Codespaces & Actions + `CoChem-LABS` thermodynamics/kinetics demonstrators) |
+| `CHEM411` | CHEM 411 | Physical Chemistry II | Milestones `M1`–`M4` (GitHub Codespaces & Actions + `CoChem-LABS` quantum/spectroscopy demonstrators) |
 
 ## Installation
 
