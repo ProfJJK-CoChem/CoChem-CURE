@@ -294,12 +294,26 @@ summary = {
     "unique_conformers_after_enantiomer_dedup": len(unique_confs),
     "conformers": unique_confs,
 }
-if len(unique_confs) >= 2:
+if len(unique_confs) == 2:
     de = unique_confs[1]["delta_E_elec_kj_mol"]
     w_g1 = math.exp(-de / RT)
-    # Apply g=2 ONLY to the deduplicated gauche conformer (never double-counting gauche+/gauche-)
+    # Apply g=2 ONLY when enantiomer deduplication yields exactly 2 unique conformers (anti + deduplicated gauche)
     summary["boltzmann_298K_g1_pct"] = {"anti": round(100 / (1 + w_g1), 1), "gauche": round(100 * w_g1 / (1 + w_g1), 1)}
-    summary["boltzmann_298K_g2_pct"] = {"anti": round(100 / (1 + 2*w_g1), 1), "gauche": round(100 * 2*w_g1 / (1 + 2*w_g1), 1)}
+    summary["boltzmann_298K_g2_pct"] = {"anti": round(100 / (1 + 2 * w_g1), 1), "gauche": round(100 * 2 * w_g1 / (1 + 2 * w_g1), 1)}
+elif len(unique_confs) == 3:
+    # Both gauche+ and gauche- survived separately: sum each explicit well with g=1 (NEVER multiply by g=2)
+    w_gp = math.exp(-unique_confs[1]["delta_E_elec_kj_mol"] / RT)
+    w_gm = math.exp(-unique_confs[2]["delta_E_elec_kj_mol"] / RT)
+    z = 1.0 + w_gp + w_gm
+    summary["boltzmann_298K_explicit_3well_g1_pct"] = {
+        "anti": round(100 / z, 1),
+        "gauche_total_from_explicit_enantiomers": round(100 * (w_gp + w_gm) / z, 1),
+    }
+else:
+    raise ValueError(
+        f"Expected 2 unique conformers (anti + deduplicated gauche) or 3 explicit wells, got {len(unique_confs)}; "
+        "refusing to apply g=2 to prevent enantiomer double-counting."
+    )
 
 Path("mod3_results.json").write_text(json.dumps(summary, indent=2))
 print(json.dumps(summary, indent=2))

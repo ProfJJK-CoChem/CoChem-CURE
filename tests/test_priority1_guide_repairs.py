@@ -56,6 +56,9 @@ def test_wave1_zero_wsl2_and_methodology_remediations() -> None:
     assert "--ohess" in g311 and "tight" in g311
     assert "--opt\", \"tight\"" in g311
     assert "enantiomer-deduplication" in g311.lower() or "enantiomer deduplication" in g311.lower()
+    assert "if len(unique_confs) == 2:" in g311
+    assert "if len(unique_confs) >= 2:" not in g311
+    assert "elif len(unique_confs) == 3:" in g311
     assert "lowdin_charge_sum_e" in g311
     assert "Rigid-Rotor Equilibrium ($B_e$) Simulation — Not for Experimental Line Assignment" in g311
 
