@@ -6,18 +6,18 @@ This is your **single end-to-end guide** from Day 1 through Milestone 4 (`M1`–
 
 > **Course Boundaries (Read First):**
 > - **Public Fork Required:** Every CHEM 312L student clicks **Fork** on [`ProfJJK-CoChem/CoChem-BASE`](https://github.com/ProfJJK-CoChem/CoChem-BASE), keeps visibility **Public**, and keeps the repository name **`CoChem-BASE`**. Public forks get unlimited free GitHub Actions minutes and are required by **M1 Rubric C4**. Do **not** create a private repo for CHEM 312L.
-> - **100% Browser GitHub Actions + GitHub Codespaces (Zero Local Installs, Zero Licenses):** CHEM 312L runs entirely in your personal GitHub account using **GitHub Actions** (4-thread CPU runners) and **GitHub Codespaces** with open-source engines only (`PySCF 2.14.0`, `xTB`, `CREST 3.0.2`, `AIMNet2`, `CoChem-KINETIC` / `cochem-kinetic`, `CoChem-SCRIBE` / `cochem-scribe`, `calpgm spcat/spfit`). Students never install local Python/WSL, never touch external cloud GPU notebooks, never use licensed programs (`ORCA`/`CFOUR`), and never enter API tokens.
-> - **Validated Method Matrix v4 DFT Defaults:** Use **`B3LYP-D3BJ`** or **`r2SCAN-D4`** for geometry optimizations and 6-shard Barone GVPT2 (`timeout: 300 min/shard`, `OMP_NUM_THREADS=4`), and **`wB97M-V`** / **`wB97X-V`** (range-separated hybrid DFT with VV10 nonlocal correlation; Guard G7 blocks VV10 + D3/D4 double-counting) for 3-leg counterpoise BSSE and PCM reaction barrier single points.
+> - **100% Browser GitHub Actions + GitHub Codespaces (Zero Local Installs, Zero Licenses):** CHEM 312L runs entirely in your personal GitHub account using **GitHub Actions** (4-thread CPU runners) and **GitHub Codespaces** with open-source engines only (`PySCF 2.14.0`, `xTB`, `CREST 3.0.2`, `CoChem-KINETIC` / `cochem-kinetic`, `CoChem-SCRIBE` / `cochem-scribe`, `calpgm spcat/spfit`). Student CPU Actions runs use **multi-seed randomized CREST with zero CPU PyTorch/MLFF** overhead. Students never install local Python or Linux virtual machines, never touch external cloud GPU notebooks, never use licensed programs (`ORCA`/`CFOUR`), and never enter API tokens.
+> - **Student Default DFT (`r2SCAN-D4`) & Professor GPU/Workstation Escalation:** Use **`r2SCAN-D4`** as the student default DFT method for geometry optimizations (`grids.level=4`), harmonic frequencies, and 6-shard variational Fermi-polyad GVPT2 + DVPT2 (`dq=0.04`, `grids.level=5`, `timeout: 300 min/shard`, `OMP_NUM_THREADS=4`, **never `STO-3G`**; `B3LYP-D3BJ` remains available as an optional secondary hybrid), with **exact monoisotopic masses** and **ZPE / $\Delta G$ Boltzmann weighting** (never raw electronic energies alone). Use **`wB97M-V`** / **`wB97X-V`** (range-separated hybrid DFT with VV10 nonlocal correlation; Guard G7 blocks VV10 + D3/D4 double-counting) for gas-only ghost-atom counterpoise BSSE (`def2-TZVPD`) and diffuse anionic NAS (`def2-TZVPPD`) single points. **Adaptive 5-MLFF GPU Sobol jiggle-quench**, **`revDSD-PBEP86-D4/2021`**, **`L4–L8`** high-level ladders, and canonical **`CCSD` / `CCSD(T)`** run on **professor Colab GPU / GCP / Workstations via the Shared Course Folder Handoff** (never on student CPU runners).
 > - **All Submissions Go to Canvas:** Every Milestone PDF (`M1`–`M4`) and verified `.zip` + `.zip.sha256` bundle is submitted through your **Canvas** assignment (`CoChem-ORACLE` zero-LLM Student Data Auditing Model checks provenance digests).
 > - **Standardized Lab Conventions:** Nicolet iS50 diamond ATR-FTIR spectra are recorded at **`0.5 cm^-1` resolution** (`n_1 = 2.417`, `45.0 deg`). Your AI disclosure log is **`AI_Usage_Log.md`** (starter template already committed at the root of your fork).
 
 ---
 
-## Plain-English Organic Chemistry 2 Professor Handoff Box
+## Plain-English Organic Chemistry 2 Professor Handoff Box (Shared Course Folder Handoff)
 
-- **What you submit to your professor:** Upload your Milestone PDF (with your clickable public-fork GitHub Actions Run URL, Commit SHA, `FactLedger` SHA-256, and `AI_Usage_Log.md`) **and** your verified `cochem.student-handoff/2` `.zip` + `.zip.sha256` bundle to the **Canvas assignment**.
-- **What your professor does with it (in Organic Chemistry 2 terms):** Verifies your SHA-256 hashes, grades your rubric, and—using your verified 3D structures via the instructor **`cochem_workstation_job_runner`** queue on Cumberland's department research computers (not run by students)—executes high-precision canonical coupled-cluster calculations (`CCSD` / `CCSD(T)` — `DLPNO-CCSD(T)` is banned under Pipeline 5.0.0) to pin down subtle hydrogen-bond strengths, exact transition-state barrier heights, and microwave rotational constants too demanding for free classroom runners.
-- **What your professor hands back to you:** Graded Canvas rubric feedback, the unblinded Week 12 research-grade reference key (so you can compare your DFT energies, carbonyl shifts, and barriers against high-accuracy theory), and the Tennessee Tech University CP-FTMW spectroscopy collaborator's experimental rotational comparison for your M3/M4 report and poster.
+- **What you submit to your professor:** Upload your Milestone PDF (with your clickable public-fork GitHub Actions Run URL, Commit SHA, `FactLedger` SHA-256, and `AI_Usage_Log.md`) **and** your verified `cochem.student-handoff/2` `.zip` + `.zip.sha256` bundle to the **Canvas assignment** (or Shared Course Folder Handoff).
+- **What your professor does with it (in Organic Chemistry 2 terms):** Verifies your SHA-256 hashes, grades your rubric, and—using your verified 3D structures via the instructor **`cochem_workstation_job_runner`** queue on **professor Colab GPU / GCP / Cumberland department Workstations** (not run by students)—executes **adaptive 5-MLFF GPU Sobol jiggle-quench** conformer refinement, **`revDSD-PBEP86-D4/2021`**, **`L4–L8`** composite/high-level benchmarks, opt-in **Colab GPU solvent-TS** refinement, and **canonical `CCSD` / `CCSD(T)`** (`DLPNO-CCSD(T)` is banned under Pipeline 5.0.0) to pin down subtle hydrogen-bond strengths, exact transition-state barrier heights, and microwave rotational constants too demanding for free classroom CPU runners.
+- **What your professor hands back to you:** Graded Canvas rubric feedback, the unblinded Week 12 research-grade reference key (so you can compare your `r2SCAN-D4` energies, carbonyl shifts, and barriers against high-accuracy theory), and the Tennessee Tech University CP-FTMW spectroscopy collaborator's experimental rotational comparison for your M3/M4 report and poster.
 
 ---
 
@@ -33,8 +33,8 @@ This is your **single end-to-end guide** from Day 1 through Milestone 4 (`M1`–
 
 ### Step 2: Run Your Day-1 Smoke Test on GitHub Actions
 
-1. On your public fork, click **Actions** → select **`Student conformers (CREST 3.0.2, AIMNet2/MACE, CPU PySCF)`** (`student_conformers.yml`) in the left sidebar.
-2. Click **Run workflow** → leave the default **`xyz: ethanol.xyz`**, **`method: B3LYP-D3BJ`**, **`basis: def2-SVP`**, check **`frequencies: true`**, and keep `course_id: CHEM312` → click the green **Run workflow** button (~6 minutes on GitHub's 4-core runner).
+1. On your public fork, click **Actions** → select **`Student conformers (CREST 3.0.2, CPU PySCF)`** (`student_conformers.yml`) in the left sidebar.
+2. Click **Run workflow** → leave the default **`xyz: ethanol.xyz`**, **`method: r2SCAN-D4`**, **`basis: def2-SVP`**, **`mlff: none`** (zero CPU PyTorch/MLFF on GitHub Actions; multi-seed randomized CREST runs natively on CPU), check **`frequencies: true`** (computes exact-monoisotopic-mass harmonic ZPE and $\Delta G_{298}$ Boltzmann weights at `grids.level=4`), and keep `course_id: CHEM312` → click the green **Run workflow** button (~6 minutes on GitHub's 4-core runner).
 3. Wait for the green checkmark, open the completed run, and download the `CoChem-student-handoff-v2` artifact ZIP (contains your inner `.zip` and `.zip.sha256` sidecar, `boltzmann_summary.json`, `pyscf.json`, and `pyscf.log`).
 
 *(Note: `student_project_setup.yml` in the Actions sidebar is an optional private-track setup diagnostic for CHEM 490 repositories and is skipped on public forks—use `student_conformers.yml` on `ethanol.xyz` for your CHEM 312L Day-1 smoke test.)*
@@ -87,18 +87,18 @@ git push
 
 ## Exact Canonical Course Workflows (GitHub Actions Tab)
 
-All course workflows are strictly manual **`workflow_dispatch`** (zero automatic `push` triggers, zero scheduled crons) running on 4-thread CPU runners (`OMP_NUM_THREADS=4`). Open your fork's **Actions** tab, pick the exact workflow filename below, click **Run workflow**, and fill in these exact inputs:
+All course workflows are strictly manual **`workflow_dispatch`** (zero automatic `push` triggers, zero scheduled crons) running on 4-thread CPU runners (`OMP_NUM_THREADS=4`) with **zero CPU PyTorch/MLFF** on student Actions runners (multi-seed randomized CREST runs natively on CPU; adaptive 5-MLFF GPU Sobol jiggle-quench and `revDSD-PBEP86-D4/2021` / `L4–L8` / canonical `CCSD(T)` run on professor Colab GPU / GCP / Workstations via the Shared Course Folder Handoff). Open your fork's **Actions** tab, pick the exact workflow filename below, click **Run workflow**, and fill in these exact inputs:
 
 | # | Milestone / Timing | Exact Workflow Filename | Exact `workflow_dispatch` Inputs to Fill In | Typical Wall Time (Measured Anchors) |
 | --- | --- | --- | --- | --- |
 | 1 | Day-1 Optional Diagnostic | `student_project_setup.yml` | Private-track / instructor setup check (`request_id`); **skipped on public forks**. CHEM 312L Day-1 smoke test uses `student_conformers.yml` with `xyz: ethanol.xyz`. | N/A on public fork |
-| 2 | **M1** (Weeks 1–4) | `student_conformers.yml` | `xyz`: filename in `examples/student_inputs/`, `charge`: `'0'` (or `'-1'`, etc.), `multiplicity`: `'1'`, `mlff`: `auto`, `method`: `B3LYP-D3BJ` (or `r2SCAN-D4`, `wB97M-V`, `wB97X-V`, `RHF`), `basis`: `def2-SVP` (or `def2-TZVP`), `solvation`: `gas`, **`frequencies`: `true`** (excludes saddle points with imaginary modes from Boltzmann populations at `298.15 K` / `2.0 K` and reports $A_e, B_e, C_e$ + dipole), `energy_window_kcal`: `'4.0'`, `max_refine`: `'5'`, `course_id`: `CHEM312`, `target_continuation`: `workstation`. | `~6 min` (`ethanol`, `def2-SVP`, 4 confs); `~8–30+ min` for 10–15 atom carbonyls at `def2-TZVP` |
-| 3 | **M3** (Weeks 10–11 Dimer NCI & BSSE) | `04_crest_nci_dimer_bsse.yml` | `xyz`: dimer filename in `examples/student_inputs/` (e.g., `water_dimer.xyz`), **`monomer_a_atoms`**: leading atom count for monomer A (e.g., `'3'` for water dimer), `charge`: `'0'`, `multiplicity`: `'1'`, `monomer_a_charge`: `'0'`, `monomer_b_charge`: `'0'`, **`opt_method`**: `r2SCAN-D4` (dimer optimization), **`method`**: `wB97M-V` (or `wB97X-V`, 3-leg counterpoise BSSE + `pyscf.log`), `basis`: `def2-TZVP`, `solvation`: `gas`, `course_id`: `CHEM312`. | `~6 min` (6-atom water dimer); `~30–120+ min` for 13–18 atom 1:1 complexes |
-| 4 | **M3** (Weeks 7–9 Anharmonic IR & $\Delta B_{\text{vib}}$) | `05_gvpt2_6shard_anharmonic.yml` | `xyz`: monomer filename in `examples/student_inputs/`, `charge`: `'0'`, `multiplicity`: `'1'`, `method`: `B3LYP-D3BJ` (or `r2SCAN-D4`), `basis`: `def2-SVP` (or `def2-TZVP`), `solvation`: `gas`, **`pre_optimize`: `true`**, `step_size`: `'0.01'`, `course_id`: `CHEM312`. Runs 6 parallel shards (`0..5`, `timeout: 300 min/shard`, `4` threads) and aggregates anharmonic Barone GVPT2 frequencies + Mills/Barone $\Delta B_{\text{vib}}$, $A_0/B_0/C_0$, and Watson A/S quartic centrifugal distortion. | `~9 min` (`ethanol`, `def2-SVP`); **`~95 min`** (10-atom ethylene carbonate, `def2-TZVP`); plan 2–4 hr for larger targets |
-| 5 | **Week 10 NAS** (M3 draft → **M4** synthesis) | `06_aimnet2_neb_pyscf_rxn_profile.yml` | `input_dir`: `examples/student_inputs/chem312_team4_rxn` (or your folder with `reactant.xyz` + `product.xyz` or `R.xyz`/`Int_tet.xyz`/`P.xyz`), `input_name`: `auto`, **`charge`**: `'-1'` (for anionic NAS) or `'0'`, **`multiplicity`**: `'1'`, `solvent_name`: `acetonitrile` (or `water`), `temp_k`: `'298.15'`, `dft_basis`: `def2-TZVPP` (Method Matrix v4 `DF-wB97M-V` + VV10 + PCM via `cochem-kinetic`, Guard G7 verified), `stage`: `all`, `course_id`: `CHEM312`. | **`~81 min`** (measured 15-atom `C4H7O4-` 5-point `DF-wB97M-V/def2-TZVPP` + PCM) |
+| 2 | **M1** (Weeks 1–4) | `student_conformers.yml` | `xyz`: filename in `examples/student_inputs/`, `charge`: `'0'` (or `'-1'`, etc.), `multiplicity`: `'1'`, **`mlff`: `none`** (multi-seed randomized CREST on CPU Actions, zero CPU PyTorch/MLFF), **`method`: `r2SCAN-D4`** (student default, `grids.level=4`; optional `B3LYP-D3BJ`, `wB97M-V`, `wB97X-V`), `basis`: `def2-SVP` (or `def2-TZVP`), `solvation`: `gas`, **`frequencies`: `true`** (uses **exact monoisotopic masses**, excludes saddle points with imaginary modes, and computes **ZPE / $\Delta G$ Boltzmann weighting** at `298.15 K` / `2.0 K` plus $A_e, B_e, C_e$ & dipole), `energy_window_kcal`: `'4.0'`, `max_refine`: `'5'`, `course_id`: `CHEM312`, `target_continuation`: `workstation`. | `~6 min` (`ethanol`, `def2-SVP`, 4 confs); `~8–30+ min` for 10–15 atom carbonyls at `def2-TZVP` |
+| 3 | **M3** (Weeks 10–11 Dimer NCI & BSSE — **C13**) | `04_crest_nci_dimer_bsse.yml` | `xyz`: dimer filename in `examples/student_inputs/` (e.g., `water_dimer.xyz`), **`monomer_a_atoms`**: leading atom count for monomer A (e.g., `'3'` for water dimer), `charge`: `'0'`, `multiplicity`: `'1'`, `monomer_a_charge`: `'0'`, `monomer_b_charge`: `'0'`, **`monomer_a_multiplicity` / `monomer_b_multiplicity`** (explicit monomer spin states when open-shell fragments occur), **`opt_method`**: `r2SCAN-D4` (`grids.level=4`), **`method`**: `wB97M-V` (or `wB97X-V`), **`basis`**: **`def2-TZVPD`** (diffuse basis for noncovalent H-bonds), **`solvation`: `gas` (strictly gas-only ghost-atom CP BSSE — never PCM with ghost atoms)**, reporting both CP-corrected $E_{\text{int}}^{\text{CP}}$ and **monomer deformation energy $E_{\text{def}}$** ($D_e = E_{\text{int}}^{\text{CP}} + E_{\text{def,A}} + E_{\text{def,B}}$), `course_id`: `CHEM312`. | `~6 min` (6-atom water dimer); `~30–120+ min` for 13–18 atom 1:1 complexes |
+| 4 | **M3** (Weeks 7–9 Anharmonic IR & $\Delta B_{\text{vib}}$ — **C12**) | `05_gvpt2_6shard_anharmonic.yml` | `xyz`: monomer filename in `examples/student_inputs/`, `charge`: `'0'`, `multiplicity`: `'1'`, **`method`: `r2SCAN-D4`** (student default; optional `B3LYP-D3BJ`), **`basis`: `def2-SVP` or `def2-TZVP` (NEVER `STO-3G`)**, `solvation`: `gas`, **`pre_optimize`: `true`**, **`step_size`: `'0.04'`** (`dq=0.04` dimensionless normal-coordinate step, **`grids.level=5`** for tight numerical differentiation), `course_id`: `CHEM312`. Runs 6 parallel shards (`0..5`, `timeout: 300 min/shard`, `4` threads) and aggregates **variational Fermi-polyad GVPT2 + deperturbed DVPT2** anharmonic frequencies, Mills/Barone $\Delta B_{\text{vib}}$, $A_0/B_0/C_0$, and Watson A/S quartic centrifugal distortion. | `~9 min` (`ethanol`, `def2-SVP`); **`~95 min`** (10-atom ethylene carbonate, `def2-TZVP`); plan 2–4 hr for larger targets |
+| 5 | **Week 10 NAS** (M3 draft → **M4** synthesis — **C14**) | `06_aimnet2_neb_pyscf_rxn_profile.yml` | `input_dir`: `examples/student_inputs/chem312_team4_rxn` (or your folder with `reactant.xyz` + `product.xyz` or `R.xyz`/`Int_tet.xyz`/`P.xyz`), `input_name`: `auto`, **`charge`**: `'-1'` (for anionic NAS) or `'0'`, **`multiplicity`**: `'1'`, `solvent_name`: `acetonitrile` (or `water`), `temp_k`: `'298.15'`, **`dft_basis`: `def2-TZVPPD`** (diffuse functions mandatory for anionic NAS; Method Matrix v4 `DF-wB97M-V` + VV10 + PCM via `cochem-kinetic`, Guard G7 verified, applying the **`1 atm -> 1 M` standard-state concentration correction** $\Delta G^\circ_{1\text{ atm}\to 1\text{ M}} = +RT\ln(24.46) \approx +1.89\text{ kcal/mol}$ per $\Delta n$ at $298.15\text{ K}$), `stage`: `all`, `course_id`: `CHEM312`. *(Opt-in escalation: submit your sealed handoff bundle via the Shared Course Folder Handoff for professor Colab GPU solvent-TS refinement and canonical `CCSD(T)` single points.)* | **`~81 min`** (measured 15-atom `C4H7O4-` 5-point `DF-wB97M-V/def2-TZVPPD` + PCM) |
 | 6 | **M4** (Weeks 12–15 Rotational Prediction) | `07_spcat_8_18ghz_prediction.yml` | `xyz`: matching monomer filename in `examples/student_inputs/`, `charge`: `'0'`, `multiplicity`: `'1'`, **`a_mhz`**, **`b_mhz`**, **`c_mhz`** (use your GVPT2 $B_0$ constants), **`mu_a`**, **`mu_b`**, **`mu_c`**, optional Watson A-reduction quartic distortion (`dj_khz`..`d2_khz`), `t_rot_k`: `'2.0'`, `freq_min_ghz`: `'8.0'`, `freq_max_ghz`: `'18.0'`, `constant_type`: `B0`, `course_id`: `CHEM312`. Wraps `scripts/spcat_runner.py` with exact quantum asymmetric-top $Q_{\text{rot}}(T)$. | `~1 min` |
 
-*(Note on M3/M4 placement of Week 10 NAS: `06_aimnet2_neb_pyscf_rxn_profile.yml` is dispatched during Week 10 for your initial M3 reaction-profile draft and synthesized into your final M4 dossier and poster—use `cochem-scribe` inside your Codespace for publication-grade figures. CHEM 312L uses PySCF Boys–Bernardi counterpoise BSSE in `04_crest_nci_dimer_bsse.yml`—there is no PSI4 SAPT0 step.)*
+*(Note on M3/M4 placement of Week 10 NAS: `06_aimnet2_neb_pyscf_rxn_profile.yml` is dispatched during Week 10 for your initial M3 reaction-profile draft and synthesized into your final M4 dossier and poster—use `cochem-scribe` inside your Codespace for publication-grade figures. CHEM 312L uses gas-only PySCF Boys–Bernardi ghost-atom counterpoise BSSE at `def2-TZVPD` in `04_crest_nci_dimer_bsse.yml`—there is no PSI4 SAPT0 step.)*
 
 ---
 
@@ -136,9 +136,9 @@ python scripts/fermi_deperturb.py \
   --output-md results/fermi_dyad.md
 ```
 
-### 3. M3 — 1:1 Complexation Shift & Counterpoise BSSE Analyzer (`scripts/vdw_titration_diff.py`)
+### 3. M3 — 1:1 Complexation Shift & Gas-Only Ghost-Atom CP BSSE Analyzer (`scripts/vdw_titration_diff.py`)
 
-Combines monomer harmonic IR JSON, `bsse_counterpoise.json` from `04_crest_nci_dimer_bsse.yml`, and optional dimer harmonic IR JSON or experimental ATR CSVs (unmeasured or omitted slots are honestly marked `PENDING`):
+Combines monomer harmonic IR JSON, gas-only ghost-atom `bsse_counterpoise.json` (`def2-TZVPD`, monomer spin states, and monomer deformation energy $E_{\text{def}}$) from `04_crest_nci_dimer_bsse.yml`, and optional dimer harmonic IR JSON or experimental ATR CSVs (unmeasured or omitted slots are honestly marked `PENDING`):
 
 ```bash
 python scripts/vdw_titration_diff.py \
@@ -152,27 +152,27 @@ python scripts/vdw_titration_diff.py \
 
 *(Note: `--dimer-json results/dimer_ir.json` is optional if you also run a separate dimer frequency calculation—`04_crest_nci_dimer_bsse.yml` emits `bsse_counterpoise.json` without a dimer Hessian. Add `--exp-monomer-csv data/monomer_atr.csv --exp-complex-csv data/complex_atr.csv --kk-correct` once experimental titration spectra are collected.)*
 
-### 4. M3 — 6-Shard Barone GVPT2 Planner, Shard Runner & Aggregator (`scripts/gvpt2_shard_runner.py`)
+### 4. M3 — 6-Shard Variational Fermi-Polyad GVPT2 + DVPT2 Runner (`scripts/gvpt2_shard_runner.py`, C12)
 
-Used automatically inside `05_gvpt2_6shard_anharmonic.yml`, or inside your Codespace terminal to inspect/aggregate downloaded shard JSONs:
+Used automatically inside `05_gvpt2_6shard_anharmonic.yml` (`r2SCAN-D4`, `dq=0.04`, `grids.level=5`, never `STO-3G`), or inside your Codespace terminal to inspect/aggregate downloaded shard JSONs:
 
 ```bash
-# Plan K=6 displaced-geometry shards:
+# Plan K=6 displaced-geometry shards (dq=0.04 dimensionless normal-coordinate step):
 python scripts/gvpt2_shard_runner.py plan \
   --xyz examples/student_inputs/ethanol.xyz \
   --output-dir results/gvpt2_plan \
   --n-shards 6 \
-  --step-size 0.01
+  --step-size 0.04
 
-# Run a single shard (shard_id in 0..5):
+# Run a single shard (shard_id in 0..5; r2SCAN-D4 with grids.level=5, never STO-3G):
 python scripts/gvpt2_shard_runner.py run-shard \
   --plan results/gvpt2_plan/gvpt2_plan.json \
   --shard-id 0 \
   --output-dir results/gvpt2_shards \
-  --method B3LYP-D3BJ \
+  --method r2SCAN-D4 \
   --basis def2-SVP
 
-# Aggregate all 6 shards into gvpt2_shard_manifest.json (fail-closed if any shard is missing):
+# Aggregate all 6 shards into gvpt2_shard_manifest.json (variational Fermi-polyad GVPT2 + DVPT2; fail-closed if any shard is missing):
 python scripts/gvpt2_shard_runner.py aggregate \
   --plan results/gvpt2_plan/gvpt2_plan.json \
   --shards-dir results/gvpt2_shards \
@@ -181,7 +181,7 @@ python scripts/gvpt2_shard_runner.py aggregate \
 
 ### 5. M4 — Kraitchman Single-Substitution $|r_s|$ Coordinates (`scripts/kraitchman_rs.py`) & Local `spcat_runner.py`
 
-Computes planar or 3D rigid-rotor substitution coordinates $|a|, |b|, |c|$ from parent vs. singly-substituted isotopologue rotational constants ($A, B, C$ in MHz). Costain imaginary coordinates ($r_s^2 < 0$) are flagged honestly (`imaginary: true`, `abs_rs_angstrom: null`). You can also invoke `scripts/spcat_runner.py` directly inside your Codespace terminal for local 8–18 GHz CP-FTMW predictions:
+Computes planar or 3D rigid-rotor substitution coordinates $|a|, |b|, |c|$ from parent vs. singly-substituted isotopologue rotational constants ($A, B, C$ in MHz) using exact monoisotopic masses. Costain imaginary coordinates ($r_s^2 < 0$) are flagged honestly (`imaginary: true`, `abs_rs_angstrom: null`). You can also invoke `scripts/spcat_runner.py` directly inside your Codespace terminal for local 8–18 GHz CP-FTMW predictions:
 
 ```bash
 # From JSON files (containing a_mhz/b_mhz/c_mhz and optional molecular_mass_amu):
@@ -234,5 +234,5 @@ python student/handoff.py path/to/CoChem-bundle.zip \
 3. `python scripts/fact_ledger.py --verify results/FactLedger.json` prints `"verified": true`.
 4. `python student/handoff.py bundle.zip --sidecar bundle.zip.sha256 --stage ./received` exits `0`.
 5. `AI_Usage_Log.md` is updated, committed, and attached/included.
-6. Milestone PDF + verified `.zip` + `.zip.sha256` are uploaded to your **Canvas** assignment.
+6. Milestone PDF + verified `.zip` + `.zip.sha256` are uploaded to your **Canvas** assignment (and Shared Course Folder Handoff if requesting opt-in professor Colab GPU / workstation escalation).
 7. Your GitHub Codespace is **stopped** at [github.com/codespaces](https://github.com/codespaces).

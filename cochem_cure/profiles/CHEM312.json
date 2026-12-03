@@ -15,13 +15,15 @@
     "CHEM 312 / 312L"
   ],
   "title": "Organic Chemistry II Laboratory CURE (CHEM 312 / 312L)",
-  "subtitle": "Conformers, Diamond ATR-FTIR & Kramers-Kronig Correction, Anharmonicity/Fermi Deperturbation, 1:1 BSSE, NAS Kinetics, Kraitchman r_s, and Cryptographic Provenance",
+  "subtitle": "Conformers, Diamond ATR-FTIR & Kramers-Kronig Correction, Variational Fermi-Polyad GVPT2/DVPT2, Gas-Only CP BSSE, Anionic NAS Kinetics, Kraitchman r_s, and Cryptographic Provenance",
   "institution": "Cumberland University",
   "collaborator_institution": "Tennessee Tech University",
   "instructor": "Dr. Joshua J. Klaassen",
-  "summary": "Milestones M1-M4 browser-first Organic Chemistry II CURE pathway on each student's Public Fork of ProfJJK-CoChem/CoChem-BASE using GitHub Actions (4-thread Method Matrix v4 PySCF/CREST/AIMNet2 runners) and GitHub Codespaces (open-source engines only, zero local WSL/Python required), combining wet-lab Nicolet iS50 diamond ATR-FTIR (0.5 cm^-1, n_1=2.417, 45.0 deg) with kk_atr_correct.py, fermi_deperturb.py, vdw_titration_diff.py, gvpt2_shard_runner.py, CoChem-KINETIC, CoChem-SCRIBE, kraitchman_rs.py, spcat_runner.py, fact_ledger.py, and verified cochem.student-handoff/2 bundles to Canvas / cochem_workstation_job_runner.",
+  "summary": "Milestones M1-M4 browser-first Organic Chemistry II CURE pathway on each student's Public Fork of ProfJJK-CoChem/CoChem-BASE using GitHub Actions (4-thread CPU runners with multi-seed randomized CREST, zero CPU PyTorch/MLFF, and r2SCAN-D4 default DFT at grids.level=4/5 with exact monoisotopic masses and ZPE/Delta G Boltzmann weighting) and GitHub Codespaces (open-source engines only, zero local installs), combining wet-lab Nicolet iS50 diamond ATR-FTIR (0.5 cm^-1, n_1=2.417, 45.0 deg) with kk_atr_correct.py, fermi_deperturb.py, vdw_titration_diff.py, gvpt2_shard_runner.py (variational Fermi-polyad GVPT2 + DVPT2, dq=0.04, grids.level=5, no STO-3G), CoChem-KINETIC (diffuse def2-TZVPPD anionic NAS + 1 atm -> 1 M standard state), CoChem-SCRIBE, kraitchman_rs.py, spcat_runner.py, fact_ledger.py, and Shared Course Folder Handoff to professor Colab GPU / GCP / Workstations for adaptive 5-MLFF GPU Sobol jiggle-quench, revDSD-PBEP86-D4/2021, L4-L8, solvent-TS, and canonical CCSD/CCSD(T).",
   "execution_stack": {
     "primary": "GitHub Actions + GitHub Codespaces (Public Fork of CoChem-BASE)",
+    "student_dft_default": "r2SCAN-D4 (grids.level=4 opt/freq, grids.level=5 GVPT2/DVPT2; exact monoisotopic masses; ZPE/Delta_G Boltzmann weighting; zero CPU PyTorch/MLFF on Actions)",
+    "professor_escalation": "Shared Course Folder Handoff -> Professor Colab GPU / GCP / Department Workstations (adaptive 5-MLFF GPU Sobol jiggle-quench, revDSD-PBEP86-D4/2021, L4-L8, opt-in solvent-TS, canonical CCSD/CCSD(T))",
     "repository_setup": "Fork ProfJJK-CoChem/CoChem-BASE as a Public repository named CoChem-BASE in your personal GitHub account (M1 Rubric C4)",
     "submission_surface": "Canvas (Milestone PDF + clickable GitHub Actions Run URL + AI_Usage_Log.md + FactLedger SHA-256 + cochem.student-handoff/2 .zip + .zip.sha256)",
     "auditing_model": "CoChem-ORACLE (zero-LLM Student Data Auditing Model)",
@@ -34,18 +36,20 @@
     }
   },
   "deprecated_surfaces": [
-    "classroom50"
+    "classroom50",
+    "CPU PyTorch/MLFF on student GitHub Actions runners",
+    "STO-3G for anharmonicity or spectroscopy"
   ],
   "engines": [
     "GFN2-xTB",
-    "CREST 3.0.2 (--legacy --xnam \"$(which xtb)\" --nocross)",
-    "PySCF 2.14.0 (Method Matrix v4: B3LYP-D3BJ, r2SCAN-D4, wB97M-V/wB97X-V VV10, Boys-Bernardi counterpoise BSSE)",
-    "AIMNet2",
+    "CREST 3.0.2 (multi-seed randomized CPU search, --legacy --xnam \"$(which xtb)\" --nocross)",
+    "PySCF 2.14.0 (default r2SCAN-D4 grids.level=4/5; optional B3LYP-D3BJ; wB97M-V/wB97X-V VV10; gas-only ghost-atom CP BSSE def2-TZVPD; anionic NAS def2-TZVPPD)",
     "Pickett SPCAT/SPFIT",
     "CoChem-KINETIC",
     "CoChem-TOPOS",
     "CoChem-TORQ",
-    "CoChem-SCRIBE"
+    "CoChem-SCRIBE",
+    "Professor Colab GPU / GCP / Workstation escalation (adaptive 5-MLFF GPU Sobol jiggle-quench, revDSD-PBEP86-D4/2021, L4-L8, solvent-TS, canonical CCSD/CCSD(T))"
   ],
   "tools_and_scripts": [
     ".github/workflows/student_conformers.yml",
@@ -79,21 +83,21 @@
     {
       "milestone_id": "M1",
       "weeks": "Weeks 1-4",
-      "title": "Public Fork Setup, Conformers, MLFF Screening & CPU PySCF",
+      "title": "Public Fork Setup, Multi-Seed CREST Conformers & CPU PySCF (r2SCAN-D4)",
       "module_ids": [
         "S0",
         "M1"
       ],
       "deliverables": [
         "Public fork https://github.com/<student>/CoChem-BASE with GitHub Actions enabled",
-        "Day-1 ethanol.xyz student_conformers.yml GitHub Actions run",
-        "Assigned monomer student_conformers.yml run (B3LYP-D3BJ/r2SCAN-D4, frequencies=true, Boltzmann 298.15 K / 2.0 K, A_e/B_e/C_e, dipole)",
+        "Day-1 ethanol.xyz student_conformers.yml GitHub Actions run (r2SCAN-D4, mlff=none)",
+        "Assigned monomer student_conformers.yml run (r2SCAN-D4 default, grids.level=4, frequencies=true, exact monoisotopic masses, ZPE/Delta_G Boltzmann weighting at 298.15 K / 2.0 K, A_e/B_e/C_e, dipole)",
         "targets/team_card.yaml & AI_Usage_Log.md",
         "Milestone 1 PDF + cochem.student-handoff/2 bundle"
       ],
       "verification_checks": [
         "Public fork visibility verified (M1 Rubric C4)",
-        "student_conformers.yml executed with frequencies=true verifying true minima (n_imaginary_modes == 0)",
+        "student_conformers.yml executed with method=r2SCAN-D4, mlff=none (zero CPU PyTorch/MLFF), frequencies=true verifying true minima (n_imaginary_modes == 0)",
         "FactLedger.json passes --verify (verified: true)"
       ]
     },
@@ -117,20 +121,21 @@
     {
       "milestone_id": "M3",
       "weeks": "Weeks 9-12",
-      "title": "Fermi Deperturbation, 1:1 Complexation BSSE, 6-Shard GVPT2 & NAS Reaction Profiles",
+      "title": "Fermi Deperturbation, Gas-Only CP BSSE (def2-TZVPD), Variational GVPT2/DVPT2 & Anionic NAS",
       "module_ids": [
         "M3"
       ],
       "deliverables": [
         "results/fermi_dyad.json and .md (scripts/fermi_deperturb.py in Codespace)",
-        "04_crest_nci_dimer_bsse.yml (r2SCAN-D4 opt + wB97M-V 3-leg CP BSSE + pyscf.log) & scripts/vdw_titration_diff.py",
-        "05_gvpt2_6shard_anharmonic.yml (6-shard 4-thread Barone GVPT2, 300 min/shard, Delta B_vib + Watson A/S quartic distortion)",
-        "06_aimnet2_neb_pyscf_rxn_profile.yml (AIMNet2 CI-NEB + Sella TS + IRC + DF-wB97M-V/def2-TZVPP PCM)",
+        "04_crest_nci_dimer_bsse.yml (r2SCAN-D4 opt + gas-only ghost-atom wB97M-V/def2-TZVPD CP BSSE with monomer spin states and E_def + pyscf.log) & scripts/vdw_titration_diff.py",
+        "05_gvpt2_6shard_anharmonic.yml (r2SCAN-D4 default, dq=0.04, grids.level=5, no STO-3G, 6-shard variational Fermi-polyad GVPT2 + DVPT2, Delta B_vib + Watson A/S quartic distortion)",
+        "06_aimnet2_neb_pyscf_rxn_profile.yml (diffuse def2-TZVPPD anionic NAS + DF-wB97M-V PCM + 1 atm -> 1 M standard state; opt-in professor Colab GPU solvent-TS/CCSD(T) escalation)",
         "Milestone 3 PDF + cochem.student-handoff/2 bundle"
       ],
       "verification_checks": [
-        "CREST NCI dimer search uses --gfn2 --nci --legacy --xnam \"$(which xtb)\" --nocross",
-        "All 6 GVPT2 shards aggregated fail-closed into gvpt2_shard_manifest.json",
+        "CREST NCI dimer search uses --gfn2 --nci --legacy --xnam \"$(which xtb)\" --nocross and gas-only ghost-atom CP BSSE at def2-TZVPD with E_def",
+        "All 6 GVPT2 shards (dq=0.04, grids.level=5, no STO-3G) aggregated fail-closed into gvpt2_shard_manifest.json",
+        "Anionic NAS uses diffuse def2-TZVPPD and applies the 1 atm -> 1 M standard-state correction",
         "Unmeasured titration slots honestly marked PENDING (no fabricated entries)"
       ]
     },
@@ -146,7 +151,7 @@
         "8-18 GHz CP-FTMW prediction via 07_spcat_8_18ghz_prediction.yml (exact quantum Q_rot(T))",
         "Publication figures via cochem-scribe in Codespace",
         "results/FactLedger.json and FactLedger.md",
-        "Verified cochem.student-handoff/2 .zip + .zip.sha256 submitted on Canvas for cochem_workstation_job_runner"
+        "Verified cochem.student-handoff/2 .zip + .zip.sha256 submitted on Canvas / Shared Course Folder Handoff for professor Colab GPU / GCP / Workstation escalation"
       ],
       "verification_checks": [
         "Costain imaginary Kraitchman coordinates (r_s^2 < 0) flagged honestly (imaginary: true, abs_rs_angstrom: null)",
@@ -160,16 +165,15 @@
       "id": "S0",
       "order": 0,
       "title": "Stage 0: Day-1 Public Fork, GitHub Actions Smoke Test & Codespace Launch",
-      "objective": "Fork ProfJJK-CoChem/CoChem-BASE as a Public repo, enable GitHub Actions, run student_conformers.yml on ethanol.xyz, and launch a GitHub Codespace for local analysis.",
+      "objective": "Fork ProfJJK-CoChem/CoChem-BASE as a Public repo, enable GitHub Actions, run student_conformers.yml on ethanol.xyz (r2SCAN-D4, mlff=none, zero CPU PyTorch/MLFF), and launch a GitHub Codespace for local analysis.",
       "engines": [
         "GitHub Actions",
         "GitHub Codespaces",
         "CREST 3.0.2",
-        "AIMNet2",
-        "PySCF 2.14.0"
+        "PySCF 2.14.0 (r2SCAN-D4)"
       ],
       "key_commands": [
-        "Actions -> student_conformers.yml -> Run workflow (xyz=ethanol.xyz, method=B3LYP-D3BJ, basis=def2-SVP, frequencies=true)",
+        "Actions -> student_conformers.yml -> Run workflow (xyz=ethanol.xyz, method=r2SCAN-D4, basis=def2-SVP, mlff=none, frequencies=true)",
         "Code -> Codespaces -> Create codespace on main"
       ],
       "expected_outputs": [
@@ -180,16 +184,15 @@
     {
       "id": "M1",
       "order": 1,
-      "title": "M1 (Weeks 1-4): Conformers, MLFF Screening & CPU PySCF",
-      "objective": "Upload assigned monomer .xyz to examples/student_inputs/ and dispatch student_conformers.yml (CREST 3.0.2 + AIMNet2 + PySCF Method Matrix v4 opt & frequencies).",
+      "title": "M1 (Weeks 1-4): Multi-Seed CREST Conformers & CPU PySCF (r2SCAN-D4)",
+      "objective": "Upload assigned monomer .xyz to examples/student_inputs/ and dispatch student_conformers.yml (multi-seed randomized CREST with zero CPU PyTorch/MLFF + PySCF r2SCAN-D4 grids.level=4 opt & exact-monoisotopic-mass ZPE/Delta_G frequencies).",
       "engines": [
         "GitHub Actions",
         "CREST 3.0.2",
-        "AIMNet2",
-        "PySCF 2.14.0"
+        "PySCF 2.14.0 (r2SCAN-D4)"
       ],
       "key_commands": [
-        "Actions -> student_conformers.yml (xyz=<target>.xyz, method=B3LYP-D3BJ, basis=def2-TZVP, frequencies=true, course_id=CHEM312)"
+        "Actions -> student_conformers.yml (xyz=<target>.xyz, method=r2SCAN-D4, basis=def2-TZVP, mlff=none, frequencies=true, course_id=CHEM312)"
       ],
       "expected_outputs": [
         "boltzmann_summary.json",
@@ -218,20 +221,19 @@
     {
       "id": "M3",
       "order": 3,
-      "title": "M3 (Weeks 9-12): Fermi Deperturbation, 1:1 BSSE, 6-Shard GVPT2 & NAS Kinetics",
-      "objective": "Deperturb Fermi doublets in Codespace, run 04_crest_nci_dimer_bsse.yml (r2SCAN-D4 opt + wB97M-V CP BSSE), run 05_gvpt2_6shard_anharmonic.yml (6 parallel 4-thread shards), and run 06_aimnet2_neb_pyscf_rxn_profile.yml (DF-wB97M-V/def2-TZVPP PCM) on GitHub Actions.",
+      "title": "M3 (Weeks 9-12): Fermi Deperturbation, Gas-Only CP BSSE, Variational GVPT2/DVPT2 & Anionic NAS",
+      "objective": "Deperturb Fermi doublets in Codespace, run 04_crest_nci_dimer_bsse.yml (r2SCAN-D4 opt + gas-only ghost-atom wB97M-V/def2-TZVPD CP BSSE with monomer spin & E_def), run 05_gvpt2_6shard_anharmonic.yml (r2SCAN-D4, dq=0.04, grids.level=5, no STO-3G, variational Fermi-polyad GVPT2 + DVPT2), and run 06_aimnet2_neb_pyscf_rxn_profile.yml (diffuse def2-TZVPPD anionic NAS + 1 atm -> 1 M standard state + opt-in professor Colab GPU solvent-TS/CCSD(T) escalation).",
       "engines": [
         "GitHub Actions",
         "CREST 3.0.2 (--nci --legacy)",
-        "PySCF 2.14.0",
-        "AIMNet2",
+        "PySCF 2.14.0 (r2SCAN-D4 / wB97M-V)",
         "CoChem-KINETIC"
       ],
       "key_commands": [
         "python scripts/fermi_deperturb.py --nu-plus 1742.0 --nu-minus 1712.0 --intensity-ratio 0.65 --label HCOOH_CO_dyad --output-json results/fermi_dyad.json --output-md results/fermi_dyad.md",
-        "Actions -> 04_crest_nci_dimer_bsse.yml (opt_method=r2SCAN-D4, method=wB97M-V, basis=def2-TZVP)",
-        "Actions -> 05_gvpt2_6shard_anharmonic.yml (method=B3LYP-D3BJ, basis=def2-TZVP, pre_optimize=true)",
-        "Actions -> 06_aimnet2_neb_pyscf_rxn_profile.yml (dft_basis=def2-TZVPP, stage=all)"
+        "Actions -> 04_crest_nci_dimer_bsse.yml (opt_method=r2SCAN-D4, method=wB97M-V, basis=def2-TZVPD, solvation=gas)",
+        "Actions -> 05_gvpt2_6shard_anharmonic.yml (method=r2SCAN-D4, basis=def2-TZVP, step_size=0.04, pre_optimize=true)",
+        "Actions -> 06_aimnet2_neb_pyscf_rxn_profile.yml (dft_basis=def2-TZVPPD, stage=all)"
       ],
       "expected_outputs": [
         "results/fermi_dyad.json",
@@ -244,7 +246,7 @@
       "id": "M4",
       "order": 4,
       "title": "M4 (Weeks 13-16): Kraitchman |r_s|, SPCAT Prediction, SCRIBE Figures & FactLedger Handoff",
-      "objective": "Compute single-substitution Kraitchman coordinates in Codespace, generate 8-18 GHz Pickett SPCAT predictions via 07_spcat_8_18ghz_prediction.yml, render CoChem-SCRIBE figures, seal L1-L3 cryptographic FactLedger provenance, and verify cochem.student-handoff/2 bundles for Canvas submission.",
+      "objective": "Compute single-substitution Kraitchman coordinates in Codespace, generate 8-18 GHz Pickett SPCAT predictions via 07_spcat_8_18ghz_prediction.yml, render CoChem-SCRIBE figures, seal L1-L3 cryptographic FactLedger provenance, and verify cochem.student-handoff/2 bundles for Canvas / Shared Course Folder Handoff.",
       "engines": [
         "GitHub Actions",
         "GitHub Codespaces",

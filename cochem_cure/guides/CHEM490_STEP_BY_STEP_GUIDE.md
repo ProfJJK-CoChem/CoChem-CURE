@@ -6,15 +6,16 @@ This is your **single end-to-end guide** for Weeks 1–16 of CHEM 490. Every rep
 
 > **Course Boundaries (Read First):**
 > - **Private Template Repository:** Click **Use this template → Create a new repository** on [`ProfJJK-CoChem/CoChem-BASE`](https://github.com/ProfJJK-CoChem/CoChem-BASE), set visibility to **Private**, and name your project **`CoChem-[target]`** (for example, `CoChem-h2o-hf`).
-> - **Browser-Only GitHub Codespaces & GitHub Actions (Zero Local WSL/Python Required):** Everything you run as a student executes in your browser via **GitHub Codespaces** (`~10–15 minutes` on a fresh Codespace, `~30 seconds` when Prebuilds are enabled, `< 5 seconds` warm resume via `devcontainer-setup-sentinel.json`; slimmed `< 14 GB` storage footprint) and **GitHub Actions**. No local WSL, local Python installation, root/admin permissions, or Google Drive Desktop client is required.
-> - **Zero Direct Google Colab, Zero Classroom50, Zero Personal ORCA/CFOUR Licenses:** CHEM 490 students do **not** use Google Colab directly, do **not** join Classroom50, and do **not** register on the ORCA Forum or install personal ORCA/CFOUR licenses. All open-source engines (`PySCF 2.14.0`, `xTB`, `CREST 3.0.2`, `TOPOS`, `BENCH`, `TORQ`, `GEOM`, `SCRIBE`, `spfit`/`spcat`, plus the optional `CoChem-SPYFY` add-on via `bash scripts/install_optional_spyfy.sh`) run in your Codespace; optional high-level `ORCA 6.1.1` (`revDSD-PBEP86-D4/2021` + VPT2) and canonical `CCSD` / `CCSD(T)` calculations (`DLPNO-CCSD(T)` is banned under Pipeline 5.0.0 `DLPNOExclusionFirewall`) are executed by Dr. Klaassen on Cumberland University's department research computers.
+> - **Browser-Only GitHub Codespaces & GitHub Actions (Zero Local Installs Required):** Everything you run as a student executes in your browser via **GitHub Codespaces** (`~10–15 minutes` on a fresh Codespace, `~30 seconds` when Prebuilds are enabled, `< 5 seconds` warm resume via `devcontainer-setup-sentinel.json`; slimmed `< 14 GB` storage footprint) and **GitHub Actions**. No local Linux virtual machine, local Python installation, root/admin permissions, or Google Drive Desktop client is required.
+> - **Student Default DFT (`r2SCAN-D4`) vs. FTMW Professor Escalation (`revDSD-PBEP86-D4/2021` & Canonical `CCSD`/`CCSD(T)`):** In your Codespace and GitHub Actions workflows, use **`r2SCAN-D4`** as the student default DFT method (`grids.level=4` for optimization/frequencies, `grids.level=5` for tight anharmonic differentiation; exact monoisotopic masses). High-precision FTMW microwave escalation remains at **`revDSD-PBEP86-D4/2021`** (+ VPT2 where valid for semi-rigid modes) and **canonical `CCSD` / `CCSD(T)`** (`DLPNO-CCSD(T)` is banned under Pipeline 5.0.0 `DLPNOExclusionFirewall`) on Dr. Klaassen's department compute (Workstations / Colab GPU / GCP via the Shared Course Folder Handoff).
+> - **Zero Direct Google Colab, Zero Classroom50, Zero Personal ORCA/CFOUR Licenses:** CHEM 490 students **NEVER install ORCA 6.1.1 or CFOUR in Codespaces or GitHub Actions**, do **not** use Google Colab directly, do **not** join Classroom50, and do **not** register on the ORCA Forum. All open-source engines (`PySCF 2.14.0`, `xTB`, `CREST 3.0.2`, `TOPOS`, `BENCH`, `TORQ`, `GEOM`, `SCRIBE`, `spfit`/`spcat`, plus the optional `CoChem-SPYFY` add-on via `bash scripts/install_optional_spyfy.sh`) run in your Codespace.
 
 ---
 
 ## Plain-English CHEM 490 Student ↔ Professor Research Handoff
 
 - **What you submit to Dr. Klaassen:** Commit your verified structures, scripts, and `FactLedger` outputs to your private `CoChem-[target]` repository and download your verified `cochem.student-handoff/2` calculation bundle (`.zip` + `.zip.sha256`) from the Voilà dashboard (`4 · Read and save results → Download calculation files (.zip)`) or `student/handoff.py`.
-- **What Dr. Klaassen runs on Cumberland's department research computers (`cochem_workstation_job_runner`):** Using your verified starting geometries and electronic states, Dr. Klaassen executes optional high-level licensed calculations (`ORCA 6.1.1 revDSD-PBEP86-D4/2021` + VPT2 and canonical `CCSD` / `CCSD(T)` CBS benchmarks — never `DLPNO-CCSD(T)`, enforced by `DLPNOExclusionFirewall`) on Cumberland University's department research computers.
+- **What Dr. Klaassen runs on Cumberland's department research computers (`cochem_workstation_job_runner`):** Using your verified starting geometries and electronic states, Dr. Klaassen executes optional high-level licensed calculations (`ORCA 6.1.1 revDSD-PBEP86-D4/2021` + `NumFreq` minimum verification + semi-rigid VPT2 and canonical `CCSD` / `CCSD(T)` CBS benchmarks — never `DLPNO-CCSD(T)`, enforced by `DLPNOExclusionFirewall`) on Cumberland University's department research computers (or professor Colab GPU / GCP compute).
 - **What Dr. Klaassen hands back to you:** Converged canonical ORCA `.out`/`.xyz` files (for example, `professor_orca_return_h2o_ccsd.out`) for local parsing and two-point Helgaker CBS extrapolation with `cochem-bench` inside your Codespace, plus experimental rotational spectroscopy data from our **Tennessee Tech University** CP-FTMW collaborators for Kraitchman $r_s$, weighted $r_0$, and Pickett `spfit`/`spcat` analysis.
 
 ---
@@ -48,7 +49,7 @@ Use the four numbered buttons across the top of the dashboard:
 1. **`1 · Setup`**
    - Confirm **Where will calculations run?** is set to **Local computer (Linux)** (your Codespace, where `PySCF`, `xTB`, `CREST`, `TOPOS`, and `TORQ` run inside your cloud container).
    - Expand **Installation details and software versions** to verify **TOPOS**, **TORQ**, **XTB**, **CREST**, and **PySCF** in the `CoChem components` table.
-   - Ignore optional ORCA/CFOUR notices when running open-source engines in your Codespace — use the Student ↔ Professor Handoff whenever a milestone requires ORCA or canonical `CCSD(T)`.
+   - Ignore optional ORCA/CFOUR notices when running open-source engines in your Codespace — students NEVER install ORCA 6.1.1 in Codespaces/Actions; use the Student ↔ Professor Handoff whenever a milestone requires ORCA or canonical `CCSD(T)`.
 2. **`2 · Add your molecule`**
    - Click **Upload scientific inputs** and upload your `.xyz` structure (for example, `h2o_start.xyz`).
    - Inspect the interactive **3D Structure preview** directly on **2 · Add your molecule** (drag to rotate, scroll to zoom).
@@ -56,7 +57,7 @@ Use the four numbered buttons across the top of the dashboard:
 3. **`3 · Run assigned calculation`**
    - Confirm your molecule summary, **Total charge**, and **Spin multiplicity**.
    - **To run an `xTB` geometry optimization:** Select **Engine: `xTB`** (`GFN2-xTB`), choose **Optimize the geometry**, and click **Optimize geometry**.
-   - **To run a `PySCF` calculation:** Select **Engine: `PySCF`** (for example, `RHF/STO-3G` screening check where water yields `E ≈ -74.96 Ha`, or Method Matrix v4 `B3LYP-D3BJ` / `r2SCAN-D4` / `wB97M-V` / `wB97X-V`), verify `Current settings` shows `program PYSCF`, and run.
+   - **To run a `PySCF` calculation:** Select **Engine: `PySCF`** using the student Codespace default **`r2SCAN-D4`** (`grids.level=4`; or Method Matrix v4 `B3LYP-D3BJ` / `wB97M-V` / `wB97X-V`, or a quick `RHF/STO-3G` connectivity sanity check on water where `E ≈ -74.96 Ha` — never use `STO-3G` for production spectroscopy), verify `Current settings` shows `program PYSCF`, and run.
 4. **`4 · Read and save results`**
    - Review the converged energy, units, and provenance details.
    - Click **Prepare calculation download**, wait for the link, and click **Download calculation files (.zip)** to save your verified bundle locally.
@@ -88,14 +89,16 @@ xtb h2o_hf_dimer.xyz --opt tight --gfn 2
 crest h2o_hf_dimer.xyz --gfn2 --nci --legacy --xnam "$(which xtb)" --nocross -T 2
 ```
 
-### Week 6 — ORCA Output Parsing & CBS Extrapolation (`CoChem-BENCH`)
-Parse returned department-computer canonical ORCA outputs (such as `professor_orca_return_h2o_ccsd.out`) and perform two-point Helgaker CBS extrapolation:
+### Week 6 — ORCA Output Parsing & CBS Extrapolation (`CoChem-BENCH`, C18)
+**Students NEVER install ORCA 6.1.1 in Codespaces or GitHub Actions.** Instead, `cochem-bench` parses **professor-returned canonical ORCA outputs** (such as `professor_orca_return_h2o_ccsd.out`) inside your Codespace and performs two-point Helgaker CBS extrapolation:
+- **Non-Benchmark `(2,3)` DZ/TZ Flag (C18):** `cochem-bench` explicitly flags two-point **`(2,3)` DZ/TZ CBS extrapolations as non-benchmark** (useful only for pedagogical demonstration or coarse screening; publication-grade benchmark CBS requires at least `(3,4)` TZ/QZ or `(4,5)` QZ/5Z basis pairs).
+
 ```bash
 cochem-bench --help
 ```
 
 ### Week 7 — Qualified Recipes, Matrix Inspection & Request Validation (`CoChem-TORQ`)
-Inspect qualified `CoChem-TORQ` recipes and Method Matrix v4 identities, validate a calculation request JSON, and execute bounded local validations inside your Codespace:
+Inspect qualified `CoChem-TORQ` recipes and Method Matrix v4 identities (student Codespace default DFT: `r2SCAN-D4`), validate a calculation request JSON, and execute bounded local validations inside your Codespace:
 ```bash
 cochem-torq recipes
 cochem-torq matrix | head -n 20
@@ -103,8 +106,13 @@ cochem-torq validate --request request.json --execution local_validation
 cochem-torq execute --request request.json --output-dir results/torq_run
 ```
 
-### Weeks 9–10 — Weighted $r_0$ & Kraitchman $r_s$ Structure Fitting (`CoChem-GEOM` & `scripts/kraitchman_rs.py`)
+### Weeks 9–10 — Weighted $r_0$, Kraitchman $r_s$ & PySCF `CCSD` Structural Caveats (`CoChem-GEOM`, `scripts/kraitchman_rs.py`, C23)
 Use `cochem-geom` (isolated from BASE's internal constraint broker) for weighted $r_0$ fitting, and `scripts/kraitchman_rs.py --course-id CHEM490` for exact rigid-rotor Kraitchman single-substitution $|r_s|$ coordinates (honestly flagging Costain imaginary coordinates where $r_s^2 < 0$):
+
+> **Methodological Note on PySCF `CCSD/cc-pVDZ` Comparisons (C23):**
+> - **Frozen-Core Default:** PySCF `CCSD/cc-pVDZ` uses the **frozen-core approximation** by default (correlating valence electrons only; core-valence correlation requires explicit all-electron / `cc-pCVXZ` calculations on professor compute).
+> - **Canonical `CCSD` vs. `CCSD(T)` Structural Bias:** Canonical `CCSD` without perturbative triples `(T)` systematically **underestimates covalent bond lengths** (and therefore **overestimates equilibrium rotational constants $B_e$**). Treat local Codespace `CCSD/cc-pVDZ` structures as pedagogical/screening baselines only; benchmark $r_e$/$B_e$ comparisons require **canonical `CCSD(T)`** (or `revDSD-PBEP86-D4/2021`) returned from Dr. Klaassen's department compute.
+
 ```bash
 cochem-geom --help
 python scripts/kraitchman_rs.py \
@@ -150,30 +158,43 @@ python scripts/fact_ledger.py --help
 
 ## Appendix — Instructor Department-Computer ORCA 6.1.1 Handoff Reference (Run by Dr. Klaassen Only)
 
-> **For Students:** You do **not** install ORCA or run these decks in your Codespace. This reference documents the exact validated ORCA 6.1.1 syntax Dr. Klaassen runs via `cochem_workstation_job_runner` on Cumberland University's department research computers after receiving your verified `cochem.student-handoff/2` bundle (`DLPNOExclusionFirewall` enforces canonical `CCSD` / `CCSD(T)` and double-hybrid `revDSD-PBEP86-D4/2021` only; `DLPNO-CCSD(T)` is banned).
+> **For Students:** You **NEVER** install ORCA 6.1.1 or run these decks in your Codespace or GitHub Actions. This reference documents the exact validated ORCA 6.1.1 syntax Dr. Klaassen runs via `cochem_workstation_job_runner` on Cumberland University's department research computers after receiving your verified `cochem.student-handoff/2` bundle (`DLPNOExclusionFirewall` enforces canonical `CCSD` / `CCSD(T)` and double-hybrid `revDSD-PBEP86-D4/2021` only; `DLPNO-CCSD(T)` is banned).
 
-1. **Double-Hybrid Equilibrium Geometry (`revDSD-PBEP86-D4/2021`):** ORCA 6.1.1 requires the explicit `/2021` suffix:
+1. **Double-Hybrid Equilibrium Geometry (`revDSD-PBEP86-D4/2021`) + Minimum Verification (C21):**
+   ORCA 6.1.1 requires the explicit `/2021` suffix, diffuse functions (`def2-TZVPPD` with matched `def2-TZVPPD/C def2/J RIJCOSX`, or the equivalent Dunning alternative `jun-cc-pV(T+d)Z aug-cc-pVTZ/C def2/J` for noncovalent/VdW dimers and second-row atoms), and `VeryTightOpt VeryTightSCF DefGrid3`. **Mandatory minimum verification:** always verify `N_imag == 0` with a follow-up `NumFreq` (or `Freq` where analytic Hessians exist; ORCA 6.1.1 removed analytic MP2 Hessians, so double-hybrid `revDSD-PBEP86-D4/2021` requires `NumFreq`):
 
 ```orca
-! revDSD-PBEP86-D4/2021 def2-TZVPP AutoAux TightOpt TightSCF DefGrid3
+# Deck 1a — Double-hybrid equilibrium geometry optimization (noncovalent/VdW dimers & FTMW targets):
+! revDSD-PBEP86-D4/2021 def2-TZVPPD def2-TZVPPD/C def2/J RIJCOSX VeryTightOpt VeryTightSCF DefGrid3
 %pal nprocs 4 end
 %maxcore 2000
 * xyzfile 0 1 hcooh_start.xyz
 ```
 
-2. **Two-Step Hybrid-DFT `B3LYP-D4` Native `! VPT2` Anharmonic Corrections ($\Delta B_{\text{vib}}$):** Because ORCA 6.1.1 removed analytic MP2 Hessians, native `! VPT2` cannot run directly on double-hybrid `revDSD-PBEP86-D4/2021` (pure double-hybrid anharmonic constants require external displaced-`NumFreq` VPT2). For composite $B_0 = B_e(\text{revDSD}) + \Delta B_{\text{vib}}(\text{B3LYP-D4})$, ORCA 6.1.1 requires space-separated `! B3LYP D4` (hyphenated `! B3LYP-D4` fails with `INPUT ERROR`) and **two separate jobs** (combining `TightOpt` + `VPT2` on one line exits `0` and silently skips `VPT2`):
-
 ```orca
-# Step 2a — Optimize at B3LYP D4 / def2-TZVPP first (space-separated "B3LYP D4"):
-! B3LYP D4 def2-TZVPP RIJCOSX def2/J TightOpt TightSCF DefGrid3
+# Deck 1b — Mandatory minimum verification (confirm N_imag == 0 at Deck 1a converged geometry):
+! revDSD-PBEP86-D4/2021 def2-TZVPPD def2-TZVPPD/C def2/J RIJCOSX VeryTightSCF DefGrid3 NumFreq
 %pal nprocs 4 end
 %maxcore 2000
-* xyzfile 0 1 hcooh_revdsd_opt.xyz
+* xyzfile 0 1 deck1a_revdsd_opt.xyz
+```
+
+2. **Two-Step Hybrid-DFT `B3LYP-D4` Native `! VPT2` Anharmonic Corrections ($\Delta B_{\text{vib}}$, C22):**
+   Because ORCA 6.1.1 removed analytic MP2 Hessians, native `! VPT2` cannot run directly on double-hybrid `revDSD-PBEP86-D4/2021` (pure double-hybrid anharmonic constants require external displaced-`NumFreq` VPT2). For composite $B_0 = B_e(\text{revDSD}) + \Delta B_{\text{vib}}(\text{B3LYP-D4})$, ORCA 6.1.1 requires space-separated `! B3LYP D4` (hyphenated `! B3LYP-D4` fails with `INPUT ERROR`), diffuse `def2-TZVPPD`, `VeryTightOpt VeryTightSCF DefGrid3`, and **two separate jobs** (combining `Opt` + `VPT2` on one line exits `0` and silently skips `VPT2`):
+   - **Same-Minimum Verification Requirement:** Before combining $B_e(\text{revDSD})$ with $\Delta B_{\text{vib}}(\text{B3LYP-D4})$, explicitly verify that Deck 1a (`revDSD-PBEP86-D4/2021`) and Deck 2a (`B3LYP D4`) converged to the **same conformational minimum** (matching heavy-atom geometry/RMSD, consistent rotational constants, and `N_imag == 0`).
+   - **Mandatory LAM Guard (`< 100–120 cm^-1`):** Restrict rectilinear `! VPT2` $\Delta B_{\text{vib}}$ corrections strictly to **semi-rigid modes and semi-rigid species**. **Never** apply rectilinear VPT2 to floppy van der Waals intermolecular large-amplitude motions (LAMs, $\omega < 100\text{–}120\text{ cm}^{-1}$), where rectilinear normal-coordinate perturbation theory breaks down and produces unphysical $\Delta B_{\text{vib}}$.
+
+```orca
+# Step 2a — Optimize at B3LYP D4 / def2-TZVPPD first (space-separated "B3LYP D4"; verify same minimum as Deck 1a):
+! B3LYP D4 def2-TZVPPD RIJCOSX def2/J VeryTightOpt VeryTightSCF DefGrid3
+%pal nprocs 4 end
+%maxcore 2000
+* xyzfile 0 1 deck1a_revdsd_opt.xyz
 ```
 
 ```orca
-# Step 2b — Standalone native VPT2 on the Step 2a converged geometry (do NOT combine TightOpt + VPT2):
-! B3LYP D4 def2-TZVPP RIJCOSX def2/J TightSCF DefGrid3 VPT2
+# Step 2b — Standalone native VPT2 on the Step 2a converged geometry (semi-rigid modes only; LAM guard < 100-120 cm^-1; do NOT combine Opt + VPT2):
+! B3LYP D4 def2-TZVPPD RIJCOSX def2/J VeryTightSCF DefGrid3 VPT2
 %pal nprocs 4 end
 %maxcore 2000
 * xyzfile 0 1 step2a_b3lyp_opt.xyz
@@ -186,7 +207,7 @@ python scripts/fact_ledger.py --help
 | Symptom | Cause & Fix |
 | --- | --- |
 | Codespace still starting on port `8866` | Cold setup takes `~10–15 minutes` (or `~30 seconds` with Prebuilds; `< 5 seconds` warm resume). Wait for the auto-refreshing progress page to switch to the Voilà dashboard. |
-| ORCA/CFOUR listed as optional/unavailable | Expected in student Codespaces. Use open-source engines (`PySCF`, `xTB`, `CREST 3.0.2`, `TOPOS`, `TORQ`) in your Codespace and submit your verified `.zip` bundle to Dr. Klaassen for department-computer ORCA / canonical `CCSD(T)` / VPT2 runs. |
+| ORCA/CFOUR listed as optional/unavailable | Expected in student Codespaces (students NEVER install ORCA 6.1.1 in Codespaces/Actions). Use open-source engines (`PySCF` with default `r2SCAN-D4`, `xTB`, `CREST 3.0.2`, `TOPOS`, `TORQ`) in your Codespace and submit your verified `.zip` bundle to Dr. Klaassen for department-computer ORCA / canonical `CCSD(T)` / VPT2 runs. |
 | CREST 3.0.2 cannot locate `xtb` or hangs in GC | Pass `--legacy --xnam "$(which xtb)" --nocross` on every CREST 3.0.2 command. |
 | `scripts/spcat_runner.py` reports `"status": "PENDING"` | `spcat` binary is not on `PATH` (for example, outside Codespaces). Inside your Codespace, `/home/vscode/CoChem_Artifacts/bin/spcat` is automatically compiled and placed on `PATH`. |
 | Imaginary Kraitchman coordinate (`r_s^2 < 0`) | Real physical Costain zero-point vibrational effect near a principal axis or symmetry plane (for example, $c$-axis of planar $\text{H}_2\text{O}$). Report `null` / `IMAGINARY` honestly; never replace with `0.0`. |

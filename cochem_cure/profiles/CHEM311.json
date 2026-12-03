@@ -15,21 +15,19 @@
   "institution": "Cumberland University",
   "collaborator_institution": "Tennessee Tech University",
   "instructor": "Dr. Joshua J. Klaassen",
-  "summary": "Modules M0-M5 local WSL2 computational organic chemistry pathway using RDKit ETKDGv3, GFN2-xTB 6.7.1, CREST 3.0.2 (--legacy --xnam \"$(which xtb)\" --nocross), PySCF 2.14.0 RHF/def2-svp Lowdin Wiberg bond indices & charges, IsotopologueSpectroscopyEngine, and Pickett SPCAT / CoChem-SPYFY.",
+  "summary": "Modules M0-M5 browser-first GitHub Codespaces & GitHub Actions computational organic chemistry pathway using RDKit ETKDGv3, GFN2-xTB 6.7.1 (--opt tight / --ohess tight), CREST 3.0.2 (--legacy --xnam \"$(which xtb)\" --nocross), PySCF 2.14.0 RHF/def2-svp Lowdin Wiberg bond indices & charges, IsotopologueSpectroscopyEngine, and Pickett SPCAT / CoChem-SPYFY.",
   "execution_stack": {
-    "primary": "Local WSL2 Ubuntu",
-    "activation_command": "source ~/CoChem_Workstation_Direct/activate_cochem_wsl.sh",
+    "primary": "GitHub Codespaces + GitHub Actions (CoChem-BASE)",
+    "repository_setup": "Fork or create personal CoChem-BASE repository and launch GitHub Codespace on main (basicLinux32gb, port 8866 Voilà dashboard)",
     "submission_surface": "Canvas (cochem.student-handoff/2 .zip + .zip.sha256)",
     "auditing_model": "CoChem-ORACLE (zero-LLM Student Data Auditing Model)"
   },
   "deprecated_surfaces": [
-    "classroom50",
-    "GitHub Codespaces",
-    "GitHub Actions compute"
+    "classroom50"
   ],
   "engines": [
     "RDKit ETKDGv3",
-    "GFN2-xTB 6.7.1",
+    "GFN2-xTB 6.7.1 (--opt tight / --ohess tight)",
     "CREST 3.0.2 (--legacy --xnam \"$(which xtb)\" --nocross)",
     "PySCF 2.14.0 (RHF/def2-svp)",
     "Pickett SPCAT/SPFIT",
@@ -60,16 +58,16 @@
   "milestones": [
     {
       "milestone_id": "M0",
-      "title": "Local WSL2 Workspace Setup & Verification",
+      "title": "GitHub Codespaces Workspace Setup & Verification",
       "module_ids": [
         "M0"
       ],
       "deliverables": [
-        "Verified WSL2 activation and PATH check for cochem-cli, xtb, crest, spcat, spfit, rdkit, and pyscf"
+        "Verified GitHub Codespaces environment and PATH check for cochem-cli, xtb, crest, spcat, spfit, rdkit, and pyscf"
       ],
       "verification_checks": [
         "cochem-cli --version exits 0",
-        "xtb --version and crest --version resolve locally",
+        "xtb --version and crest --version resolve on Codespace PATH",
         "python imports rdkit, pyscf, numpy, scipy, cochem_base cleanly"
       ]
     },
@@ -81,33 +79,33 @@
       ],
       "deliverables": [
         "mod1_results.json",
-        "GFN2-xTB optimized acetone and propanal geometries"
+        "GFN2-xTB --ohess tight optimized acetone and propanal geometries with ZPE"
       ],
       "verification_checks": [
         "total_mass_amu = 58.0419 (window 58.00-58.09)",
-        "Acetone A_e_MHz in 9950-10250 MHz; propanal A_e_MHz in 16300-17100 MHz",
-        "Delta E (propanal - acetone) > 0 (~ +36.3 kJ/mol)"
+        "Equilibrium Acetone A_e_MHz in 9950-10250 MHz; propanal A_e_MHz in 16300-17100 MHz",
+        "Electronic Delta E_elec (propanal - acetone) > 0 (~ +36.3 kJ/mol) and ZPE-corrected Delta E_0 reported separately"
       ]
     },
     {
       "milestone_id": "M2",
-      "title": "Stereoisomers & Inertial Defect Flatness Test",
+      "title": "Stereoisomers & Inertial Defect (Delta_e vs Delta_0) Flatness Test",
       "module_ids": [
         "M2"
       ],
       "deliverables": [
         "mod2_results.json",
-        "Enantiomer and cis/trans diastereomer rotational constant & dipole comparisons"
+        "Enantiomer and cis/trans diastereomer equilibrium rotational constant & dipole comparisons"
       ],
       "verification_checks": [
         "(1R) and (1S)-1-chloro-1-fluoroethane have identical mass (81.9986 amu), A_e_MHz (~9001 MHz), and energy",
-        "cis- and trans-1,2-dichloroethene both yield inertial_defect_amu_A2 ~ 0.0000 amu*A^2",
+        "cis- and trans-1,2-dichloroethene both yield equilibrium inertial_defect_amu_A2 (Delta_e) ~ 0.0000 amu*A^2 (distinct from experimental Delta_0)",
         "cis dipole ~1.88 D (1.70-2.05 D) vs trans dipole ~0.000 D"
       ]
     },
     {
       "milestone_id": "M3",
-      "title": "Conformational Analysis of Butane (CREST 3.0.2 + Boltzmann)",
+      "title": "Conformational Analysis of Butane (CREST 3.0.2 + Enantiomer Deduplication + Boltzmann)",
       "module_ids": [
         "M3"
       ],
@@ -118,8 +116,9 @@
       ],
       "verification_checks": [
         "CREST 3.0.2 executed with --gfn2 --legacy --xnam \"$(which xtb)\" --nocross",
-        "Anti-butane A_e_MHz in 22800-23600 MHz; gauche-butane delta_E ~ +2.52 kJ/mol",
-        "298.15 K Boltzmann population reported for g=1 (~73.4%/26.6%) and g=2 (~58.0%/42.0%)"
+        "Explicit CREST enantiomer-deduplication check executed before applying g=2 (no double-counting gauche+/gauche-)",
+        "Anti-butane A_e_MHz in 22800-23600 MHz; gauche-butane delta_E_elec ~ +2.52 kJ/mol",
+        "298.15 K Boltzmann population reported for g=1 (~73.4%/26.6%) and g=2 (~58.0%/42.0%) with explicit disclosure of ZPE/Delta_S_vib omission vs --ohess tight"
       ]
     },
     {
@@ -130,16 +129,17 @@
       ],
       "deliverables": [
         "mod4_results.json",
-        "RHF/def2-svp Lowdin Wiberg bond indices and partial charges for ethane, ethene, ethyne, formaldehyde, acetone"
+        "RHF/def2-svp Lowdin Wiberg bond indices and partial charges (with basis-dependence caveat and charge conservation check)"
       ],
       "verification_checks": [
+        "Total Lowdin charge sum equals molecular charge (0.0000 e within < 1e-3 e)",
         "Ethane C1-C2 Wiberg ~1.07 (1.01-1.12), Ethene C1=C2 ~2.07, Ethyne C1#C2 ~3.05 (2.95-3.15)",
         "Formaldehyde C1=O2 ~2.37 (q_C1 > 0, q_O2 < 0); Acetone C2=O3 ~2.27"
       ]
     },
     {
       "milestone_id": "M5",
-      "title": "Vibrational Frequencies, Isotope Shifts & SPCAT Microwave Spectrum",
+      "title": "Vibrational Frequencies, Isotope Shifts & Rigid-Rotor B_e SPCAT Simulation",
       "module_ids": [
         "M5"
       ],
@@ -150,10 +150,10 @@
         "Verified cochem.student-handoff/2 .zip + .zip.sha256"
       ],
       "verification_checks": [
-        "IsotopologueSpectroscopyEngine(..., cartesian_hessian=hess) diagonalizes Parent, 13C, 18O, and 2H",
+        "IsotopologueSpectroscopyEngine(..., cartesian_hessian=hess) diagonalizes Parent, 13C, 18O, and 2H from --ohess tight",
         "Parent C=O stretch ~1806.51 cm^-1 (1795-1818 cm^-1); 13C shift ~ -39.69 cm^-1",
         "13C and 18O show Delta A_e = 0.00 MHz (a-axis); 2H drops A_e by ~30%",
-        "scripts/spcat_runner.py predicts J=1_01 <- 0_00 transition cleanly"
+        "M5 SPCAT output prominently labeled 'Rigid-Rotor Equilibrium (B_e) Simulation — Not for Experimental Line Assignment'"
       ]
     }
   ],
@@ -161,17 +161,16 @@
     {
       "id": "M0",
       "order": 0,
-      "title": "Local WSL2 Workspace Setup & Verification",
-      "objective": "Activate the pre-provisioned WSL2 CoChem environment and confirm all local binaries and Python libraries resolve on PATH.",
+      "title": "GitHub Codespaces Workspace Setup & Verification",
+      "objective": "Launch a GitHub Codespace on CoChem-BASE and confirm all open-source binaries and Python libraries resolve on PATH.",
       "engines": [
-        "WSL2 Ubuntu",
+        "GitHub Codespaces",
         "CoChem-BASE",
         "GFN2-xTB 6.7.1",
         "CREST 3.0.2",
         "Pickett SPCAT/SPFIT"
       ],
       "key_commands": [
-        "source ~/CoChem_Workstation_Direct/activate_cochem_wsl.sh",
         "cochem-cli --version",
         "xtb --version | head -n 4",
         "crest --version | head -n 4",
@@ -185,15 +184,15 @@
       "id": "M1",
       "order": 1,
       "title": "Constitutional Isomers of C3H6O: Acetone vs. Propanal",
-      "objective": "Generate 3D structures via RDKit ETKDGv3, optimize with GFN2-xTB 6.7.1, and compare A_e_MHz, B_e_MHz, C_e_MHz, inertial_defect_amu_A2, dipoles, and relative energy.",
+      "objective": "Generate 3D structures via RDKit ETKDGv3, optimize with GFN2-xTB 6.7.1 (--ohess tight), and compare equilibrium A_e_MHz, B_e_MHz, C_e_MHz, inertial_defect_amu_A2, dipoles, Delta E_elec, and ZPE-corrected Delta E_0.",
       "engines": [
         "RDKit ETKDGv3",
-        "GFN2-xTB 6.7.1",
+        "GFN2-xTB 6.7.1 (--ohess tight)",
         "IsotopologueSpectroscopyEngine"
       ],
       "key_commands": [
-        "xtb acetone_start.xyz --opt --gfn 2",
-        "xtb propanal_start.xyz --opt --gfn 2",
+        "xtb acetone_start.xyz --ohess tight --gfn 2",
+        "xtb propanal_start.xyz --ohess tight --gfn 2",
         "python run_mod1.py"
       ],
       "expected_outputs": [
@@ -204,10 +203,10 @@
       "id": "M2",
       "order": 2,
       "title": "Stereoisomers: Enantiomers vs. Diastereomers & Inertial Defect Flatness Test",
-      "objective": "Verify achiral equivalence of (1R)/(1S)-1-chloro-1-fluoroethane and planarity (inertial_defect_amu_A2 = 0) plus dipole/A_e contrast of cis- vs. trans-1,2-dichloroethene.",
+      "objective": "Verify achiral equivalence of (1R)/(1S)-1-chloro-1-fluoroethane and equilibrium planarity (Delta_e = inertial_defect_amu_A2 = 0 vs experimental Delta_0) plus dipole/A_e contrast of cis- vs. trans-1,2-dichloroethene using --opt tight.",
       "engines": [
         "RDKit ETKDGv3",
-        "GFN2-xTB 6.7.1",
+        "GFN2-xTB 6.7.1 (--opt tight)",
         "IsotopologueSpectroscopyEngine"
       ],
       "key_commands": [
@@ -221,7 +220,7 @@
       "id": "M3",
       "order": 3,
       "title": "Conformational Analysis of Butane via CREST 3.0.2 + GFN2-xTB",
-      "objective": "Discover anti- and gauche-butane with CREST 3.0.2 legacy flags and compute 298.15 K Boltzmann populations for g=1 and g=2.",
+      "objective": "Discover anti- and gauche-butane with CREST 3.0.2 legacy flags, perform explicit enantiomer deduplication before applying g=2, and compute 298.15 K Boltzmann populations with explicit disclosure of ZPE/Delta_S_vib omission vs --ohess tight.",
       "engines": [
         "RDKit ETKDGv3",
         "CREST 3.0.2",
@@ -240,10 +239,10 @@
       "id": "M4",
       "order": 4,
       "title": "Bonding, Hybridization & Charge Polarization (PySCF)",
-      "objective": "Compute RHF/def2-svp Lowdin orthogonalized Wiberg bond indices and partial atomic charges across C-C, C=C, C#C, and C=O bonds.",
+      "objective": "Compute RHF/def2-svp Lowdin orthogonalized Wiberg bond indices and partial atomic charges across C-C, C=C, C#C, and C=O bonds with basis-dependence caveats and total charge sum verification.",
       "engines": [
         "RDKit ETKDGv3",
-        "GFN2-xTB 6.7.1",
+        "GFN2-xTB 6.7.1 (--opt tight)",
         "PySCF 2.14.0 (RHF/def2-svp)"
       ],
       "key_commands": [
@@ -256,18 +255,18 @@
     {
       "id": "M5",
       "order": 5,
-      "title": "Vibrational Frequencies, Isotope Shifts & SPCAT Microwave Spectrum (Formaldehyde)",
-      "objective": "Compute the GFN2-xTB Cartesian Hessian (--ohess), re-diagonalize for Parent, 13C, 18O, and 2H via IsotopologueSpectroscopyEngine(cartesian_hessian=hess), and predict microwave lines with Pickett SPCAT.",
+      "title": "Vibrational Frequencies, Isotope Shifts & Rigid-Rotor B_e SPCAT Simulation (Formaldehyde)",
+      "objective": "Compute the GFN2-xTB Cartesian Hessian (--ohess tight), re-diagonalize for Parent, 13C, 18O, and 2H via IsotopologueSpectroscopyEngine(cartesian_hessian=hess), and generate a labeled Rigid-Rotor Equilibrium (B_e) Simulation with Pickett SPCAT.",
       "engines": [
-        "GFN2-xTB 6.7.1 (--ohess)",
+        "GFN2-xTB 6.7.1 (--ohess tight)",
         "IsotopologueSpectroscopyEngine",
         "Pickett SPCAT (scripts/spcat_runner.py)",
         "CoChem-SPYFY"
       ],
       "key_commands": [
-        "xtb h2co.xyz --gfn 2 --ohess > xtb_ohess.out 2>&1",
+        "xtb h2co.xyz --gfn 2 --ohess tight > xtb_ohess.out 2>&1",
         "python run_mod5.py",
-        "python /mnt/d/__CoChem/GitHub-Repo/CoChem-BASE/student/handoff.py seal --source-dir ./mod3 --manifest ./chem311_manifest.json --output ./handoff_out"
+        "python student/handoff.py seal --source-dir ./results/chem311_run/mod3 --manifest ./chem311_manifest.json --output ./handoff_out"
       ],
       "expected_outputs": [
         "mod5_isotopologues.json",

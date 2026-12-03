@@ -36,3 +36,53 @@ def test_chem490_guide_fixes_orca6_b3lyp_d4_syntax_and_two_step_vpt2() -> None:
     assert "CoChem_Workstation_Direct" not in p312["guide_markdown"]
     assert "GitHub Actions" in p312["guide_markdown"]
     assert "GitHub Codespaces" in p312["guide_markdown"]
+
+
+def test_wave1_zero_wsl2_and_methodology_remediations() -> None:
+    """Wave 1 C01/C03/C12/C13/C14/C18/C21/C22/C23 regressions across CHEM311, CHEM312, CHEM490."""
+    # Zero retired WSL2 strings in CHEM311, CHEM312, CHEM490 guides & profiles
+    for cid in ("CHEM311", "CHEM312", "CHEM490"):
+        pw = provider.get_course_pathway(cid)
+        guide = pw["guide_markdown"]
+        profile_blob = str(pw["profile"])
+        for forbidden in ("WSL2", "WSL", "activate_cochem_wsl.sh", "CoChem_Workstation_Direct", "/mnt/d/__CoChem"):
+            assert forbidden not in guide, f"Retired string {forbidden!r} found in {cid} guide"
+            assert forbidden not in profile_blob, f"Retired string {forbidden!r} found in {cid} profile"
+
+    # CHEM311: C01/C02/C03/C04/C05
+    g311 = provider.get_course_pathway("CHEM311")["guide_markdown"]
+    assert "GitHub Codespaces" in g311
+    assert "GitHub Actions" in g311
+    assert "--ohess" in g311 and "tight" in g311
+    assert "--opt\", \"tight\"" in g311
+    assert "enantiomer-deduplication" in g311.lower() or "enantiomer deduplication" in g311.lower()
+    assert "if len(unique_confs) == 2:" in g311
+    assert "if len(unique_confs) >= 2:" not in g311
+    assert "elif len(unique_confs) == 3:" in g311
+    assert "lowdin_charge_sum_e" in g311
+    assert "Rigid-Rotor Equilibrium ($B_e$) Simulation — Not for Experimental Line Assignment" in g311
+
+    # CHEM312: r2SCAN-D4 default, C12, C13, C14
+    g312 = provider.get_course_pathway("CHEM312")["guide_markdown"]
+    assert "r2SCAN-D4" in g312
+    assert "grids.level=4" in g312
+    assert "grids.level=5" in g312
+    assert "dq=0.04" in g312
+    assert "def2-TZVPD" in g312
+    assert "def2-TZVPPD" in g312
+    assert "1 atm -> 1 M" in g312
+    assert "Shared Course Folder Handoff" in g312
+    assert "zero CPU PyTorch/MLFF" in g312
+
+    # CHEM490: r2SCAN-D4 student default, C18, C21, C22, C23
+    g490 = provider.get_course_pathway("CHEM490")["guide_markdown"]
+    assert "r2SCAN-D4" in g490
+    assert "def2-TZVPPD def2-TZVPPD/C def2/J RIJCOSX VeryTightOpt VeryTightSCF DefGrid3" in g490
+    assert "jun-cc-pV(T+d)Z aug-cc-pVTZ/C def2/J" in g490
+    assert "N_imag == 0" in g490
+    assert "B3LYP D4 def2-TZVPPD RIJCOSX def2/J VeryTightOpt VeryTightSCF DefGrid3" in g490
+    assert "B3LYP D4 def2-TZVPPD RIJCOSX def2/J VeryTightSCF DefGrid3 VPT2" in g490
+    assert "LAM guard" in g490 and "100" in g490 and "120" in g490
+    assert "frozen-core" in g490.lower()
+    assert "(2,3)" in g490 and "non-benchmark" in g490
+
