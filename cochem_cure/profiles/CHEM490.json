@@ -18,7 +18,7 @@
     "primary": "GitHub Codespaces + GitHub Actions (Private Template CoChem-[target])",
     "student_dft_default": "r2SCAN-D4 (grids.level=4 opt/freq, grids.level=5 tight anharmonic differentiation; exact monoisotopic masses)",
     "repository_setup": "Use this template -> Create a new Private repository named CoChem-[target] in your personal GitHub account",
-    "submission_surface": "Canvas + verified cochem.student-handoff/2 .zip + .zip.sha256 handoff to Dr. Klaassen (cochem_workstation_job_runner)",
+    "submission_surface": "Canvas (reports/manuscripts) + CU FERPA Grading Portal -> Tab 5. CompChem Lab -> Cloud Pipeline 5.0.0 (zero-PII cochem.student-handoff/2 .zip uploads & CoChem-ORACLE verified return downloads via cochem_workstation_job_runner)",
     "auditing_model": "CoChem-ORACLE (zero-LLM Student Data Auditing Model)",
     "department_workstation_handoff_notes": {
       "owner": "Instructor department research computers (students NEVER install ORCA 6.1.1 in Codespaces/Actions)",

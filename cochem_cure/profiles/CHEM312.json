@@ -19,13 +19,13 @@
   "institution": "Cumberland University",
   "collaborator_institution": "Tennessee Tech University",
   "instructor": "Dr. Joshua J. Klaassen",
-  "summary": "Milestones M1-M4 browser-first Organic Chemistry II CURE pathway on each student's Public Fork of ProfJJK-CoChem/CoChem-BASE using GitHub Actions (4-thread CPU runners with multi-seed randomized CREST, zero CPU PyTorch/MLFF, and r2SCAN-D4 default DFT at grids.level=4/5 with exact monoisotopic masses and ZPE/Delta G Boltzmann weighting) and GitHub Codespaces (open-source engines only, zero local installs), combining wet-lab Nicolet iS50 diamond ATR-FTIR (0.5 cm^-1, n_1=2.417, 45.0 deg) with kk_atr_correct.py, fermi_deperturb.py, vdw_titration_diff.py, gvpt2_shard_runner.py (variational Fermi-polyad GVPT2 + DVPT2, dq=0.04, grids.level=5, no STO-3G), CoChem-KINETIC (diffuse def2-TZVPPD anionic NAS + 1 atm -> 1 M standard state), CoChem-SCRIBE, kraitchman_rs.py, spcat_runner.py, fact_ledger.py, and Shared Course Folder Handoff to professor Colab GPU / GCP / Workstations for adaptive 5-MLFF GPU Sobol jiggle-quench, revDSD-PBEP86-D4/2021, L4-L8, solvent-TS, and canonical CCSD/CCSD(T).",
+  "summary": "Milestones M1-M4 browser-first Organic Chemistry II CURE pathway on each student's Public Fork of ProfJJK-CoChem/CoChem-BASE using GitHub Actions (4-thread CPU runners with multi-seed randomized CREST, zero CPU PyTorch/MLFF, and r2SCAN-D4 default DFT at grids.level=4/5 with exact monoisotopic masses and ZPE/Delta G Boltzmann weighting) and GitHub Codespaces (open-source engines only, zero local installs), combining wet-lab Nicolet iS50 diamond ATR-FTIR (0.5 cm^-1, n_1=2.417, 45.0 deg) with kk_atr_correct.py, fermi_deperturb.py, vdw_titration_diff.py, gvpt2_shard_runner.py (variational Fermi-polyad GVPT2 + DVPT2, dq=0.04, grids.level=5, no STO-3G), CoChem-KINETIC (diffuse def2-TZVPPD anionic NAS + 1 atm -> 1 M standard state), CoChem-SCRIBE, kraitchman_rs.py, spcat_runner.py, fact_ledger.py, and CU FERPA Grading Portal (Tab 5. CompChem Lab) -> Cloud Pipeline 5.0.0 escalation to professor Colab GPU / GCP / Workstations for adaptive 5-MLFF GPU Sobol jiggle-quench, revDSD-PBEP86-D4/2021, L4-L8, solvent-TS, and canonical CCSD/CCSD(T).",
   "execution_stack": {
     "primary": "GitHub Actions + GitHub Codespaces (Public Fork of CoChem-BASE)",
     "student_dft_default": "r2SCAN-D4 (grids.level=4 opt/freq, grids.level=5 GVPT2/DVPT2; exact monoisotopic masses; ZPE/Delta_G Boltzmann weighting; zero CPU PyTorch/MLFF on Actions)",
-    "professor_escalation": "Shared Course Folder Handoff -> Professor Colab GPU / GCP / Department Workstations (adaptive 5-MLFF GPU Sobol jiggle-quench, revDSD-PBEP86-D4/2021, L4-L8, opt-in solvent-TS, canonical CCSD/CCSD(T))",
+    "professor_escalation": "CU FERPA Grading Portal -> Tab 5. CompChem Lab -> Cloud Pipeline 5.0.0 -> Professor Colab GPU / GCP / Department Workstations (adaptive 5-MLFF GPU Sobol jiggle-quench, revDSD-PBEP86-D4/2021, L4-L8, opt-in solvent-TS, canonical CCSD/CCSD(T))",
     "repository_setup": "Fork ProfJJK-CoChem/CoChem-BASE as a Public repository named CoChem-BASE in your personal GitHub account (M1 Rubric C4)",
-    "submission_surface": "Canvas (Milestone PDF + clickable GitHub Actions Run URL + AI_Usage_Log.md + FactLedger SHA-256 + cochem.student-handoff/2 .zip + .zip.sha256)",
+    "submission_surface": "Canvas (Milestone PDF + clickable GitHub Actions Run URL + AI_Usage_Log.md + FactLedger SHA-256) + CU FERPA Grading Portal Tab 5. CompChem Lab (zero-PII cochem.student-handoff/2 .zip uploads & CoChem-ORACLE verified return downloads)",
     "auditing_model": "CoChem-ORACLE (zero-LLM Student Data Auditing Model)",
     "wet_lab_conventions": {
       "instrument": "Nicolet iS50 diamond ATR-FTIR",
@@ -151,7 +151,7 @@
         "8-18 GHz CP-FTMW prediction via 07_spcat_8_18ghz_prediction.yml (exact quantum Q_rot(T))",
         "Publication figures via cochem-scribe in Codespace",
         "results/FactLedger.json and FactLedger.md",
-        "Verified cochem.student-handoff/2 .zip + .zip.sha256 submitted on Canvas / Shared Course Folder Handoff for professor Colab GPU / GCP / Workstation escalation"
+        "Verified zero-PII cochem.student-handoff/2 .zip submitted via CU FERPA Grading Portal -> Tab 5. CompChem Lab -> Cloud Pipeline 5.0.0 for professor Colab GPU / GCP / Workstation escalation (and CoChem-ORACLE verified return download)"
       ],
       "verification_checks": [
         "Costain imaginary Kraitchman coordinates (r_s^2 < 0) flagged honestly (imaginary: true, abs_rs_angstrom: null)",
@@ -246,7 +246,7 @@
       "id": "M4",
       "order": 4,
       "title": "M4 (Weeks 13-16): Kraitchman |r_s|, SPCAT Prediction, SCRIBE Figures & FactLedger Handoff",
-      "objective": "Compute single-substitution Kraitchman coordinates in Codespace, generate 8-18 GHz Pickett SPCAT predictions via 07_spcat_8_18ghz_prediction.yml, render CoChem-SCRIBE figures, seal L1-L3 cryptographic FactLedger provenance, and verify cochem.student-handoff/2 bundles for Canvas / Shared Course Folder Handoff.",
+      "objective": "Compute single-substitution Kraitchman coordinates in Codespace, generate 8-18 GHz Pickett SPCAT predictions via 07_spcat_8_18ghz_prediction.yml, render CoChem-SCRIBE figures, seal L1-L3 cryptographic FactLedger provenance, and submit zero-PII cochem.student-handoff/2 .zip bundles via CU FERPA Grading Portal -> Tab 5. CompChem Lab -> Cloud Pipeline 5.0.0 (with Milestone PDFs on Canvas).",
       "engines": [
         "GitHub Actions",
         "GitHub Codespaces",
