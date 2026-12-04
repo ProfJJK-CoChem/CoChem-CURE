@@ -45,7 +45,14 @@ def test_wave1_zero_wsl2_and_methodology_remediations() -> None:
         pw = provider.get_course_pathway(cid)
         guide = pw["guide_markdown"]
         profile_blob = str(pw["profile"])
-        for forbidden in ("WSL2", "WSL", "activate_cochem_wsl.sh", "CoChem_Workstation_Direct", "/mnt/d/__CoChem"):
+        for forbidden in (
+            "WSL2",
+            "WSL",
+            "activate_cochem_wsl.sh",
+            "CoChem_Workstation_Direct",
+            "/mnt/d/__CoChem",
+            "Shared Course Folder",
+        ):
             assert forbidden not in guide, f"Retired string {forbidden!r} found in {cid} guide"
             assert forbidden not in profile_blob, f"Retired string {forbidden!r} found in {cid} profile"
 
@@ -72,13 +79,17 @@ def test_wave1_zero_wsl2_and_methodology_remediations() -> None:
     assert "def2-TZVPPD" in g312
     assert "1 atm -> 1 M" in g312
     assert "CU FERPA Grading Portal" in g312
-    assert "CompChem Lab" in g312
+    assert "Tab `5. CompChem Lab`" in g312
+    assert "CoChem-ORACLE" in g312
+    assert "DLPNO-CCSD(T)" in g312 and "banned" in g312
     assert "zero CPU PyTorch/MLFF" in g312
 
     # CHEM490: r2SCAN-D4 student default, C18, C21, C22, C23, CU FERPA Portal handoff
     g490 = provider.get_course_pathway("CHEM490")["guide_markdown"]
     assert "CU FERPA Grading Portal" in g490
-    assert "CompChem Lab" in g490
+    assert "Tab `5. CompChem Lab`" in g490
+    assert "CoChem-ORACLE" in g490
+    assert "DLPNO-CCSD(T)" in g490 and "banned" in g490
     assert "r2SCAN-D4" in g490
     assert "def2-TZVPPD def2-TZVPPD/C def2/J RIJCOSX VeryTightOpt VeryTightSCF DefGrid3" in g490
     assert "jun-cc-pV(T+d)Z aug-cc-pVTZ/C def2/J" in g490
