@@ -71,11 +71,14 @@ def test_wave1_zero_wsl2_and_methodology_remediations() -> None:
     assert "def2-TZVPD" in g312
     assert "def2-TZVPPD" in g312
     assert "1 atm -> 1 M" in g312
-    assert "Shared Course Folder Handoff" in g312
+    assert "CU FERPA Grading Portal" in g312
+    assert "CompChem Lab" in g312
     assert "zero CPU PyTorch/MLFF" in g312
 
-    # CHEM490: r2SCAN-D4 student default, C18, C21, C22, C23
+    # CHEM490: r2SCAN-D4 student default, C18, C21, C22, C23, CU FERPA Portal handoff
     g490 = provider.get_course_pathway("CHEM490")["guide_markdown"]
+    assert "CU FERPA Grading Portal" in g490
+    assert "CompChem Lab" in g490
     assert "r2SCAN-D4" in g490
     assert "def2-TZVPPD def2-TZVPPD/C def2/J RIJCOSX VeryTightOpt VeryTightSCF DefGrid3" in g490
     assert "jun-cc-pV(T+d)Z aug-cc-pVTZ/C def2/J" in g490
