@@ -78,8 +78,9 @@ def test_wave1_zero_wsl2_and_methodology_remediations() -> None:
     assert "def2-TZVPD" in g312
     assert "def2-TZVPPD" in g312
     assert "1 atm -> 1 M" in g312
-    assert "CU FERPA Grading Portal" in g312
-    assert "Tab `5. CompChem Lab`" in g312
+    assert "Seat-L" in g312 and "Google Drive" in g312
+    assert "CoChem Pipeline 6.0.0" in g312
+    assert "Zenodo" in g312 and "Zotero" in g312
     assert "CoChem-ORACLE" in g312
     assert "DLPNO-CCSD(T)" in g312 and "banned" in g312
     assert "zero CPU PyTorch/MLFF" in g312
