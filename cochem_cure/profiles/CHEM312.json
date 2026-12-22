@@ -19,7 +19,7 @@
   "institution": "Cumberland University",
   "collaborator_institution": "Tennessee Tech University",
   "instructor": "Dr. Joshua J. Klaassen",
-  "summary": "Browser-first Organic Chemistry II Laboratory CURE pathway (Cumberland University, Dr. Joshua J. Klaassen; partnering with Tennessee Tech University microwave spectroscopy collaborator Dr. Ranil M. Gurusinghe) spanning Milestones M1-M4 and weekly Friday W01-W15 Google Drive checkpoints. Under the 4-Fork Team Protocol, every teammate (Seats L, A, B, C) uses their own personal Public fork of ProfJJK-CoChem/CoChem-BASE (4x20 = 80 concurrent free GitHub Actions runners and 480 Codespace core-hours/month, zero local installs, zero collaborator invites or access tokens), commits into per-seat folders (results/seat_L/, seat_A/, seat_B/, seat_C/), and opens a 3-click cross-fork pull request into Seat L's fork before Friday sign-off. Combines wet-lab Nicolet iS50 diamond ATR-FTIR (0.5 cm^-1, n_1=2.417, 45.0 deg) and CU/TTU Split GC-MS with multi-seed CREST conformer searches, r2SCAN-D4 DFT (grids.level=4/5, exact monoisotopic masses, ZPE/Delta_G Boltzmann weights), Kramers-Kronig ATR correction, Fermi resonance deperturbation, parallel 5-leg wB97M-V/def2-TZVPD counterpoise BSSE for H2O and CO2 complexes, 12-shard GVPT2/DVPT2 anharmonic IR and rotational constants, 2-stage parallel DF-wB97M-V/def2-TZVPP(D)+PCM nucleophilic acyl substitution kinetics, Kraitchman r_s geometry, 8-18 GHz Pickett SPCAT microwave predictions, and cryptographic FactLedger provenance. Clean weekly bundles advance through automated pre-flight checks (G0-G5) to professor GPU and department workstation benchmark calculations and permanent Zenodo DOI / Zotero archival.",
+  "summary": "Browser-first Organic Chemistry II Laboratory CURE pathway (Cumberland University, Dr. Joshua J. Klaassen; partnering with Tennessee Tech University microwave spectroscopy collaborator Dr. Ranil M. Gurusinghe) spanning Milestones M1-M4 and biweekly Google Drive checkpoints (Seat PRs due Friday 11:59 PM CT; biweekly Seat-L sign-off & staging -> checked/ promotion Saturday 11:59 PM CT -> Sunday 6:00 AM CT sweep; lab wipe-down 4:45 PM, CO quiz 4:30-4:55 PM CT). Under the 4-Fork Team Protocol, every teammate (Seats L, A, B, C) uses their own personal Public fork of ProfJJK-CoChem/CoChem-BASE (20 concurrent runners / 120 Codespace core-hours/month per account; 4x20 = 80 concurrent free GitHub Actions runners and 480 Codespace core-hours/month teamwide, zero local installs, zero collaborator invites or access tokens), enables Actions on their fork, runs workflows 04-07 on their own fork, commits permanent outputs into per-seat folders (results/seat_L/, seat_A/, seat_B/, seat_C/; Actions artifacts expire after 90 days), and opens a cross-fork pull request (compare across forks -> base Seat L's fork main) merged strictly with Create a merge commit before Seat-L sign-off. Combines wet-lab Nicolet iS50 diamond ATR-FTIR (0.5 cm^-1, n_1=2.417, 45.0 deg) and CU/TTU Split GC-MS with multi-seed CREST conformer searches, r2SCAN-D4 DFT (grids.level=4/5, exact monoisotopic masses, ZPE/Delta_G Boltzmann weights), Kramers-Kronig ATR correction, Fermi resonance deperturbation, parallel 5-leg wB97M-V/def2-TZVPD counterpoise BSSE for H2O and CO2 complexes, 12-shard GVPT2/DVPT2 anharmonic IR and rotational constants (file 05_gvpt2_6shard_anharmonic.yml; runs 12 parallel shards), 2-stage parallel DF-wB97M-V/def2-TZVPP(D)+PCM nucleophilic acyl substitution kinetics, initial W10/W11 (B4/B5) 8-18 GHz Pickett SPCAT spectral prediction before M3, singly-substituted Kraitchman r_s geometry (DCOOR / natural-abundance 13C/18O; d4-EC serves as Fermi-collapse and r0/rm benchmark), Purity Card 2 (--card-variant d2o_control for Teams 04/05), and cryptographic FactLedger provenance. Clean bundles advance through automated pre-flight checks (G0-G5) to professor GPU and department workstation benchmark calculations and permanent Zenodo DOI / Zotero archival.",
   "compute_trigger_weeks": [
     "W03",
     "W07",
@@ -52,9 +52,9 @@
   "execution_stack": {
     "primary": "GitHub Actions + GitHub Codespaces (4-Fork Team Protocol: each teammate uses their own personal Public Fork of ProfJJK-CoChem/CoChem-BASE)",
     "student_dft_default": "r2SCAN-D4 (grids.level=4 opt/freq, grids.level=5 12-shard GVPT2/DVPT2 at step_size=0.04; exact monoisotopic masses; ZPE/Delta_G Boltzmann weighting; multi-seed randomized CREST with reflection-safe Hungarian deduplication; zero CPU PyTorch/MLFF on Actions)",
-    "professor_escalation": "Seat-L Weekly Friday 17:00 CT Zero-PII Google Drive Submission (W01-W15) -> Automated Pre-Flight Validation (G0-G5) -> Professor GPU & Department Workstation Refinement (higher-level DFT, coupled-cluster benchmarks for hydrogen-bonded complexes and covalent Week-10 nucleophilic acyl substitution barriers, and Tennessee Tech University CP-FTMW microwave comparison) -> Zenodo DOI & Zotero Open-Data Archival",
-    "repository_setup": "Each teammate (Seats L, A, B, C) forks ProfJJK-CoChem/CoChem-BASE as a Public repository named CoChem-BASE in their personal GitHub account (M1 Rubric C4; 4x20 = 80 concurrent Actions runners, 480 Codespace core-hours/month, zero collaborator invites or PATs), commits into results/seat_{L,A,B,C}/, and opens a cross-fork PR into Seat L's fork before Friday sign-off",
-    "submission_surface": "Canvas (Milestone M1-M4 PDFs + clickable GitHub Actions Run URL + AI_Usage_Log.md + FactLedger SHA-256) + Seat-L Weekly Friday 17:00 CT Linked Zero-PII Google Drive Folder (TEAM_0X_W<NN>_<sha8>.zip signed via scripts/lead_preflight_signoff.py; automated G0-G5 Coaching Feedback Card returned weekly)",
+    "professor_escalation": "Seat PRs due Friday 11:59 PM CT; biweekly Seat-L sign-off & staging -> checked/ promotion Saturday 11:59 PM CT -> Sunday 6:00 AM CT sweep (W01-W15 Zero-PII Google Drive Submission) -> Automated Pre-Flight Validation (G0-G5) -> Professor GPU & Department Workstation Refinement (higher-level DFT, coupled-cluster benchmarks for hydrogen-bonded complexes and covalent Week-10 nucleophilic acyl substitution barriers, and Tennessee Tech University CP-FTMW microwave comparison) -> Zenodo DOI & Zotero Open-Data Archival",
+    "repository_setup": "Each teammate (Seats L, A, B, C) forks ProfJJK-CoChem/CoChem-BASE as a Public repository named CoChem-BASE in their personal GitHub account (M1 Rubric C4; 20 concurrent runners / 120 Codespace core-hours/month per account; 4x20 = 80 runners / 480 core-hours/month teamwide, zero collaborator invites or PATs), enables Actions on their fork, runs workflows 04-07 on their own fork, commits permanent outputs into results/seat_{L,A,B,C}/ (artifacts expire after 90 days), and opens a cross-fork PR (compare across forks -> base <SeatL-handle>/CoChem-BASE main) merged strictly with Create a merge commit (never Squash or Rebase)",
+    "submission_surface": "Canvas (Milestone M1-M4 PDFs + clickable GitHub Actions Run URL + AI_Usage_Log.md + FactLedger SHA-256) + Seat-L Linked Zero-PII Google Drive Folder (Seat PRs due Friday 11:59 PM CT; biweekly Seat-L sign-off & staging -> checked/ promotion Saturday 11:59 PM CT -> Sunday 6:00 AM CT sweep; TEAM_0X_W<NN>_<sha8>.zip signed via scripts/lead_preflight_signoff.py --team-forks; automated G0-G5 Coaching Feedback Card returned)",
     "auditing_model": "CoChem-ORACLE (zero-LLM Student Data Auditing Model)",
     "wet_lab_conventions": {
       "instrument": "Nicolet iS50 diamond ATR-FTIR",
@@ -163,37 +163,38 @@
     {
       "milestone_id": "M3",
       "weeks": "Weeks 9-12",
-      "title": "Fermi Deperturbation, Parallel Gas-Only CP BSSE (H2O & CO2), 12-Shard GVPT2/DVPT2 & 2-Stage Parallel NAS",
+      "title": "Fermi Deperturbation, Parallel Gas-Only CP BSSE (H2O & CO2), 12-Shard GVPT2/DVPT2, 2-Stage Parallel NAS & 8-18 GHz Spectral Prediction",
       "module_ids": [
         "M3"
       ],
       "deliverables": [
         "results/seat_<X>/fermi_dyad.json and .md (scripts/fermi_deperturb.py with optional --i-minus-plus and --isotopologue-nu in Codespace)",
         "04_crest_nci_dimer_bsse.yml (decoupled opt_basis=def2-TZVP + bsse_basis=def2-TZVPD, wB97M-V 5-leg gas-only ghost-atom CP BSSE + monomer deformation E_def, parallel K=3 matrix ~85 min wall, partner_id for both H2O and CO2) & scripts/vdw_titration_diff.py",
-        "05_gvpt2_6shard_anharmonic.yml (r2SCAN-D4 default, def2-TZVP, step_size=0.04 dropdown 0.025..0.05, grids.level=5, no STO-3G, 12 parallel shards ~105 min wall, variational Fermi-polyad GVPT2 + DVPT2, LAM < 120 cm^-1 diagnostic, Delta B_vib + Watson A/S quartic distortion)",
-        "06_aimnet2_neb_pyscf_rxn_profile.yml (R.xyz + Int_tet.xyz + P.xyz + optional TS1.xyz/TS2.xyz, stage=mlff ~4 min check gating 5-job parallel DF-wB97M-V/def2-TZVPP(D)+PCM ~35 min wall, 1 atm -> 1 M standard state, tiered G3 saddle rule)",
+        "12-shard GVPT2/DVPT2 anharmonic IR and rotational constants (file 05_gvpt2_6shard_anharmonic.yml; runs 12 parallel shards; r2SCAN-D4 default, def2-TZVP, step_size=0.04 dropdown 0.025..0.05, grids.level=5, no STO-3G, ~105 min wall, LAM < 120 cm^-1 diagnostic, Delta B_vib + all 5 Watson A-reduction quartics DJ, DJK, DK, dJ, dK)",
+        "06_aimnet2_neb_pyscf_rxn_profile.yml (R.xyz + Int_tet.xyz + P.xyz + optional TS1.xyz/TS2.xyz, stage=mlff ~4 min check gating 5-job parallel DF-wB97M-V/def2-TZVPP(D)+PCM ~35 min wall, 1 atm -> 1 M standard state, canonical 1a tiered G3 saddle rule requiring N_imag = 1 for ALL TS tiers)",
+        "Initial 8-18 GHz Spectral Prediction via 07_spcat_8_18ghz_prediction.yml (<1 min) scheduled in W10/W11 (B4/B5) before M3 (Thu Mar 25), with W12 optional re-run for M4/beamtime",
         "Milestone 3 PDF + cochem.student-handoff/2 bundle"
       ],
       "verification_checks": [
         "CREST NCI dimer search uses --gfn2 --nci --legacy --xnam \"$(which xtb)\" --nocross with decoupled def2-TZVP opt + gas-only wB97M-V/def2-TZVPD 5-leg CP BSSE and partner_id recorded for H2O and CO2",
-        "All 12 GVPT2 shards (step_size=0.04, grids.level=5, no STO-3G) aggregated fail-closed into gvpt2_shard_manifest.json with LAM < 120 cm^-1 diagnostic",
-        "Week-10 NAS passes tiered G3 saddle check (|nu_imag| >= 80 cm^-1, or 50-80 cm^-1 only with n_imag == 1, irc_connected_strict == true, and active C-N/C-O/H-transfer displacement) and applies 1 atm -> 1 M standard-state correction",
+        "All 12 GVPT2 shards (file 05_gvpt2_6shard_anharmonic.yml; runs 12 parallel shards; step_size=0.04, grids.level=5, no STO-3G) aggregated fail-closed into gvpt2_shard_manifest.json with LAM < 120 cm^-1 diagnostic",
+        "Week-10 NAS passes canonical 1a tiered G3 saddle check (N_imag = 1 required for ALL TS tiers: |nu_imag| >= 80 cm^-1, or 50-80 cm^-1 only with N_imag = 1, irc_connected_strict == true, and active C-N/C-O/H-transfer displacement) and applies 1 atm -> 1 M standard-state correction",
         "Unmeasured titration slots honestly marked PENDING (no fabricated entries)"
       ]
     },
     {
       "milestone_id": "M4",
       "weeks": "Weeks 13-16",
-      "title": "Kraitchman |r_s|, 8-18 GHz SPCAT, Purity Cards, Publication Figures & Cryptographic Handoff",
+      "title": "Kraitchman |r_s|, 8-18 GHz SPCAT Re-Run, Purity Cards, Publication Figures & Cryptographic Handoff",
       "module_ids": [
         "M4"
       ],
       "deliverables": [
-        "results/seat_<X>/kraitchman_rs.json and .md (scripts/kraitchman_rs.py --mode nonplanar in Codespace)",
-        "8-18 GHz CP-FTMW prediction via 07_spcat_8_18ghz_prediction.yml (Watson A-reduction delta_j_khz/delta_k_khz, optional gvpt2_json + pyscf_json auto-import, exact quantum Q_rot(T))",
-        "Purity Cards 1 & 2 via scripts/purity_efactor_card.py (--target-card, mandatory --isotopologue-mz and --expected-delta-da on purity_card_2) and publication figures via cochem-scribe",
+        "results/seat_<X>/kraitchman_rs.json and .md (scripts/kraitchman_rs.py --mode nonplanar for singly substituted DCOOR or natural-abundance 13C/18O; d4-EC is a Fermi-collapse and r0/rm benchmark)",
+        "Optional W12 re-run of 8-18 GHz Spectral Prediction via 07_spcat_8_18ghz_prediction.yml (all 5 Watson A-reduction quartics DJ, DJK, DK, dJ, dK, optional gvpt2_json + pyscf_json auto-import, exact quantum Q_rot(T))",
+        "Purity Cards 1 & 2 via scripts/purity_efactor_card.py (--target-card, mandatory --isotopologue-mz and --expected-delta-da on purity_card_2 for Teams 01-03 & 06, --card-variant d2o_control for Teams 04/05) and publication figures via cochem-scribe",
         "results/FactLedger.json and FactLedger.md + results/si_release_candidate_v1",
-        "Verified zero-PII cochem.student-handoff/2 .zip (including rxn_export_v1 and si_release_candidate_v1) signed off by Seat L via scripts/lead_preflight_signoff.py (--ai-usage-log, --partner-id, --team-forks) and uploaded to the linked Weekly Friday Google Drive Intake Folder (with CoChem-ORACLE verified return + Zenodo DOI & Zotero dataset archival)"
+        "Verified zero-PII cochem.student-handoff/2 .zip (including rxn_export_v1 and si_release_candidate_v1) signed off by Seat L via scripts/lead_preflight_signoff.py (--team-forks, --ai-usage-log, --partner-id) and promoted staging -> checked/ Saturday 11:59 PM CT for Sunday 6:00 AM CT sweep (with CoChem-ORACLE verified return + Zenodo DOI & Zotero dataset archival)"
       ],
       "verification_checks": [
         "Costain imaginary Kraitchman coordinates (r_s^2 < 0) flagged honestly (imaginary: true, abs_rs_angstrom: null)",
@@ -264,32 +265,35 @@
     {
       "id": "M3",
       "order": 3,
-      "title": "M3 (Weeks 9-12): Fermi Deperturbation, Parallel Gas-Only CP BSSE (H2O & CO2), 12-Shard GVPT2/DVPT2 & 2-Stage Parallel NAS",
-      "objective": "Deperturb Fermi doublets (with --i-minus-plus and --isotopologue-nu), run parallel K=3 04_crest_nci_dimer_bsse.yml (opt_basis=def2-TZVP, bsse_basis=def2-TZVPD, wB97M-V 5-leg gas-only CP BSSE + E_def for H2O and CO2), run 12-shard 05_gvpt2_6shard_anharmonic.yml (r2SCAN-D4/def2-TZVP, step_size=0.04, grids.level=5, LAM < 120 cm^-1 diagnostic), and run 2-stage 06_aimnet2_neb_pyscf_rxn_profile.yml (stage=mlff check gating 5-job parallel DF-wB97M-V/def2-TZVPP(D)+PCM with tiered G3 saddle gate and 1 atm -> 1 M standard-state correction).",
+      "title": "M3 (Weeks 9-12): Fermi Deperturbation, Parallel Gas-Only CP BSSE (H2O & CO2), 12-Shard GVPT2/DVPT2, 2-Stage Parallel NAS & 8-18 GHz Spectral Prediction",
+      "objective": "Deperturb Fermi doublets (with --i-minus-plus and --isotopologue-nu), run parallel K=3 04_crest_nci_dimer_bsse.yml (opt_basis=def2-TZVP, bsse_basis=def2-TZVPD, wB97M-V 5-leg gas-only CP BSSE + E_def for H2O and CO2), run 12-shard GVPT2/DVPT2 (file 05_gvpt2_6shard_anharmonic.yml; runs 12 parallel shards; r2SCAN-D4/def2-TZVP, step_size=0.04, grids.level=5, LAM < 120 cm^-1 diagnostic), run 2-stage 06_aimnet2_neb_pyscf_rxn_profile.yml (stage=mlff check gating 5-job parallel DF-wB97M-V/def2-TZVPP(D)+PCM with canonical 1a tiered G3 saddle gate requiring N_imag = 1 for ALL TS tiers and 1 atm -> 1 M standard-state correction), and run initial 8-18 GHz Spectral Prediction via 07_spcat_8_18ghz_prediction.yml (<1 min) in W10/W11 (B4/B5) before M3 (Thu Mar 25).",
       "engines": [
         "GitHub Actions",
         "CREST 3.0.2 (--nci --legacy)",
         "PySCF 2.14.0 (r2SCAN-D4 / wB97M-V)",
-        "CoChem-KINETIC"
+        "CoChem-KINETIC",
+        "Pickett SPCAT"
       ],
       "key_commands": [
         "python scripts/fermi_deperturb.py --nu-plus 1803.0 --nu-minus 1774.0 --i-minus-plus 0.65 1.00 --isotopologue-nu 1792.0 --label Team_CO_dyad --output-json results/seat_<X>/fermi_dyad.json --output-md results/seat_<X>/fermi_dyad.md",
         "Actions -> 04_crest_nci_dimer_bsse.yml (xyz=ec_h2o_dimer.xyz, opt_method=r2SCAN-D4, opt_basis=def2-TZVP, method=wB97M-V, bsse_basis=def2-TZVPD, partner_id=auto, max_refine_conformers=3)",
-        "Actions -> 05_gvpt2_6shard_anharmonic.yml (method=r2SCAN-D4, basis=def2-TZVP, step_size=0.04, pre_optimize=true)",
-        "Actions -> 06_aimnet2_neb_pyscf_rxn_profile.yml (input_dir=<rxn_folder>, charge=0, dft_basis=def2-TZVPP, stage=mlff -> stage=all)"
+        "Actions -> 05_gvpt2_6shard_anharmonic.yml (runs 12 parallel shards; method=r2SCAN-D4, basis=def2-TZVP, step_size=0.04, pre_optimize=true)",
+        "Actions -> 06_aimnet2_neb_pyscf_rxn_profile.yml (input_dir=<rxn_folder>, charge=0, dft_basis=def2-TZVPP, stage=mlff -> stage=all)",
+        "Actions -> 07_spcat_8_18ghz_prediction.yml (W10/W11 B4/B5 before M3 Thu Mar 25; reduction=A, gvpt2_json=<path>, pyscf_json=<path>, constant_type=B0, t_rot_k=2.0)"
       ],
       "expected_outputs": [
         "results/seat_<X>/fermi_dyad.json",
         "bsse_counterpoise.json",
         "gvpt2_shard_manifest.json",
-        "stationary_table.md"
+        "stationary_table.md",
+        "spcat_8_18ghz.cat"
       ]
     },
     {
       "id": "M4",
       "order": 4,
-      "title": "M4 (Weeks 13-16): Kraitchman |r_s|, SPCAT Prediction, Purity Cards, SCRIBE Figures & Seat-L 4-Fork Handoff",
-      "objective": "Compute nonplanar Kraitchman substitution coordinates, generate 8-18 GHz Pickett SPCAT predictions via 07_spcat_8_18ghz_prediction.yml (Watson A-reduction delta_j_khz/delta_k_khz or gvpt2_json + pyscf_json auto-import), build Purity Cards 1-2 & SI Release Candidate, merge cross-fork PRs from Seats A/B/C into Seat L's fork, seal FactLedger provenance, and submit the Seat-L signed zero-PII bundle to Google Drive (with Milestone PDFs on Canvas).",
+      "title": "M4 (Weeks 13-16): Kraitchman |r_s|, Optional SPCAT Re-Run, Purity Cards, SCRIBE Figures & Seat-L 4-Fork Handoff",
+      "objective": "Compute nonplanar singly-substituted Kraitchman substitution coordinates (DCOOR or natural-abundance 13C/18O; d4-EC is a Fermi-collapse and r0/rm benchmark), run optional W12 8-18 GHz Pickett SPCAT re-run via 07_spcat_8_18ghz_prediction.yml (all 5 Watson A-reduction quartics DJ, DJK, DK, dJ, dK or gvpt2_json + pyscf_json auto-import), build Purity Cards 1-2 (--card-variant d2o_control for Teams 04/05) & SI Release Candidate, merge cross-fork PRs from Seats A/B/C into Seat L's fork strictly with Create a merge commit, seal FactLedger provenance, and promote the Seat-L signed zero-PII bundle staging -> checked/ Saturday 11:59 PM CT for Sunday 6:00 AM CT sweep (with Milestone PDFs on Canvas).",
       "engines": [
         "GitHub Actions",
         "GitHub Codespaces",

@@ -174,9 +174,37 @@ def test_chem312_guide_scrubs_jargon_and_syncs_4fork_1a_and_ux_remediations() ->
         "<64-hex>/",
         "gh run watch",
         "--interval 60",
+        # Wave D Phase C (PC-02-GITHUB-CURE): POD4-01/02/03/06/24, POD1-08/09/10/19, POD2-01/02/14
+        'I understand my workflows, go ahead and enable them',
+        "120",
+        "expire after 90 days",
+        "compare across forks",
+        "https://github.com/<SeatL>/CoChem-BASE/compare/main...<SeatX>:CoChem-BASE:main",
+        "Create a merge commit",
+        "Approve and run",
+        "Seat PRs due Friday 11:59 PM CT",
+        "Saturday 11:59 PM CT",
+        "Sunday 6:00 AM CT sweep",
+        "lab wipe-down 4:45 PM, CO quiz 4:30–4:55 PM CT",
+        "W10/W11",
+        "B4/B5",
+        "Thu Mar 25",
+        "8–18 GHz Spectral Prediction",
+        "05_gvpt2_6shard_anharmonic.yml",
+        "runs 12 parallel shards",
+        "d4-EC",
+        "Fermi-collapse",
+        "--card-variant d2o_control",
+        "N_imag = 1",
     )
     for token in required_tokens:
         assert token in guide, f"CHEM312 guide missing required v13 token: {token!r}"
+
+    # Verify zero stale Friday 17:00 CT deadline strings remain in guide or profile
+    assert "17:00 CT" not in guide, "Stale Friday 17:00 CT deadline found in CHEM312 guide"
+    assert "17:00 CT" not in json.dumps(pathway["profile"], ensure_ascii=False), (
+        "Stale Friday 17:00 CT deadline found in CHEM312.json"
+    )
 
 
 def test_modified_v13_files_use_pure_lf_endings() -> None:
