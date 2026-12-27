@@ -10,7 +10,7 @@
 
 ## Overview
 
-`CoChem-CURE` (`cochem-cure 5.0.0`) is the canonical, pure-stdlib installable **Course Profiles, Milestones, and Pathways Registry** for the CoChem Pipeline 5.0.0 ecosystem.
+`CoChem-CURE` (`cochem-cure 5.0.0`) is the canonical, pure-stdlib installable **Course Profiles, Milestones, and Pathways Registry** for the CoChem Pipeline 6.0.0 ecosystem.
 
 Under the `CoChem-BASE` ↔ `CoChem-CURE` split:
 - **`CoChem-BASE`** asks the user *"Is this a course?"*.
@@ -22,8 +22,8 @@ Under the `CoChem-BASE` ↔ `CoChem-CURE` split:
 | Canonical ID | Display Code | Course | Pathway Scope |
 | --- | --- | --- | --- |
 | `CHEM311` | CHEM 311 | Organic Chemistry I (`CoChem-QUEST`) | Modules `M0`–`M5` (GitHub Codespaces & Actions: RDKit ETKDGv3, GFN2-xTB 6.7.1, CREST 3.0.2 `--legacy`, PySCF `RHF/def2-SVP`, `IsotopologueSpectroscopyEngine`, `SPCAT`) |
-| `CHEM312` | CHEM 312 / 312L | Organic Chemistry II Lab CURE | Milestones `M1`–`M4` (Public Fork GitHub Actions & Codespaces `basicLinux32gb`: xTB, CREST 3.0.2 `--legacy`, PySCF Method Matrix v4, AIMNet2, `kk_atr_correct.py`, `fermi_deperturb.py`, `vdw_titration_diff.py`, `gvpt2_shard_runner.py`, `cochem-kinetic`, `cochem-scribe`, `kraitchman_rs.py`, `spcat_runner.py`, `fact_ledger.py`, sealed `cochem.student-handoff/2` ZIP) |
-| `CHEM490` | CHEM 490 | Directed Research in Computational Chemistry | Weeks `W1`–`W16` (Private Template GitHub Codespaces `basicLinux32gb` Voilà `port 8866` & GitHub Actions: `PySCF 2.14.0`, `xTB`, `CREST 3.0.2`, `TOPOS`, `TORQ`, `BENCH`, `GEOM`, optional `SPYFY`/`SURF`, `SCRIBE`, `FactLedger`; sealed `cochem.student-handoff/2` ZIP workstation handoff for `>= 8` heavy-atom `revDSD-PBEP86-D4/2021` + VPT2 and canonical `CCSD`/`CCSD(T)` with strict `DLPNOExclusionFirewall`) |
+| `CHEM312` | CHEM 312 / 312L | Organic Chemistry II Lab CURE | Milestones `M1`–`M4` (4-Fork Public GitHub Actions & `2-core` Codespaces default: xTB, multi-seed CREST 3.0.2 `--legacy`, PySCF `r2SCAN-D4`/`wB97M-V`, `kk_atr_correct.py`, `fermi_deperturb.py`, `vdw_titration_diff.py`, 12-shard `gvpt2_shard_runner.py`, `cochem-kinetic`, `cochem-scribe`, `kraitchman_rs.py`, `spcat_runner.py`, `fact_ledger.py`, sealed `cochem.student-handoff/2` ZIP) |
+| `CHEM490` | CHEM 490 | Directed Research in Computational Chemistry | Weeks `W1`–`W16` (Private Template GitHub Codespaces `2-core` default Voilà `port 8866` & GitHub Actions: `PySCF 2.14.0`, `xTB`, `CREST 3.0.2`, `TOPOS`, `TORQ`, `BENCH`, `GEOM`, optional `SPYFY`/`SURF`, `SCRIBE`, `FactLedger`; sealed `cochem.student-handoff/2` ZIP workstation handoff for `>= 8` heavy-atom `revDSD-PBEP86-D4/2021` + VPT2 and canonical `CCSD`/`CCSD(T)` with strict `DLPNOExclusionFirewall`) |
 | `CHEM410` | CHEM 410 | Physical Chemistry I | Milestones `M1`–`M4` (GitHub Codespaces & Actions + `CoChem-LABS` thermodynamics/kinetics demonstrators) |
 | `CHEM411` | CHEM 411 | Physical Chemistry II | Milestones `M1`–`M4` (GitHub Codespaces & Actions + `CoChem-LABS` quantum/spectroscopy demonstrators) |
 

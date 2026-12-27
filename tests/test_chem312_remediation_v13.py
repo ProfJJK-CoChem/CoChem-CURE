@@ -53,9 +53,14 @@ def test_chem312_profile_scrubs_internal_jargon_and_sets_compute_triggers_ux47_u
     for token in forbidden_jargon:
         assert token not in raw_json, f"Internal jargon {token!r} leaked into CHEM312.json"
 
-    expected_weeks = ["W03", "W07", "W10", "W11", "W13", "W14"]
+    expected_weeks = ["W03", "W07", "W09", "W10", "W11", "W13", "W14"]
     assert profile["compute_trigger_weeks"] == expected_weeks
     assert profile["weekly_checkpoint_schedule"]["compute_trigger_weeks"] == expected_weeks
+    assert "W09" not in profile["weekly_checkpoint_schedule"]["coaching_only_weeks"]
+    assert "Friday 5:00 PM CT" in raw_json
+    assert "Friday 8:00 PM CT" in raw_json
+    assert "Friday 11:59 PM CT" not in raw_json
+    assert "Paper B1" not in raw_json
     assert "gcp_spot" not in profile["handoff_contract"]["allowed_target_continuations"]
     assert "scripts/build_student_xyz.py" in profile["tools_and_scripts"]
     assert profile["handoff_contract"]["dlpno_allowed"] is False
@@ -182,9 +187,14 @@ def test_chem312_guide_scrubs_jargon_and_syncs_4fork_1a_and_ux_remediations() ->
         "https://github.com/<SeatL>/CoChem-BASE/compare/main...<SeatX>:CoChem-BASE:main",
         "Create a merge commit",
         "Approve and run",
-        "Seat PRs due Friday 11:59 PM CT",
+        "Seat PRs & staging due Friday 5:00 PM CT -> automated reminder Friday 8:00 PM CT",
         "Saturday 11:59 PM CT",
         "Sunday 6:00 AM CT sweep",
+        "W09",
+        "EC_EMC_heterodimer",
+        "EC_homodimer",
+        "masses_json",
+        "chem312_team1_nas_rxn",
         "lab wipe-down 4:45 PM, CO quiz 4:30–4:55 PM CT",
         "W10/W11",
         "B4/B5",
@@ -200,11 +210,12 @@ def test_chem312_guide_scrubs_jargon_and_syncs_4fork_1a_and_ux_remediations() ->
     for token in required_tokens:
         assert token in guide, f"CHEM312 guide missing required v13 token: {token!r}"
 
-    # Verify zero stale Friday 17:00 CT deadline strings remain in guide or profile
-    assert "17:00 CT" not in guide, "Stale Friday 17:00 CT deadline found in CHEM312 guide"
-    assert "17:00 CT" not in json.dumps(pathway["profile"], ensure_ascii=False), (
-        "Stale Friday 17:00 CT deadline found in CHEM312.json"
-    )
+    # Verify zero stale Friday 17:00 CT, Friday 11:59 PM CT, or Paper B1 strings remain
+    for stale in ("17:00 CT", "Friday 11:59 PM CT", "Paper B1"):
+        assert stale not in guide, f"Stale token {stale!r} found in CHEM312 guide"
+        assert stale not in json.dumps(pathway["profile"], ensure_ascii=False), (
+            f"Stale token {stale!r} found in CHEM312.json"
+        )
 
 
 def test_modified_v13_files_use_pure_lf_endings() -> None:

@@ -19,10 +19,11 @@
   "institution": "Cumberland University",
   "collaborator_institution": "Tennessee Tech University",
   "instructor": "Dr. Joshua J. Klaassen",
-  "summary": "Browser-first Organic Chemistry II Laboratory CURE pathway (Cumberland University, Dr. Joshua J. Klaassen; partnering with Tennessee Tech University microwave spectroscopy collaborator Dr. Ranil M. Gurusinghe) spanning Milestones M1-M4 and biweekly Google Drive checkpoints (Seat PRs due Friday 11:59 PM CT; biweekly Seat-L sign-off & staging -> checked/ promotion Saturday 11:59 PM CT -> Sunday 6:00 AM CT sweep; lab wipe-down 4:45 PM, CO quiz 4:30-4:55 PM CT). Under the 4-Fork Team Protocol, every teammate (Seats L, A, B, C) uses their own personal Public fork of ProfJJK-CoChem/CoChem-BASE (20 concurrent runners / 120 Codespace core-hours/month per account; 4x20 = 80 concurrent free GitHub Actions runners and 480 Codespace core-hours/month teamwide, zero local installs, zero collaborator invites or access tokens), enables Actions on their fork, runs workflows 04-07 on their own fork, commits permanent outputs into per-seat folders (results/seat_L/, seat_A/, seat_B/, seat_C/; Actions artifacts expire after 90 days), and opens a cross-fork pull request (compare across forks -> base Seat L's fork main) merged strictly with Create a merge commit before Seat-L sign-off. Combines wet-lab Nicolet iS50 diamond ATR-FTIR (0.5 cm^-1, n_1=2.417, 45.0 deg) and CU/TTU Split GC-MS with multi-seed CREST conformer searches, r2SCAN-D4 DFT (grids.level=4/5, exact monoisotopic masses, ZPE/Delta_G Boltzmann weights), Kramers-Kronig ATR correction, Fermi resonance deperturbation, parallel 5-leg wB97M-V/def2-TZVPD counterpoise BSSE for H2O and CO2 complexes, 12-shard GVPT2/DVPT2 anharmonic IR and rotational constants (file 05_gvpt2_6shard_anharmonic.yml; runs 12 parallel shards), 2-stage parallel DF-wB97M-V/def2-TZVPP(D)+PCM nucleophilic acyl substitution kinetics, initial W10/W11 (B4/B5) 8-18 GHz Pickett SPCAT spectral prediction before M3, singly-substituted Kraitchman r_s geometry (DCOOR / natural-abundance 13C/18O; d4-EC serves as Fermi-collapse and r0/rm benchmark), Purity Card 2 (--card-variant d2o_control for Teams 04/05), and cryptographic FactLedger provenance. Clean bundles advance through automated pre-flight checks (G0-G5) to professor GPU and department workstation benchmark calculations and permanent Zenodo DOI / Zotero archival.",
+  "summary": "Browser-first Organic Chemistry II Laboratory CURE pathway (Cumberland University, Dr. Joshua J. Klaassen; partnering with Tennessee Tech University microwave spectroscopy collaborator Dr. Ranil M. Gurusinghe) spanning Milestones M1-M4 and biweekly Google Drive checkpoints (Seat PRs & staging due Friday 5:00 PM CT -> automated reminder Friday 8:00 PM CT -> biweekly Seat-L sign-off & staging -> checked/ promotion Saturday 11:59 PM CT -> Sunday 6:00 AM CT sweep; lab wipe-down 4:45 PM, CO quiz 4:30-4:55 PM CT). Under the 4-Fork Team Protocol, every teammate (Seats L, A, B, C) uses their own personal Public fork of ProfJJK-CoChem/CoChem-BASE (20 concurrent runners / 120 Codespace core-hours/month per account; 4x20 = 80 concurrent free GitHub Actions runners and 480 Codespace core-hours/month teamwide, zero local installs, zero collaborator invites or access tokens), enables Actions on their fork, runs workflows 04-07 on their own fork, commits permanent outputs into per-seat folders (results/seat_L/, seat_A/, seat_B/, seat_C/; Actions artifacts expire after 90 days), and opens a cross-fork pull request (compare across forks -> base Seat L's fork main) merged strictly with Create a merge commit before Seat-L sign-off. Combines wet-lab Nicolet iS50 diamond ATR-FTIR (0.5 cm^-1, n_1=2.417, 45.0 deg) and CU/TTU Split GC-MS with multi-seed CREST conformer searches, r2SCAN-D4 DFT (grids.level=4/5, exact monoisotopic masses, ZPE/Delta_G Boltzmann weights), Kramers-Kronig ATR correction, Fermi resonance deperturbation, parallel 5-leg wB97M-V/def2-TZVPD counterpoise BSSE for H2O, CO2, D2O, EC_EMC_heterodimer, and EC_homodimer complexes (with explicit masses_json for deuterated runs), 12-shard GVPT2/DVPT2 anharmonic IR and rotational constants (file 05_gvpt2_6shard_anharmonic.yml; runs 12 parallel shards), 2-stage parallel DF-wB97M-V/def2-TZVPP(D)+PCM nucleophilic acyl substitution kinetics, initial W10/W11 (B4/B5) 8-18 GHz Pickett SPCAT spectral prediction before M3, singly-substituted Kraitchman r_s geometry (DCOOR / natural-abundance 13C/18O; d4-EC serves as Fermi-collapse and r0/rm benchmark), Purity Card 2 (--card-variant d2o_control for Teams 04/05), and cryptographic FactLedger provenance. Clean bundles advance through automated pre-flight checks (G0-G5) to professor GPU and department workstation benchmark calculations and permanent Zenodo DOI / Zotero archival.",
   "compute_trigger_weeks": [
     "W03",
     "W07",
+    "W09",
     "W10",
     "W11",
     "W13",
@@ -36,13 +37,13 @@
       "W05",
       "W06",
       "W08",
-      "W09",
       "W12",
       "W15"
     ],
     "compute_trigger_weeks": [
       "W03",
       "W07",
+      "W09",
       "W10",
       "W11",
       "W13",
@@ -52,9 +53,9 @@
   "execution_stack": {
     "primary": "GitHub Actions + GitHub Codespaces (4-Fork Team Protocol: each teammate uses their own personal Public Fork of ProfJJK-CoChem/CoChem-BASE)",
     "student_dft_default": "r2SCAN-D4 (grids.level=4 opt/freq, grids.level=5 12-shard GVPT2/DVPT2 at step_size=0.04; exact monoisotopic masses; ZPE/Delta_G Boltzmann weighting; multi-seed randomized CREST with reflection-safe Hungarian deduplication; zero CPU PyTorch/MLFF on Actions)",
-    "professor_escalation": "Seat PRs due Friday 11:59 PM CT; biweekly Seat-L sign-off & staging -> checked/ promotion Saturday 11:59 PM CT -> Sunday 6:00 AM CT sweep (W01-W15 Zero-PII Google Drive Submission) -> Automated Pre-Flight Validation (G0-G5) -> Professor GPU & Department Workstation Refinement (higher-level DFT, coupled-cluster benchmarks for hydrogen-bonded complexes and covalent Week-10 nucleophilic acyl substitution barriers, and Tennessee Tech University CP-FTMW microwave comparison) -> Zenodo DOI & Zotero Open-Data Archival",
+    "professor_escalation": "Seat PRs & staging due Friday 5:00 PM CT -> automated reminder Friday 8:00 PM CT -> biweekly Seat-L sign-off & staging -> checked/ promotion Saturday 11:59 PM CT -> Sunday 6:00 AM CT sweep (W01-W15 Zero-PII Google Drive Submission) -> Automated Pre-Flight Validation (G0-G5) -> Professor GPU & Department Workstation Refinement (higher-level DFT, coupled-cluster benchmarks for hydrogen-bonded complexes and covalent Week-10 nucleophilic acyl substitution barriers, and Tennessee Tech University CP-FTMW microwave comparison) -> Zenodo DOI & Zotero Open-Data Archival",
     "repository_setup": "Each teammate (Seats L, A, B, C) forks ProfJJK-CoChem/CoChem-BASE as a Public repository named CoChem-BASE in their personal GitHub account (M1 Rubric C4; 20 concurrent runners / 120 Codespace core-hours/month per account; 4x20 = 80 runners / 480 core-hours/month teamwide, zero collaborator invites or PATs), enables Actions on their fork, runs workflows 04-07 on their own fork, commits permanent outputs into results/seat_{L,A,B,C}/ (artifacts expire after 90 days), and opens a cross-fork PR (compare across forks -> base <SeatL-handle>/CoChem-BASE main) merged strictly with Create a merge commit (never Squash or Rebase)",
-    "submission_surface": "Canvas (Milestone M1-M4 PDFs + clickable GitHub Actions Run URL + AI_Usage_Log.md + FactLedger SHA-256) + Seat-L Linked Zero-PII Google Drive Folder (Seat PRs due Friday 11:59 PM CT; biweekly Seat-L sign-off & staging -> checked/ promotion Saturday 11:59 PM CT -> Sunday 6:00 AM CT sweep; TEAM_0X_W<NN>_<sha8>.zip signed via scripts/lead_preflight_signoff.py --team-forks; automated G0-G5 Coaching Feedback Card returned)",
+    "submission_surface": "Canvas (Milestone M1-M4 PDFs + clickable GitHub Actions Run URL + AI_Usage_Log.md + FactLedger SHA-256) + Seat-L Linked Zero-PII Google Drive Folder (Seat PRs & staging due Friday 5:00 PM CT -> automated reminder Friday 8:00 PM CT -> biweekly Seat-L sign-off & staging -> checked/ promotion Saturday 11:59 PM CT -> Sunday 6:00 AM CT sweep; TEAM_0X_W<NN>_<sha8>.zip signed via scripts/lead_preflight_signoff.py --team-forks; automated G0-G5 Coaching Feedback Card returned)",
     "auditing_model": "CoChem-ORACLE (zero-LLM Student Data Auditing Model)",
     "wet_lab_conventions": {
       "instrument": "Nicolet iS50 diamond ATR-FTIR",
@@ -169,7 +170,7 @@
       ],
       "deliverables": [
         "results/seat_<X>/fermi_dyad.json and .md (scripts/fermi_deperturb.py with optional --i-minus-plus and --isotopologue-nu in Codespace)",
-        "04_crest_nci_dimer_bsse.yml (decoupled opt_basis=def2-TZVP + bsse_basis=def2-TZVPD, wB97M-V 5-leg gas-only ghost-atom CP BSSE + monomer deformation E_def, parallel K=3 matrix ~85 min wall, partner_id for both H2O and CO2) & scripts/vdw_titration_diff.py",
+        "04_crest_nci_dimer_bsse.yml (decoupled opt_basis=def2-TZVP + bsse_basis=def2-TZVPD, wB97M-V 5-leg gas-only ghost-atom CP BSSE + monomer deformation E_def, parallel K=3 matrix ~85 min wall, partner_id supporting H2O, CO2, D2O, EC_EMC_heterodimer, and EC_homodimer, with explicit masses_json for deuterated runs) & scripts/vdw_titration_diff.py",
         "12-shard GVPT2/DVPT2 anharmonic IR and rotational constants (file 05_gvpt2_6shard_anharmonic.yml; runs 12 parallel shards; r2SCAN-D4 default, def2-TZVP, step_size=0.04 dropdown 0.025..0.05, grids.level=5, no STO-3G, ~105 min wall, LAM < 120 cm^-1 diagnostic, Delta B_vib + all 5 Watson A-reduction quartics DJ, DJK, DK, dJ, dK)",
         "06_aimnet2_neb_pyscf_rxn_profile.yml (R.xyz + Int_tet.xyz + P.xyz + optional TS1.xyz/TS2.xyz, stage=mlff ~4 min check gating 5-job parallel DF-wB97M-V/def2-TZVPP(D)+PCM ~35 min wall, 1 atm -> 1 M standard state, canonical 1a tiered G3 saddle rule requiring N_imag = 1 for ALL TS tiers)",
         "Initial 8-18 GHz Spectral Prediction via 07_spcat_8_18ghz_prediction.yml (<1 min) scheduled in W10/W11 (B4/B5) before M3 (Thu Mar 25), with W12 optional re-run for M4/beamtime",
@@ -276,8 +277,8 @@
       ],
       "key_commands": [
         "python scripts/fermi_deperturb.py --nu-plus 1803.0 --nu-minus 1774.0 --i-minus-plus 0.65 1.00 --isotopologue-nu 1792.0 --label Team_CO_dyad --output-json results/seat_<X>/fermi_dyad.json --output-md results/seat_<X>/fermi_dyad.md",
-        "Actions -> 04_crest_nci_dimer_bsse.yml (xyz=ec_h2o_dimer.xyz, opt_method=r2SCAN-D4, opt_basis=def2-TZVP, method=wB97M-V, bsse_basis=def2-TZVPD, partner_id=auto, max_refine_conformers=3)",
-        "Actions -> 05_gvpt2_6shard_anharmonic.yml (runs 12 parallel shards; method=r2SCAN-D4, basis=def2-TZVP, step_size=0.04, pre_optimize=true)",
+        "Actions -> 04_crest_nci_dimer_bsse.yml (xyz=ec_h2o_dimer.xyz, opt_method=r2SCAN-D4, opt_basis=def2-TZVP, method=wB97M-V, bsse_basis=def2-TZVPD, partner_id=auto [H2O|CO2|D2O|EC_EMC_heterodimer|EC_homodimer], masses_json=<optional_isotopes.json>, max_refine_conformers=3)",
+        "Actions -> 05_gvpt2_6shard_anharmonic.yml (runs 12 parallel shards; method=r2SCAN-D4, basis=def2-TZVP, step_size=0.04, pre_optimize=true, masses_json=<optional_isotopes.json>)",
         "Actions -> 06_aimnet2_neb_pyscf_rxn_profile.yml (input_dir=<rxn_folder>, charge=0, dft_basis=def2-TZVPP, stage=mlff -> stage=all)",
         "Actions -> 07_spcat_8_18ghz_prediction.yml (W10/W11 B4/B5 before M3 Thu Mar 25; reduction=A, gvpt2_json=<path>, pyscf_json=<path>, constant_type=B0, t_rot_k=2.0)"
       ],
