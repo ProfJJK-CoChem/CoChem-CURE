@@ -56,8 +56,8 @@ Every 4-person lab team uses the **4-Fork Team Integration Protocol**:
 1. Sign in to your personal [GitHub](https://github.com/) account.
 2. Open [`ProfJJK-CoChem/CoChem-BASE`](https://github.com/ProfJJK-CoChem/CoChem-BASE).
 3. Click **Fork** near the top right.
-4. Keep **Owner** set to your personal username, keep **Repository name** as **`CoChem-BASE`**, and keep visibility **Public**. Click **Create fork**.
-   - *(Reassurance: GitHub displays a **`Public template`** badge next to your forked repository name and may show a commit-ahead banner relative to upstream—both are completely normal for a valid public fork of `CoChem-BASE`.)*
+4. For **Owner** use your personal username. **Repository name** should stay as **`CoChem-BASE`**. Visibility should be **Public**. Click **Create fork**.
+   - *NOTE: GitHub shows a "Public template" badge next to your fork name and possibly a commit-ahead banner (relative to upstream), both of which are absolutely normal for a valid, public fork of CoChem-BASE.*
 5. **MANDATORY BEFORE WEEK 1 SMOKE TEST (Every Seat `L, A, B, C`):** On your personal fork, open the **Actions** tab → click **`"I understand my workflows, go ahead and enable them"`** (GitHub disables forked workflows until you click this button once).
 6. **Bind Your Fork via the CU Chemistry Course & Feedback Portal:** Open the [CU Chemistry Course & Feedback Portal](https://script.google.com/a/macros/cumberland.edu/s/AKfycbxueV0iKb5PWU3sLlHa7lhBvlJSHMKgREvbdWx1JpUfrICXqXYdDjsJerCr0mm57jNI-A/exec) (`CompChem / CURE Research` → Tab 1), copy your zero-PII `cochem://bind/v1/...` URI, and bind it inside your Codespace with `python scripts/cochem_portal_link.py bind "cochem://bind/v1/..."` (verify via `python scripts/cochem_portal_link.py verify`; zero GitHub Secrets).
 
@@ -107,7 +107,7 @@ All GitHub Actions course workflows read your starting structures from **`exampl
 
 ### Zero-Install 3D Geometry Builder (Run in Codespace Terminal)
 
-Use `scripts/build_student_xyz.py` inside your Codespace to generate clash-free 3D `.xyz` starting structures and verify Week-10 NAS atom ordering before spending runner minutes:
+To avoid running the runner for minutes on data, run scripts/build_student_xyz.py from Codespace to generate non-conflicting 3D xyz files for the Week-10 data which ensures correct NAS atom ordering BEFORE you run the data:
 
 ```bash
 # 1. Build a 3D monomer .xyz from your TargetCard canonical_smiles (RDKit ETKDGv3 + MMFF94s):
@@ -180,17 +180,17 @@ All course workflows are strictly manual **`workflow_dispatch`** (zero automatic
   3. **Supply explicit `TS1.xyz` / `TS2.xyz` guesses:** If CI-NEB drifts into an unphysical dissociation or soft dihedral twist, place chemically reasonable initial `TS1.xyz` and/or `TS2.xyz` geometries (same atom order!) inside your reaction folder and re-run `stage=mlff`.
   4. **Check formal charge $Q$:** Neutral acid-shuttle esterification teams (`TEAM_01..03`) use `charge: '0'`; anionic NAS teams use `charge: '-1'` (`--auto-diffuse-anions` automatically applies `def2-TZVPPD`). Once `stage=mlff` passes `G3`, switch to `stage=all` for the 5-job parallel DFT run (`~35 min` wall).
 
-*(Note on GVPT2 LAM `< 120 cm^-1` diagnostic: If `gvpt2_shard_manifest.json` lists low-frequency large-amplitude modes in `lam_modes_below_120cm1`, compare `B_0_mhz` against `B_0_excluding_lam_mhz` in your M3/M4 discussion to quantify whether a floppy methyl/ring torsion biases $\Delta B_{\text{vib}}$.)*
+*(Note about the GVPT2 LAM "< 120 cm^-1" diagnostic: If in the gvpt2_shard_manifest.json file, lam_modes_below_120cm1 is populated by low frequency large amplitude modes, the B_0_mhz vs B_0_excluding_lam_mhz from your M3/M4 discussion should be consulted to evaluate the size of the floppy methyl/ring torsion effect on DeltaBvib).*
 
 ---
 
 ## Codespace Terminal CLI Cheat-Sheet (All Analysis Scripts)
 
-Run these commands directly inside your **GitHub Codespace terminal** (`python` already points to `/home/vscode/CoChem_Artifacts/ui-env/bin/python`). Save your outputs inside your seat's folder (`results/seat_<X>/`) so cross-fork PRs merge cleanly.
+Save your outputs in the `results/seat_<X>/` folder. This is where outputs from cross-fork PRs should be merged cleanly. Run the following commands directly in your GitHub Codespace terminal: python already points to `/home/vscode/CoChem_Artifacts/ui-env/bin/python`.
 
 ### 1. M2 — Kramers–Kronig ATR-FTIR Correction (`scripts/kk_atr_correct.py`)
 
-Corrects optical red-shifts in single-bounce diamond ATR-FTIR spectra (`0.5 cm^-1` resolution, `n_1 = 2.417`, `45.0 deg`). Pass **`--input-mode auto`** (auto-detects absorbance vs. reflectance from your CSV header/range) and substitute **your assigned ester's refractive index `--n-inf`** (typical ester/carbonate lookup: formic acid `1.3714`, methyl/ethyl/allyl/propargyl formates `1.39`–`1.42`, ethylene carbonate `1.416`, default `1.40`):
+Use this to correct optical red-shifts that arise in single-bounce diamond ATR-FTIR spectra [0.5 cm^-1 resolution, n_1 = 2.417, 45.0 deg]. You must pass **`--input-mode auto`** so the script can auto-detect absorbance vs. reflectance from your CSV header/range. You also need to substitute **your assigned ester's refractive index `--n-inf`**. Use the following typical ester/carbonate lookup values: formic acid `1.3714`, methyl/ethyl/allyl/propargyl formates `1.39`–`1.42`, ethylene carbonate `1.416`, or the default `1.40`.
 
 ```bash
 python scripts/kk_atr_correct.py \
@@ -203,7 +203,7 @@ python scripts/kk_atr_correct.py \
   --output-json results/seat_A/target_kk.json
 ```
 
-*(Backward-compatible shorthand aliases `--csv`, `--angle`, `--crystal diamond` (`diamond`/`znse`/`ge`), and `--out` are also accepted and produce identical pure-LF output.)*
+(Synonymous short-forms for the reverse-compatible options `--csv`, `--angle`, `--crystal diamond` (short for `diamond`/`znse`/`ge`), and `--out` are also supported, and result in the same exact pure-LF output.)
 
 ### 2. M3 — 2×2 Martin Fermi Resonance Deperturbation (`scripts/fermi_deperturb.py`)
 
@@ -267,7 +267,7 @@ python scripts/gvpt2_shard_runner.py aggregate \
 
 Computes 3D (**`--mode nonplanar`**, primary default for non-planar skew/chiral carbonyls—only use `--mode planar` for strictly planar $C_s$ skeletons, since `--mode planar` forces $c = 0.0$) rigid-rotor substitution coordinates $|a|, |b|, |c|$ from parent vs. **singly-substituted** isotopologue rotational constants ($A, B, C$ in MHz) using exact monoisotopic masses.
 - **Single-Substitution Physics Guard (`d4-EC` Note):** **`d4-EC`** (4-atom deuterium substitution, $\Delta m \approx 4.025\text{ u}$) is a **Fermi-collapse and $r_0 / r_m$ mass-shift benchmark**—it is **NOT** a single-atom substitution! **Kraitchman $|r_s|$ requires singly substituted `DCOOR` (Teams 01–03) or natural-abundance $^{13}\text{C}$ / $^{18}\text{O}$ isotopologues** (and `scripts/kraitchman_rs.py` fails closed on multi-atom substitution).
-- Costain imaginary coordinates ($r_s^2 < 0$) are flagged honestly (`imaginary: true`, `abs_rs_angstrom: null`). *(Note: `05_gvpt2_6shard_anharmonic.yml`—which runs 12 parallel shards—emits parent $B_0$ only; obtain your isotopologue $B_0'$ from a separate run or experimental microwave constants.)* You can also invoke `scripts/spcat_runner.py` directly inside your Codespace terminal (with `--gvpt2-json` + `--pyscf-json` auto-import and `--reduction A` passing all 5 Watson A-reduction quartics `DJ, DJK, DK, dJ, dK`) for local **8–18 GHz Spectral Prediction** (initial run scheduled in **W10/W11 (`B4/B5`)** before M3 `Thu Mar 25`, optional W12 re-run):
+- Costain imaginary coordinates ($r_s^2 < 0$) are duly identified (`abs_rs_angstrom: null`, `imaginary: true`). *(Note: 12 parallel shards will output the parent $B_0$ only, from `05_gvpt2_6shard_anharmonic.yml`; supply the isotopologue $B_0'$ either from a separate calculation, or from experimental microwave constants.) Alternatively, you can run `scripts/spcat_runner.py` in your own Codespace terminal (with auto-import of `--gvpt2-json`, `--pyscf-json`, and pass all 5 Watson A-reduction quartics `DJ, DJK, DK, dJ, dK` via `--reduction A`) for **8–18 GHz Spectral Prediction** locally (**W10/W11 (`B4/B5`) initial run** ahead of M3 `Thu Mar 25`, optional re-run in W12):
 
 ```bash
 # Primary example — 3D nonplanar substitution coordinates from JSON files:
@@ -295,7 +295,7 @@ python scripts/kraitchman_rs.py \
 
 ### 6. M4 — Cryptographic L1–L3 Provenance Ledger (`scripts/fact_ledger.py`) & Handoff Verification (`student/handoff.py`)
 
-Hashes every primary (`L1`) and derived (`L2`) artifact (using clean relative POSIX paths) into a tamper-evident `FactLedger.json` and `FactLedger.md`, then verifies all digests fail-closed before uploading to Canvas:
+Generates a tamper-proof `FactLedger.json` + `FactLedger.md` (indexed by clean relative POSIX file path) hash of every direct (`L1`) and derived (`L2`) "artifact" then runs fail-closed "all tests" before uploading to Canvas:
 
 ```bash
 # Build FactLedger.json and FactLedger.md:
