@@ -19,6 +19,8 @@
   "course_governance": {
     "orca_version": "7.0.0",
     "orca_lda_default": "PZ81",
+    "hybrid_portal_url": "https://script.google.com/a/macros/cumberland.edu/s/AKfycbxueV0iKb5PWU3sLlHa7lhBvlJSHMKgREvbdWx1JpUfrICXqXYdDjsJerCr0mm57jNI-A/exec",
+    "hybrid_portal_bind_url": "https://script.google.com/a/macros/cumberland.edu/s/AKfycbxueV0iKb5PWU3sLlHa7lhBvlJSHMKgREvbdWx1JpUfrICXqXYdDjsJerCr0mm57jNI-A/exec?view=learner&wizard=bind&term=2027SP&course=CHEM490CDR",
     "compute_dispatch_policy": "Klaassen Lab computational queue (PI pre-flight approval required)",
     "privacy_policy": "Zero PII in repositories or staged bundles; numerical grades kept strictly in Canvas LMS",
     "grade_at_a_glance_weights": {
@@ -30,36 +32,36 @@
   "solo_slots": {
     "S01": {
       "slot_id": "S01",
-      "legacy_lane_alias": "S01_LaneA",
       "seat_mode": "SOLO",
       "target_id": "h2-ocs",
       "display_name": "H2···OCS",
       "hill_formula": "CH2OS",
+      "reduced_mass_amu": 1.950102,
       "private_repo_name": "CoChem-H2-OCS",
       "pes_dimension": "4D rigid Jacobi",
-      "target_card": "targets/S01_H2_OCS_TargetCard.json"
+      "target_card": "00_guidance_and_dossier/TargetCard.json"
     },
     "S02": {
       "slot_id": "S02",
-      "legacy_lane_alias": "S02_LaneB",
       "seat_mode": "SOLO",
       "target_id": "hcooh-ocs",
       "display_name": "HCOOH···OCS",
       "hill_formula": "C2H2O3S",
+      "reduced_mass_amu": 26.033,
       "private_repo_name": "CoChem-HCOOH-OCS",
       "pes_dimension": "5D rigid / 6D OH-torsion",
-      "target_card": "targets/S02_HCOOH_OCS_TargetCard.json"
+      "target_card": "00_guidance_and_dossier/TargetCard.json"
     }
   },
   "summary": "Weeks W1-W16 solo directed research pathway where solo researchers in slots S01 (H2···OCS, CH2OS, private repo CoChem-H2-OCS) and S02 (HCOOH···OCS, C2H2O3S, private repo CoChem-HCOOH-OCS) bind their Private Template repository via zero-secret cochem://bind/v1/ URIs and execute 6D VdW PES workflows via the Klaassen Lab computational queue (PI pre-flight approval required) with ORCA 7.0.0 (PZ81), PySCF 2.14.0 (r2SCAN-D4 default DFT), GFN2-xTB, CREST 3.0.2, MLFF active learning, adiabatic 1D-3D DVR (scripts/dvr_6d_bridge.py), Pickett SPFIT/SPCAT, TOPOS, TORQ, BENCH, GEOM, SPYFY/SURF, and SCRIBE. Every calculation — both finished AND failed — passes through scripts/cochem_run_hook.py and scripts/cochem_drive_upload.py for deterministic CoChem-ORACLE validation, FAILURE_DIAGNOSIS.json stall-triage generation, offline retry spooling, and append-only Drive staging + CU Chemistry Course & Research Portal relay. Biweekly research checkpoints (B1..B6, W15, W16) feed local Canvas LMS Grade-at-a-Glance (60/30/10) evaluation.",
   "execution_stack": {
-    "primary": "Cumberland Chemistry Department Linux workstation & Bounded Cloud Workbench (Private Template CoChem-[target], zero GitHub Secrets, zero GitHub Actions CI compute triggers)",
+    "primary": "Private GitHub Codespaces (standard student browser IDE) + Cumberland Chemistry Department Linux workstation & managed GPU compute (Private Template CoChem-[target], zero GitHub Secrets, zero GitHub Actions CI compute triggers)",
     "student_dft_default": "r2SCAN-D4 (grids.level=4 opt/freq, grids.level=5 tight anharmonic differentiation; exact monoisotopic masses)",
-    "repository_setup": "Create a Private repository named CoChem-H2-OCS (S01) or CoChem-HCOOH-OCS (S02) from ProfJJK-CoChem/CoChem-BASE and bind with scripts/cochem_portal_link.py bind (zero GitHub Secrets, zero CoChem-Project-Access GitHub Issues)",
-    "submission_surface": "Canvas (reports/manuscripts) + CU Chemistry Course & Research Portal + Automatic Finished & Failed Drive Auto-Upload Hook (scripts/cochem_run_hook.py -> staging/<SLOT>/runs/ + LATEST_STAGED.json + <=16 MiB relay with .cochem/upload_queue/ offline retry spool)",
-    "auditing_model": "CoChem-ORACLE v1.0 (zero-LLM Student Data Auditing Model + vdw_p600 ORCA 7.0.0 preflight & failure diagnosis)",
+    "repository_setup": "Create a Private repository named CoChem-H2-OCS (S01) or CoChem-HCOOH-OCS (S02) from ProfJJK-CoChem/CoChem-BASE, open a private GitHub Codespace, and bind with scripts/cochem_portal_link.py bind (zero GitHub Secrets, zero CoChem-Project-Access GitHub Issues)",
+    "submission_surface": "Canvas (reports/manuscripts) + CU Chemistry Course & Research Portal + Automatic Finished & Failed Drive Auto-Upload Hook (scripts/cochem_run_hook.py -> staging/<SLOT_DIR>/runs/ + LATEST_STAGED.json + <=16 MiB relay with .cochem/upload_queue/ offline retry spool)",
+    "auditing_model": "CoChem-ORACLE v1.0 (deterministic CoChem-ORACLE validation for ORCA 7.0.0 preflight & failure diagnosis)",
     "biweekly_checks": "Biweekly progress & stall-alert audit (B1..B6, W15 Closure, W16 Lock)",
-    "grading_surface": "Canvas LMS + local Grade-at-a-Glance (60% biweekly research checkpoints B1-B6 / 30% publication-ready manuscript & FAIR Zenodo SI / 10% standalone external conference abstract & dissemination milestone; all learner coursework closes permanently Thursday, April 29, 2027, 11:59 PM CT; Monday, May 3, 2027 Final Grades Due is strictly the professor's grading deadline, NOT a student submission deadline; zero numerical grades stored in shared cloud Docs)",
+    "grading_surface": "Canvas LMS + local Grade-at-a-Glance (60% biweekly research checkpoints B1-B6 / 30% publication-ready manuscript & FAIR Zenodo SI / 10% standalone external conference abstract & poster dissemination milestone staged Apr 23 for summer/fall venues; Final Lock due Thu Apr 29, 2027, 5:00 PM CT with 7-hour technical grace window until permanent coursework cutoff Thursday, April 29, 2027, 11:59 PM CT; Monday, May 3, 2027 Final Grades Due is strictly the professor's grading deadline, NOT a student submission deadline; zero numerical grades stored in shared cloud Docs)",
     "department_workstation_handoff_notes": {
       "owner": "Cumberland Chemistry Department Linux workstation & Klaassen Lab computational queue (PI pre-flight approval required)",
       "orca_version": "7.0.0",
@@ -67,24 +69,24 @@
       "double_hybrid_keyword": "revDSD-PBEP86-D4/2021",
       "deck1_vdw_opt": "! revDSD-PBEP86-D4/2021 def2-TZVPPD def2-TZVPPD/C def2/J RIJCOSX VeryTightOpt VeryTightSCF DefGrid3 (or jun-cc-pV(T+d)Z aug-cc-pVTZ/C def2/J) + mandatory NumFreq N_imag == 0 verification",
       "mp2_analytic_hessian_caveat": "ORCA 7.0.0 (like 6.x) lacks analytic MP2 Hessians for double hybrids, so native ! VPT2 cannot run directly on revDSD-PBEP86-D4/2021.",
-      "route_a_composite_hybrid_dft": "revDSD-PBEP86-D4/2021 B_e + two-step B3LYP-D4 (`! B3LYP D4 def2-TZVPPD RIJCOSX def2/J VeryTightOpt VeryTightSCF DefGrid3` then standalone `! B3LYP D4 def2-TZVPPD RIJCOSX def2/J VeryTightSCF DefGrid3 VPT2`) Delta B_vib after verifying Deck 1 and Deck 2a converge to the same minimum; mandatory LAM guard (< 100-120 cm^-1) restricts rectilinear VPT2 to semi-rigid modes/species only",
+      "route_a_composite_hybrid_dft": "revDSD-PBEP86-D4/2021 B_e + two-step B3LYP-D4 (`! B3LYP D4 def2-TZVPPD RIJCOSX def2/J VeryTightOpt VeryTightSCF DefGrid3` then standalone `! B3LYP D4 def2-TZVPPD RIJCOSX def2/J VeryTightSCF DefGrid3 VPT2`) Delta B_vib after verifying Deck 1 and Deck 2a converge to the same minimum; mandatory LAM guard (< 50 cm^-1 active VdW soft-mode DVR flag; < 100-120 cm^-1 general rectilinear VPT2 regime) restricts rectilinear VPT2 to semi-rigid modes/species only",
       "route_b_external_displaced_numfreq": "External displaced-NumFreq VPT2 or adiabatic 1D-3D DVR (scripts/dvr_6d_bridge.py) around revDSD-PBEP86-D4/2021 minimum for floppy VdW intermolecular LAMs",
       "exit_408_guardrail": "EXIT 408: DLPNO-CCSD(T) is strictly banned on noncovalent VdW dimers (canonical coupled-cluster requirement: DLPNO local approximations excluded on weak VdW dimers; canonical CCSD(T)-F12/RI or revDSD-PBEP86-D4/2021 only).",
       "exit_409_guardrail": "EXIT 409: r2SCAN-3c and wB97X-V are banned in ORCA GPU mode (route to CPU or GPU4PySCF).",
-      "pyscf_ccsd_caveat": "PySCF CCSD/cc-pVDZ uses frozen-core default and canonical CCSD (without perturbative triples) systematically underestimates bond lengths / overestimates B_e relative to canonical CCSD(T).",
+      "pyscf_ccsd_caveat": "PySCF cc.CCSD(mf, frozen=None) correlates all electrons by default (unlike ORCA, which uses a frozen-core default); pass frozen=<n_core> explicitly when comparing against ORCA frozen-core results. Canonical CCSD (without perturbative triples) systematically underestimates bond lengths / overestimates B_e relative to canonical CCSD(T).",
       "cbs_extrapolation_guard": "cochem-bench parses professor-returned canonical ORCA outputs and flags (2,3) DZ/TZ CBS extrapolations as non-benchmark."
     }
   },
   "deprecated_surfaces": [
     "classroom50",
     "CoChem-Project-Access GitHub Issue dispatch",
-    "GitHub Codespaces / GitHub Actions CI compute triggers",
+    "GitHub Actions CI compute triggers",
     "ORCA 6.1.1 (retired in favor of ORCA 7.0.0 PZ81)",
     "DLPNO-CCSD(T) on VdW dimers (EXIT 408 — canonical coupled-cluster requirement)"
   ],
   "engines": [
     "ORCA 7.0.0 CUDA 13 (PZ81 default; revDSD-PBEP86-D4/2021 def2-TZVPPD VeryTightOpt VeryTightSCF DefGrid3 + NumFreq + canonical CCSD(T)-F12/RI via Klaassen Lab computational queue with PI pre-flight approval)",
-    "PySCF 2.14.0 / GPU4PySCF (student default r2SCAN-D4; optional B3LYP-D3BJ, wB97M-V/wB97X-V, frozen-core CCSD screening)",
+    "PySCF 2.14.0 / GPU4PySCF (student default r2SCAN-D4; optional B3LYP-D3BJ, wB97M-V/wB97X-V, CCSD screening with explicit frozen=<n_core> when matching ORCA frozen-core)",
     "GFN2-xTB",
     "CREST 3.0.2 (--legacy --xnam \"$(which xtb)\" --nocross)",
     "Pickett SPFIT/SPCAT (with scripts/run_spcat_spfit_with_hook.py receipt emission)",
@@ -95,12 +97,13 @@
     "CoChem-GEOM",
     "CoChem-SPYFY / GruLab SURF",
     "CoChem-SCRIBE",
-    "CoChem-ORACLE (zero-LLM v1.0 + vdw_p600)"
+    "CoChem-ORACLE (deterministic CoChem-ORACLE validation v1.0)"
   ],
   "tools_and_scripts": [
     "scripts/cochem_portal_link.py",
     "scripts/cochem_run_hook.py",
     "scripts/cochem_drive_upload.py",
+    "scripts/g0_g5_490cdr_validator.py",
     "scripts/dvr_6d_bridge.py",
     "scripts/run_spcat_spfit_with_hook.py",
     "topos",
@@ -114,8 +117,7 @@
     "scripts/fact_ledger.py",
     "student/handoff.py",
     "cochem_workstation_job_runner",
-    "targets/S01_H2_OCS_TargetCard.json",
-    "targets/S02_HCOOH_OCS_TargetCard.json"
+    "00_guidance_and_dossier/TargetCard.json"
   ],
   "handoff_contract": {
     "schema": "cochem.student-handoff/2",
@@ -127,7 +129,8 @@
     "dispatch_surface": "Klaassen Lab computational queue (PI pre-flight approval required)",
     "allowed_target_continuations": [
       "workstation",
-      "instructor_gpu"
+      "instructor_gpu",
+      "colab_gpu"
     ],
     "default_target_continuation": "workstation",
     "pi_preflight_approval_required": true,
@@ -149,12 +152,13 @@
       ],
       "deliverables": [
         "Private repo CoChem-H2-OCS (S01) or CoChem-HCOOH-OCS (S02) bound via scripts/cochem_portal_link.py bind (SOLO seat, zero GitHub Secrets)",
-        "TargetCard verification (targets/S01_H2_OCS_TargetCard.json or targets/S02_HCOOH_OCS_TargetCard.json), peer-reviewed literature matrix, and monomer r2SCAN-D4 checks",
-        "First finished + failed smoke receipts staged via scripts/cochem_run_hook.py and verified by CoChem-ORACLE vdw_p600"
+        "TargetCard verification (00_guidance_and_dossier/TargetCard.json), peer-reviewed literature matrix, and monomer r2SCAN-D4 checks (N_imag == 0)",
+        "First finished + failed smoke receipts staged via scripts/cochem_run_hook.py and verified by deterministic CoChem-ORACLE validation"
       ],
       "verification_checks": [
-        "cochem_portal_link.py verify passes with repo_visibility='private' and zero PII/Drive URLs in cochem://bind/v1/ URI",
-        "cochem_run_hook.py emits schema-valid cochem.run-receipt/1 and stages to staging/<SLOT>/runs/ + LATEST_STAGED.json"
+        "cochem_portal_link.py status/verify pass with repo_visibility='private' and zero PII/Drive URLs in cochem://bind/v1/ URI",
+        "cochem_run_hook.py emits schema-valid cochem.run-receipt/1 and stages to staging/<SLOT_DIR>/runs/ + LATEST_STAGED.json",
+        "g0_g5_490cdr_validator.py --staging-slot-dir staging/<SLOT_DIR> --target-card 00_guidance_and_dossier/TargetCard.json --week-id B1 passes"
       ]
     },
     {
@@ -184,12 +188,12 @@
         "B5_SAPT_SPFIT"
       ],
       "deliverables": [
-        "B4 (Wks 9-10): Adiabatic/sliced 1D-3D DVR (scripts/dvr_6d_bridge.py, --mass-amu 1.950102 for H2···OCS), CoChem-GEOM weighted r_0 fit, scripts/kraitchman_rs.py --course-id CHEM490, and 8-18 GHz T_rot=2.0 K Pickett SPCAT prediction (--a-mhz 22550.01 --b-mhz 6038.21 --c-mhz 4762.86 --mu-a 0.719) + CoChem-SPYFY / GruLab SURF",
-        "B5 (Wks 11-12): SAPT / QTAIM / NBO7 intermolecular bonding analysis, Pickett SPFIT refinement, and Methods-Results draft"
+        "B4 (Wks 9-10): Adiabatic/sliced 1D-3D DVR (scripts/dvr_6d_bridge.py, --mass-amu 1.950102 for H2···OCS, --mass-amu 26.033 for HCOOH···OCS), CoChem-GEOM weighted r_0 fit, scripts/kraitchman_rs.py --course-id CHEM490, and 8-18 GHz T_rot=2.0 K Pickett SPCAT prediction (S01 CP5 seed job_h2ocss3cp5v601: --a-mhz 22550.01 --b-mhz 6038.21 --c-mhz 4762.86 --mu-a 0.719) + CoChem-SPYFY / GruLab SURF",
+        "B5 (Wks 11-12): SAPT2+(3)dMP2/aug-cc-pVTZ (Psi4) / QTAIM+IGMH (Multiwfn) / NBO7 (workstation) intermolecular bonding analysis, Pickett SPFIT refinement, and Methods-Results draft"
       ],
       "verification_checks": [
-        "Distinguishes equilibrium B_e from ground-state B_0 = B_e + Delta B_vib (with mandatory LAM guard < 100-120 cm^-1 for rectilinear VPT2 and DVR for floppy VdW modes)",
-        "Documents PySCF CCSD/cc-pVDZ frozen-core default and canonical CCSD vs CCSD(T) structural bias",
+        "Distinguishes equilibrium B_e from ground-state B_0 = B_e + Delta B_vib (with mandatory LAM guard < 50 cm^-1 active DVR flag / < 100-120 cm^-1 general rectilinear VPT2 regime)",
+        "Documents PySCF cc.CCSD(mf, frozen=None) all-electron default vs ORCA frozen-core default (explicit frozen=<n_core>) and canonical CCSD vs CCSD(T) structural bias",
         "Costain imaginary Kraitchman coordinates (r_s^2 < 0) reported honestly as null / IMAGINARY"
       ]
     },
@@ -202,9 +206,9 @@
         "W15_W16_CAPSTONE"
       ],
       "deliverables": [
-        "B6 (Wks 13-14): Full Manuscript Draft, CoChem-SCRIBE 300-DPI figures, SHA-256 verified FactLedger.json / FactLedger.md, and private Week-14 ICMJE Signoff Form",
-        "W15 Closure (Fri Apr 23): FAIR SI pre-flight & standalone External Conference Milestone (10%)",
-        "W16 Final Lock (Thu Apr 29, 5:00 PM CT): Publication-Ready Manuscript & FAIR Zenodo SI Lock (30%; all learner coursework closes permanently Thursday, April 29, 2027, 11:59 PM CT; Monday, May 3, 2027 Final Grades Due is strictly the professor's grading deadline, NOT a student submission deadline)"
+        "B6 (Wks 13-14): Full Manuscript Draft, CoChem-SCRIBE 300-DPI figures, and SHA-256 verified FactLedger.json / FactLedger.md (Week-14 ICMJE Signoff Form is strictly voluntary, 0% grade impact)",
+        "W15 Closure (Fri Apr 23, 2027, 11:59 PM CT): FAIR SI pre-flight & standalone External Conference Abstract & Poster Milestone (10%, summer/fall venues accepted)",
+        "W16 Final Lock (Thu Apr 29, 2027, 5:00 PM CT + 7-hour technical grace window): Publication-Ready Manuscript & FAIR Zenodo SI Lock (30%; all learner coursework closes permanently Thursday, April 29, 2027, 11:59 PM CT; Monday, May 3, 2027 Final Grades Due is strictly the professor's grading deadline, NOT a student submission deadline)"
       ],
       "verification_checks": [
         "python scripts/fact_ledger.py --verify results/FactLedger.json prints verified: true",
@@ -226,9 +230,11 @@
         "GFN2-xTB"
       ],
       "key_commands": [
-        "python scripts/cochem_portal_link.py bind \"<cochem://bind/v1/2027SP/CHEM490CDR/S01/SOLO/...>\"",
+        "python scripts/cochem_portal_link.py bind \"<cochem://bind/v1/2027SP/CHEM490CDR/S01_H2_OCS/SOLO/PRJ-H2OCS/<HMAC8>>\"",
+        "python scripts/cochem_portal_link.py status --json",
         "python scripts/cochem_portal_link.py verify --json",
-        "python scripts/cochem_run_hook.py --slot-id S01 --target-id h2-ocs --run-id b1_smoke --engine xtb -- xtb --version"
+        "python scripts/cochem_run_hook.py --slot-id S01_H2_OCS --target-id h2-ocs --run-id b1_smoke --engine xtb --target-card 00_guidance_and_dossier/TargetCard.json -- xtb --version",
+        "python scripts/g0_g5_490cdr_validator.py --staging-slot-dir staging/S01_H2_OCS --target-card 00_guidance_and_dossier/TargetCard.json --week-id B1"
       ],
       "expected_outputs": [
         ".cochem/project_binding.json (private, zero PII)",
@@ -308,16 +314,17 @@
       "id": "B5_SAPT_SPFIT",
       "order": 5,
       "weeks": "Weeks 11-12 (B5)",
-      "title": "SAPT / QTAIM / NBO7 Bonding Analysis, SPFIT Refinement & Methods-Results Draft",
-      "objective": "Quantify intermolecular bonding components via SAPT, QTAIM/IGMH, and NBO7, refine isotopic rotational predictions with Pickett SPFIT, and draft the Methods and Results manuscript sections.",
+      "title": "SAPT2+(3)dMP2/aug-cc-pVTZ / QTAIM / NBO7 Bonding Analysis, SPFIT Refinement & Methods-Results Draft",
+      "objective": "Quantify intermolecular bonding components via Psi4 SAPT2+(3)dMP2/aug-cc-pVTZ, Multiwfn QTAIM/IGMH, and workstation NBO7, refine isotopic rotational predictions with Pickett SPFIT, and draft the Methods and Results manuscript sections.",
       "engines": [
-        "SAPT2+(3)dMP2",
+        "Psi4 (SAPT2+(3)dMP2/aug-cc-pVTZ)",
         "Multiwfn (QTAIM/IGMH)",
-        "NBO7",
+        "NBO7 (workstation)",
         "Pickett SPFIT/SPCAT"
       ],
       "key_commands": [
-        "python scripts/run_spcat_spfit_with_hook.py --tool spfit --work-dir results/pickett --target-id h2-ocs --run-id b5_spfit_001 --slot-id S01 --output-receipt results/pickett/run_receipt.json"
+        "python scripts/run_spcat_spfit_with_hook.py --tool spfit --work-dir results/pickett --target-id h2-ocs --run-id b5_spfit_001 --slot-id S01_H2_OCS --output-receipt results/pickett/run_receipt.json",
+        "python scripts/run_spcat_spfit_with_hook.py --tool spfit --work-dir results/pickett --target-id hcooh-ocs --run-id b5_spfit_001 --slot-id S02_HCOOH_OCS --output-receipt results/pickett/run_receipt.json"
       ],
       "expected_outputs": [
         "SAPT/QTAIM/NBO7 bonding summary tables",
@@ -328,8 +335,8 @@
       "id": "B6_SCRIBE_LEDGER",
       "order": 6,
       "weeks": "Weeks 13-14 (B6)",
-      "title": "Full Manuscript Draft, CoChem-SCRIBE Figures, FactLedger Audit & Week-14 ICMJE Signoff",
-      "objective": "Generate publication-grade 300-DPI VdW & CS-09 figures with CoChem-SCRIBE, verify FactLedger.json / FactLedger.md provenance, complete full manuscript draft, and submit voluntary Week-14 ICMJE Signoff Form.",
+      "title": "Full Manuscript Draft, CoChem-SCRIBE Figures & FactLedger Audit",
+      "objective": "Generate publication-grade 300-DPI VdW & CS-09 figures with CoChem-SCRIBE, verify FactLedger.json / FactLedger.md provenance, and complete full manuscript draft. (Week-14 ICMJE Signoff Form is strictly voluntary, 0% grade impact.)",
       "engines": [
         "CoChem-SCRIBE",
         "scripts/fact_ledger.py"
@@ -349,7 +356,7 @@
       "order": 7,
       "weeks": "Weeks 15-16 (W15 Closure Apr 23 & W16 Lock Apr 29)",
       "title": "External Conference Milestone (10%) & Publication-Ready Manuscript + FAIR Zenodo SI Lock (30%)",
-      "objective": "Complete FAIR SI verification and standalone External Conference Milestone (10%) by Fri Apr 23, and lock Publication-Ready Manuscript & FAIR Zenodo SI (30%) by Thu Apr 29, 5:00 PM CT. All learner coursework closes permanently Thursday, April 29, 2027, 11:59 PM CT; Monday, May 3, 2027 (Final Grades Due) is strictly the professor's grading deadline, NOT a student submission deadline.",
+      "objective": "Complete FAIR SI verification and standalone External Conference Abstract & Poster Milestone (10%) by Fri Apr 23 (summer/fall venues accepted), and lock Publication-Ready Manuscript & FAIR Zenodo SI (30%) by Thu Apr 29, 2027, 5:00 PM CT (with explicit 7-hour technical grace window until permanent cutoff). All learner coursework closes permanently Thursday, April 29, 2027, 11:59 PM CT; Monday, May 3, 2027 (Final Grades Due) is strictly the professor's grading deadline, NOT a student submission deadline.",
       "engines": [
         "CoChem-SCRIBE",
         "scripts/fact_ledger.py",

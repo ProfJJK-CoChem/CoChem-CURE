@@ -4,7 +4,8 @@
 **External Collaborator:** Tennessee Tech University (CP-FTMW Microwave Spectroscopy)  
 **ORCiD:** [https://orcid.org/0009-0007-1506-4401](https://orcid.org/0009-0007-1506-4401)  
 **Repository:** [https://github.com/ProfJJK-CoChem/CoChem-CURE](https://github.com/ProfJJK-CoChem/CoChem-CURE)  
-**Provider Schema:** `cochem.course-provider/1`
+**Provider Schema:** `cochem.course-provider/1`  
+**Version Alignment:** `cochem-cure 5.0.0` (aligned with CoChem Pipeline `6.0.0`)
 
 ---
 
