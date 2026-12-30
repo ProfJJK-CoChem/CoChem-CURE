@@ -20,7 +20,7 @@
     "primary": "Local WSL2 Ubuntu",
     "activation_command": "source ~/CoChem_Workstation_Direct/activate_cochem_wsl.sh",
     "submission_surface": "Canvas (Lab Report PDF + FactLedger SHA-256 + cochem.student-handoff/2 .zip + .zip.sha256)",
-    "auditing_model": "CoChem-ORACLE (zero-LLM Student Data Auditing Model)"
+    "auditing_model": "CoChem-ORACLE (deterministic Student Data Auditing Model)"
   },
   "deprecated_surfaces": [
     "classroom50",

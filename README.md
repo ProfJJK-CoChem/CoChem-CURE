@@ -4,7 +4,8 @@
 **External Collaborator:** Tennessee Tech University (CP-FTMW Microwave Spectroscopy)  
 **ORCiD:** [https://orcid.org/0009-0007-1506-4401](https://orcid.org/0009-0007-1506-4401)  
 **Repository:** [https://github.com/ProfJJK-CoChem/CoChem-CURE](https://github.com/ProfJJK-CoChem/CoChem-CURE)  
-**Provider Schema:** `cochem.course-provider/1`
+**Provider Schema:** `cochem.course-provider/1`  
+**Version Alignment:** `cochem-cure 5.0.0` (aligned with CoChem Pipeline `6.0.0`)
 
 ---
 
@@ -23,7 +24,7 @@ Under the `CoChem-BASE` ↔ `CoChem-CURE` split:
 | --- | --- | --- | --- |
 | `CHEM311` | CHEM 311 | Organic Chemistry I (`CoChem-QUEST`) | Modules `M0`–`M5` (GitHub Codespaces & Actions: RDKit ETKDGv3, GFN2-xTB 6.7.1, CREST 3.0.2 `--legacy`, PySCF `RHF/def2-SVP`, `IsotopologueSpectroscopyEngine`, `SPCAT`) |
 | `CHEM312` | CHEM 312 / 312L | Organic Chemistry II Lab CURE | Milestones `M1`–`M4` (4-Fork Public GitHub Actions & `2-core` Codespaces default: xTB, multi-seed CREST 3.0.2 `--legacy`, PySCF `r2SCAN-D4`/`wB97M-V`, `kk_atr_correct.py`, `fermi_deperturb.py`, `vdw_titration_diff.py`, 12-shard `gvpt2_shard_runner.py`, `cochem-kinetic`, `cochem-scribe`, `kraitchman_rs.py`, `spcat_runner.py`, `fact_ledger.py`, sealed `cochem.student-handoff/2` ZIP) |
-| `CHEM490` | CHEM 490 / 490CDR | Directed Research in Computational Chemistry | Weeks `W1`–`W16` (Private Template solo slots `S01`/`S02` on Cumberland Chemistry Department Linux workstation & bounded workbench — zero GitHub Secrets, zero GitHub Actions CI compute triggers: `ORCA 7.0.0` (`PZ81`), `PySCF 2.14.0` (`r2SCAN-D4`), `xTB`, `CREST 3.0.2`, `TOPOS`, `TORQ`, `BENCH`, `GEOM`, `dvr_6d_bridge.py`, Pickett `SPFIT`/`SPCAT`, `SPYFY`/`SURF`, `SCRIBE`, `FactLedger`, automatic finished/failed run-hook staging; canonical coupled-cluster requirement excluding DLPNO on weak VdW dimers) |
+| `CHEM490` | CHEM 490 / 490CDR | Directed Research in Computational Chemistry | Weeks `W1`–`W16` (Student-owned Private Template solo slots `<your-github-username>/CoChem-H2-OCS` (`S01`) & `<your-github-username>/CoChem-HCOOH-OCS` (`S02`), inviting `ProfJJK`, zero GitHub Secrets: personal GitHub Codespaces & Actions quota for open-source `PySCF`/`xTB`/`CREST`/`TOPOS`/`TORQ`/`GEOM`/`SCRIBE`/`SPCAT`/`SPFIT` + Cumberland Chemistry Department Linux workstation for `ORCA 7.0.0` (`PZ81`), canonical `CCSD(T)-F12/RI`, `VPT2`, and `NBO 7.0`; `dvr_6d_bridge.py`, Pickett `SPFIT`/`SPCAT`, `SPYFY`/`SURF`, `FactLedger`, automatic finished/failed run-hook staging; canonical coupled-cluster requirement excluding DLPNO on weak VdW dimers) |
 | `CHEM410` | CHEM 410 | Physical Chemistry I | Milestones `M1`–`M4` (GitHub Codespaces & Actions + `CoChem-LABS` thermodynamics/kinetics demonstrators) |
 | `CHEM411` | CHEM 411 | Physical Chemistry II | Milestones `M1`–`M4` (GitHub Codespaces & Actions + `CoChem-LABS` quantum/spectroscopy demonstrators) |
 
