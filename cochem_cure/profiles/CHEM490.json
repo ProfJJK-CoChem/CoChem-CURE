@@ -59,7 +59,7 @@
     "submission_surface": "Canvas (reports/manuscripts) + CU Chemistry Course & Research Portal + Automatic Finished & Failed Drive Auto-Upload Hook (scripts/cochem_run_hook.py -> staging/<SLOT>/runs/ + LATEST_STAGED.json + <=16 MiB relay with .cochem/upload_queue/ offline retry spool)",
     "auditing_model": "CoChem-ORACLE v1.0 (zero-LLM Student Data Auditing Model + vdw_p600 ORCA 7.0.0 preflight & failure diagnosis)",
     "biweekly_checks": "Biweekly progress & stall-alert audit (B1..B6, W15 Closure, W16 Lock)",
-    "grading_surface": "Canvas LMS + local Grade-at-a-Glance (60% biweekly research checkpoints B1-B6 / 30% publication-ready manuscript & FAIR Zenodo SI / 10% external conference abstract & dissemination replacing Apr 13 CU Colloquium; zero numerical grades stored in shared cloud Docs)",
+    "grading_surface": "Canvas LMS + local Grade-at-a-Glance (60% biweekly research checkpoints B1-B6 / 30% publication-ready manuscript & FAIR Zenodo SI / 10% standalone external conference abstract & dissemination milestone; all learner coursework closes permanently Thursday, April 29, 2027, 11:59 PM CT; Monday, May 3, 2027 Final Grades Due is strictly the professor's grading deadline, NOT a student submission deadline; zero numerical grades stored in shared cloud Docs)",
     "department_workstation_handoff_notes": {
       "owner": "Cumberland Chemistry Department Linux workstation & Klaassen Lab computational queue (PI pre-flight approval required)",
       "orca_version": "7.0.0",
@@ -203,8 +203,8 @@
       ],
       "deliverables": [
         "B6 (Wks 13-14): Full Manuscript Draft, CoChem-SCRIBE 300-DPI figures, SHA-256 verified FactLedger.json / FactLedger.md, and private Week-14 ICMJE Signoff Form",
-        "W15 Closure (Fri Apr 23): FAIR SI pre-flight & External Conference Milestone (10%, replaces Apr 13 CU Colloquium)",
-        "W16 Final Lock (Thu Apr 29, 5:00 PM CT): Publication-Ready Manuscript & FAIR Zenodo SI Lock (30%)"
+        "W15 Closure (Fri Apr 23): FAIR SI pre-flight & standalone External Conference Milestone (10%)",
+        "W16 Final Lock (Thu Apr 29, 5:00 PM CT): Publication-Ready Manuscript & FAIR Zenodo SI Lock (30%; all learner coursework closes permanently Thursday, April 29, 2027, 11:59 PM CT; Monday, May 3, 2027 Final Grades Due is strictly the professor's grading deadline, NOT a student submission deadline)"
       ],
       "verification_checks": [
         "python scripts/fact_ledger.py --verify results/FactLedger.json prints verified: true",
@@ -349,7 +349,7 @@
       "order": 7,
       "weeks": "Weeks 15-16 (W15 Closure Apr 23 & W16 Lock Apr 29)",
       "title": "External Conference Milestone (10%) & Publication-Ready Manuscript + FAIR Zenodo SI Lock (30%)",
-      "objective": "Complete FAIR SI verification and External Conference Milestone (10%, replacing Apr 13 CU Colloquium) by Fri Apr 23, and lock Publication-Ready Manuscript & FAIR Zenodo SI (30%) by Thu Apr 29, 5:00 PM CT.",
+      "objective": "Complete FAIR SI verification and standalone External Conference Milestone (10%) by Fri Apr 23, and lock Publication-Ready Manuscript & FAIR Zenodo SI (30%) by Thu Apr 29, 5:00 PM CT. All learner coursework closes permanently Thursday, April 29, 2027, 11:59 PM CT; Monday, May 3, 2027 (Final Grades Due) is strictly the professor's grading deadline, NOT a student submission deadline.",
       "engines": [
         "CoChem-SCRIBE",
         "scripts/fact_ledger.py",

@@ -164,3 +164,18 @@ def test_chem490_guide_spring2027_cu_calendar_and_cutoff() -> None:
     assert guide.count("Thursday, April 29, 2027, 11:59 PM CT") >= 2
     assert guide.count("Monday, May 3, 2027 (Final Grades Due)") >= 2
 
+    profile_path = REPO_ROOT / "cochem_cure" / "profiles" / "CHEM490.json"
+    profile_bytes = profile_path.read_bytes()
+    assert b"\r" not in profile_bytes, "CR byte detected in cochem_cure/profiles/CHEM490.json"
+    profile_text = profile_bytes.decode("utf-8")
+    json.loads(profile_text)
+
+    for forbidden in ("Colloquium", "Apr 13", "April 13"):
+        assert forbidden.lower() not in profile_text.lower(), (
+            f"Forbidden Spring 2027 CU Colloquium reference {forbidden!r} found in cochem_cure/profiles/CHEM490.json"
+        )
+
+    assert "Thursday, April 29, 2027, 11:59 PM CT" in profile_text
+    assert "Monday, May 3, 2027" in profile_text
+    assert "strictly the professor's grading deadline, NOT a student submission deadline" in profile_text
+
