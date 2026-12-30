@@ -16,18 +16,11 @@
   "institution": "Cumberland University",
   "collaborator_institution": "Tennessee Tech University",
   "instructor": "Dr. Joshua J. Klaassen",
-  "pipeline_governance": {
-    "pipeline_version": "6.0.0",
-    "routing_matrix": "2026.12.21-v6.0.0-plus-invariant",
-    "gcp_compute_frozen": true,
-    "COCHEM_GCP_COMPUTE_FROZEN": 1,
-    "control_plane": "$0 Oracle MCP (cochem-cloud-500, Plane A :443 / Plane B :9443-:9445)",
+  "course_governance": {
     "orca_version": "7.0.0",
     "orca_lda_default": "PZ81",
-    "job_envelope_schema": "JobEnvelopeV6@6.0.0",
-    "auto_launch_colab": false,
-    "biweekly_waterfall_pathway": "PW-03",
-    "local_ferpa_grading_pathway": "PW-12",
+    "compute_dispatch_policy": "Klaassen Lab computational queue (PI pre-flight approval required)",
+    "privacy_policy": "Zero PII in repositories or staged bundles; numerical grades kept strictly in Canvas LMS",
     "grade_at_a_glance_weights": {
       "biweekly_research_checkpoints_pct": 60,
       "manuscript_and_fair_zenodo_si_pct": 30,
@@ -58,9 +51,9 @@
       "target_card": "targets/S02_HCOOH_OCS_TargetCard.json"
     }
   },
-  "summary": "Weeks W1-W16 solo directed research pathway under Pipeline 6.0.0 (2026.12.21-v6.0.0-plus-invariant, COCHEM_GCP_COMPUTE_FROZEN=1, $0 Oracle MCP control plane) where solo researchers in slots S01 (H2···OCS, CH2OS, private repo CoChem-H2-OCS) and S02 (HCOOH···OCS, C2H2O3S, private repo CoChem-HCOOH-OCS) bind their Private Template repository via zero-secret cochem://bind/v1/ URIs, execute 6D VdW PES workflows emitting JobEnvelopeV6@6.0.0 (auto_launch_colab=False) with ORCA 7.0.0 (PZ81), PySCF 2.14.0 (r2SCAN-D4 default DFT), GFN2-xTB, CREST 3.0.2, MLFF active learning, adiabatic 1D-3D DVR (scripts/dvr_6d_bridge.py), Pickett SPFIT/SPCAT, TOPOS, TORQ, BENCH, GEOM, SPYFY/SURF, and SCRIBE. Every calculation — both finished AND failed — passes through scripts/cochem_run_hook.py and scripts/cochem_drive_upload.py for deterministic CoChem-ORACLE validation, FAILURE_DIAGNOSIS.json stall-triage generation, offline retry spooling, and append-only Drive staging + Portal relay. Biweekly PW-03 Waterfall checkpoints (B1..B6, W15, W16) feed local air-gapped PW-12 Grade-at-a-Glance (60/30/10) evaluation.",
+  "summary": "Weeks W1-W16 solo directed research pathway where solo researchers in slots S01 (H2···OCS, CH2OS, private repo CoChem-H2-OCS) and S02 (HCOOH···OCS, C2H2O3S, private repo CoChem-HCOOH-OCS) bind their Private Template repository via zero-secret cochem://bind/v1/ URIs and execute 6D VdW PES workflows via the Klaassen Lab computational queue (PI pre-flight approval required) with ORCA 7.0.0 (PZ81), PySCF 2.14.0 (r2SCAN-D4 default DFT), GFN2-xTB, CREST 3.0.2, MLFF active learning, adiabatic 1D-3D DVR (scripts/dvr_6d_bridge.py), Pickett SPFIT/SPCAT, TOPOS, TORQ, BENCH, GEOM, SPYFY/SURF, and SCRIBE. Every calculation — both finished AND failed — passes through scripts/cochem_run_hook.py and scripts/cochem_drive_upload.py for deterministic CoChem-ORACLE validation, FAILURE_DIAGNOSIS.json stall-triage generation, offline retry spooling, and append-only Drive staging + CU Chemistry Course & Research Portal relay. Biweekly research checkpoints (B1..B6, W15, W16) feed local Canvas LMS Grade-at-a-Glance (60/30/10) evaluation.",
   "execution_stack": {
-    "primary": "Pipeline 6.0.0 Local/Workstation & Bounded Cloud Workbench (Private Template CoChem-[target], zero GitHub Secrets, zero GH Actions CI triggers under HC-1)",
+    "primary": "Cumberland Chemistry Department Linux workstation & Bounded Cloud Workbench (Private Template CoChem-[target], zero GitHub Secrets, zero GitHub Actions CI compute triggers)",
     "student_dft_default": "r2SCAN-D4 (grids.level=4 opt/freq, grids.level=5 tight anharmonic differentiation; exact monoisotopic masses)",
     "repository_setup": "Create a Private repository named CoChem-H2-OCS (S01) or CoChem-HCOOH-OCS (S02) from ProfJJK-CoChem/CoChem-BASE and bind with scripts/cochem_portal_link.py bind (zero GitHub Secrets, zero CoChem-Project-Access GitHub Issues)",
     "submission_surface": "Canvas (reports/manuscripts) + CU Chemistry Course & Research Portal + Automatic Finished & Failed Drive Auto-Upload Hook (scripts/cochem_run_hook.py -> staging/<SLOT>/runs/ + LATEST_STAGED.json + <=16 MiB relay with .cochem/upload_queue/ offline retry spool)",
@@ -68,7 +61,7 @@
     "biweekly_checks": "Biweekly progress & stall-alert audit (B1..B6, W15 Closure, W16 Lock)",
     "grading_surface": "Canvas LMS + local Grade-at-a-Glance (60% biweekly research checkpoints B1-B6 / 30% publication-ready manuscript & FAIR Zenodo SI / 10% external conference abstract & dissemination replacing Apr 13 CU Colloquium; zero numerical grades stored in shared cloud Docs)",
     "department_workstation_handoff_notes": {
-      "owner": "Instructor department workstation (AETHERDESK) & Colab GPU PW-04 via JobEnvelopeV6@6.0.0 (auto_launch_colab=False, COCHEM_GCP_COMPUTE_FROZEN=1)",
+      "owner": "Cumberland Chemistry Department Linux workstation & Klaassen Lab computational queue (PI pre-flight approval required)",
       "orca_version": "7.0.0",
       "orca_lda_default": "PZ81 (note: ORCA 7.0.0 switched LDA default from VWN5 in 6.1.1 to PZ81 — never mix 6.1.1 and 7.0.0 PES energies)",
       "double_hybrid_keyword": "revDSD-PBEP86-D4/2021",
@@ -76,7 +69,7 @@
       "mp2_analytic_hessian_caveat": "ORCA 7.0.0 (like 6.x) lacks analytic MP2 Hessians for double hybrids, so native ! VPT2 cannot run directly on revDSD-PBEP86-D4/2021.",
       "route_a_composite_hybrid_dft": "revDSD-PBEP86-D4/2021 B_e + two-step B3LYP-D4 (`! B3LYP D4 def2-TZVPPD RIJCOSX def2/J VeryTightOpt VeryTightSCF DefGrid3` then standalone `! B3LYP D4 def2-TZVPPD RIJCOSX def2/J VeryTightSCF DefGrid3 VPT2`) Delta B_vib after verifying Deck 1 and Deck 2a converge to the same minimum; mandatory LAM guard (< 100-120 cm^-1) restricts rectilinear VPT2 to semi-rigid modes/species only",
       "route_b_external_displaced_numfreq": "External displaced-NumFreq VPT2 or adiabatic 1D-3D DVR (scripts/dvr_6d_bridge.py) around revDSD-PBEP86-D4/2021 minimum for floppy VdW intermolecular LAMs",
-      "exit_408_guardrail": "EXIT 408: DLPNO-CCSD(T) is strictly banned on noncovalent VdW dimers (DLPNOExclusionFirewall; canonical CCSD(T)-F12/RI or revDSD-PBEP86-D4/2021 only).",
+      "exit_408_guardrail": "EXIT 408: DLPNO-CCSD(T) is strictly banned on noncovalent VdW dimers (canonical coupled-cluster requirement: DLPNO local approximations excluded on weak VdW dimers; canonical CCSD(T)-F12/RI or revDSD-PBEP86-D4/2021 only).",
       "exit_409_guardrail": "EXIT 409: r2SCAN-3c and wB97X-V are banned in ORCA GPU mode (route to CPU or GPU4PySCF).",
       "pyscf_ccsd_caveat": "PySCF CCSD/cc-pVDZ uses frozen-core default and canonical CCSD (without perturbative triples) systematically underestimates bond lengths / overestimates B_e relative to canonical CCSD(T).",
       "cbs_extrapolation_guard": "cochem-bench parses professor-returned canonical ORCA outputs and flags (2,3) DZ/TZ CBS extrapolations as non-benchmark."
@@ -84,22 +77,20 @@
   },
   "deprecated_surfaces": [
     "classroom50",
-    "Cloud Pipeline 5.0.0",
-    "GCP Spot compute (COCHEM_GCP_COMPUTE_FROZEN=1)",
     "CoChem-Project-Access GitHub Issue dispatch",
-    "GitHub Codespaces / GitHub Actions CI compute triggers (HC-1)",
+    "GitHub Codespaces / GitHub Actions CI compute triggers",
     "ORCA 6.1.1 (retired in favor of ORCA 7.0.0 PZ81)",
-    "DLPNO-CCSD(T) on VdW dimers (EXIT 408 / DLPNOExclusionFirewall)"
+    "DLPNO-CCSD(T) on VdW dimers (EXIT 408 — canonical coupled-cluster requirement)"
   ],
   "engines": [
-    "ORCA 7.0.0 CUDA 13 (PZ81 default; revDSD-PBEP86-D4/2021 def2-TZVPPD VeryTightOpt VeryTightSCF DefGrid3 + NumFreq + canonical CCSD(T)-F12/RI via JobEnvelopeV6@6.0.0, auto_launch_colab=False)",
+    "ORCA 7.0.0 CUDA 13 (PZ81 default; revDSD-PBEP86-D4/2021 def2-TZVPPD VeryTightOpt VeryTightSCF DefGrid3 + NumFreq + canonical CCSD(T)-F12/RI via Klaassen Lab computational queue with PI pre-flight approval)",
     "PySCF 2.14.0 / GPU4PySCF (student default r2SCAN-D4; optional B3LYP-D3BJ, wB97M-V/wB97X-V, frozen-core CCSD screening)",
     "GFN2-xTB",
     "CREST 3.0.2 (--legacy --xnam \"$(which xtb)\" --nocross)",
     "Pickett SPFIT/SPCAT (with scripts/run_spcat_spfit_with_hook.py receipt emission)",
     "CoChem-TOPOS",
     "CoChem-TORQ",
-    "CoChem-SCAN (6D VdW PES sampler -> JobEnvelopeV6@6.0.0)",
+    "CoChem-SCAN (6D VdW PES sampler -> Klaassen Lab computational queue)",
     "CoChem-BENCH",
     "CoChem-GEOM",
     "CoChem-SPYFY / GruLab SURF",
@@ -127,29 +118,26 @@
     "targets/S02_HCOOH_OCS_TargetCard.json"
   ],
   "handoff_contract": {
-    "schema": "JobEnvelopeV6@6.0.0",
-    "legacy_handoff_schema": "cochem.student-handoff/2",
+    "schema": "cochem.student-handoff/2",
     "run_receipt_schema": "cochem.run-receipt/1",
     "failure_diagnosis_schema": "cochem.failure-diagnosis/1",
     "course_id": "CHEM490",
-    "routing_matrix": "2026.12.21-v6.0.0-plus-invariant",
     "collaborator_institution": "Tennessee Tech University",
     "continuation_runner": "cochem_workstation_job_runner",
-    "control_plane": "$0 Oracle MCP (cochem-cloud-500)",
+    "dispatch_surface": "Klaassen Lab computational queue (PI pre-flight approval required)",
     "allowed_target_continuations": [
       "workstation",
-      "colab_gpu"
+      "instructor_gpu"
     ],
     "default_target_continuation": "workstation",
-    "auto_launch_colab": false,
-    "gcp_compute_frozen": true,
+    "pi_preflight_approval_required": true,
     "canonical_coupled_cluster_methods": [
       "CCSD",
       "CCSD(T)",
       "CCSD(T)-F12/RI"
     ],
     "dlpno_allowed": false,
-    "dlpno_firewall": "DLPNOExclusionFirewall"
+    "canonical_coupled_cluster_policy": "Canonical coupled-cluster requirement (DLPNO local approximations excluded on weak VdW dimers)"
   },
   "milestones": [
     {
