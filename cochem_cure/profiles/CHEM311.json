@@ -20,7 +20,7 @@
     "primary": "GitHub Codespaces + GitHub Actions (CoChem-BASE)",
     "repository_setup": "Fork or create personal CoChem-BASE repository and launch GitHub Codespace on main (basicLinux32gb, port 8866 Voilà dashboard)",
     "submission_surface": "Canvas (cochem.student-handoff/2 .zip + .zip.sha256)",
-    "auditing_model": "CoChem-ORACLE (zero-LLM Student Data Auditing Model)"
+    "auditing_model": "CoChem-ORACLE (deterministic Student Data Auditing Model)"
   },
   "deprecated_surfaces": [
     "classroom50"

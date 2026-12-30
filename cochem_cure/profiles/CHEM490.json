@@ -53,15 +53,17 @@
       "target_card": "00_guidance_and_dossier/TargetCard.json"
     }
   },
-  "summary": "Weeks W1-W16 solo directed research pathway where solo researchers in slots S01 (H2···OCS, CH2OS, private repo CoChem-H2-OCS) and S02 (HCOOH···OCS, C2H2O3S, private repo CoChem-HCOOH-OCS) bind their Private Template repository via zero-secret cochem://bind/v1/ URIs and execute 6D VdW PES workflows via the Klaassen Lab computational queue (PI pre-flight approval required) with ORCA 7.0.0 (PZ81), PySCF 2.14.0 (r2SCAN-D4 default DFT), GFN2-xTB, CREST 3.0.2, MLFF active learning, adiabatic 1D-3D DVR (scripts/dvr_6d_bridge.py), Pickett SPFIT/SPCAT, TOPOS, TORQ, BENCH, GEOM, SPYFY/SURF, and SCRIBE. Every calculation — both finished AND failed — passes through scripts/cochem_run_hook.py and scripts/cochem_drive_upload.py for deterministic CoChem-ORACLE validation, FAILURE_DIAGNOSIS.json stall-triage generation, offline retry spooling, and append-only Drive staging + CU Chemistry Course & Research Portal relay. Biweekly research checkpoints (B1..B6, W15, W16) feed local Canvas LMS Grade-at-a-Glance (60/30/10) evaluation.",
+  "summary": "Weeks W1-W16 solo directed research pathway where solo researchers in slots S01 (H2···OCS, CH2OS, student-owned private repo <your-github-username>/CoChem-H2-OCS) and S02 (HCOOH···OCS, C2H2O3S, student-owned private repo <your-github-username>/CoChem-HCOOH-OCS) clone ProfJJK-CoChem/CoChem-BASE via Use this template on their own personal GitHub account (inviting ProfJJK as collaborator), run open-source PySCF/xTB/CREST/TOPOS/TORQ/GEOM/SCRIBE/SPCAT/SPFIT workflows on their own personal GitHub Codespaces and GitHub Actions quota (never the instructor's ProfJJK-CoChem org quota), bind via zero-secret cochem://bind/v1/ URIs, and execute high-accuracy 6D VdW PES benchmarks (ORCA 7.0.0 PZ81, canonical CCSD(T)-F12/RI, VPT2, NBO 7.0) via Dr. Klaassen's CU department research workstation / Klaassen Lab computational queue (PI pre-flight approval required). Every calculation — both finished AND failed — passes through scripts/cochem_run_hook.py and scripts/cochem_drive_upload.py for deterministic CoChem-ORACLE validation, FAILURE_DIAGNOSIS.json stall-triage generation, offline retry spooling, and append-only Drive staging + CU Chemistry Course & Research Portal relay. Biweekly research checkpoints (B1..B6, W15, W16) feed local Canvas LMS Grade-at-a-Glance (60/30/10) evaluation.",
   "execution_stack": {
-    "primary": "Private GitHub Codespaces (standard student browser IDE) + Cumberland Chemistry Department Linux workstation & managed GPU compute (Private Template CoChem-[target], zero GitHub Secrets, zero GitHub Actions CI compute triggers)",
+    "primary": "Student-owned Private GitHub Codespaces & GitHub Actions (personal GitHub / Student Developer Pack quota on <your-github-username>/CoChem-H2-OCS or <your-github-username>/CoChem-HCOOH-OCS for open-source PySCF/xTB/CREST/TOPOS/TORQ/GEOM/SCRIBE/SPCAT/SPFIT) + Cumberland Chemistry Department Linux workstation & managed GPU compute (ORCA 7.0.0 / CCSD(T)-F12 / VPT2 / NBO 7.0; zero GitHub Secrets)",
     "student_dft_default": "r2SCAN-D4 (grids.level=4 opt/freq, grids.level=5 tight anharmonic differentiation; exact monoisotopic masses)",
-    "repository_setup": "Create a Private repository named CoChem-H2-OCS (S01) or CoChem-HCOOH-OCS (S02) from ProfJJK-CoChem/CoChem-BASE, open a private GitHub Codespace, and bind with scripts/cochem_portal_link.py bind (zero GitHub Secrets, zero CoChem-Project-Access GitHub Issues)",
+    "repository_setup": "Click 'Use this template -> Create a new repository' on ProfJJK-CoChem/CoChem-BASE into your OWN personal GitHub account (visibility strictly Private) named <your-github-username>/CoChem-H2-OCS (S01) or <your-github-username>/CoChem-HCOOH-OCS (S02), invite ProfJJK as a collaborator, run private GitHub Codespaces and GitHub Actions workflows on your own personal GitHub / GitHub Education Student Developer Pack quota (never the instructor's ProfJJK-CoChem org quota), keep <= 1 active Codespace within 15 GB storage (HTTP 402 hygiene), and bind with scripts/cochem_portal_link.py bind (zero GitHub Secrets, zero CoChem-Project-Access GitHub Issues)",
+    "student_owned_personal_github_repo": "<your-github-username>/CoChem-H2-OCS (S01) and <your-github-username>/CoChem-HCOOH-OCS (S02) — private template clones created on each student's own personal GitHub account from ProfJJK-CoChem/CoChem-BASE, with ProfJJK invited as a collaborator (never hosted as ProfJJK-CoChem organization repositories)",
+    "student_personal_actions_and_codespaces_quota": "Open-source student workflows (PySCF, xTB, CREST, TOPOS, TORQ, GEOM, SCRIBE, SPCAT, SPFIT) run in private GitHub Codespaces and GitHub Actions using each student's own personal GitHub quota (free GitHub Education Student Developer Pack recommended; keep <= 1 active Codespace and stay under the 15 GB storage cap to avoid HTTP 402 pauses). Never draws from the instructor's ProfJJK-CoChem org quota.",
     "submission_surface": "Canvas (reports/manuscripts) + CU Chemistry Course & Research Portal + Automatic Finished & Failed Drive Auto-Upload Hook (scripts/cochem_run_hook.py -> staging/<SLOT_DIR>/runs/ + LATEST_STAGED.json + <=16 MiB relay with .cochem/upload_queue/ offline retry spool)",
     "auditing_model": "CoChem-ORACLE v1.0 (deterministic CoChem-ORACLE validation for ORCA 7.0.0 preflight & failure diagnosis)",
     "biweekly_checks": "Biweekly progress & stall-alert audit (B1..B6, W15 Closure, W16 Lock)",
-    "grading_surface": "Canvas LMS + local Grade-at-a-Glance (60% biweekly research checkpoints B1-B6 / 30% publication-ready manuscript & FAIR Zenodo SI / 10% standalone external conference abstract & poster dissemination milestone staged Apr 23 for summer/fall venues; Final Lock due Thu Apr 29, 2027, 5:00 PM CT with 7-hour technical grace window until permanent coursework cutoff Thursday, April 29, 2027, 11:59 PM CT; Monday, May 3, 2027 Final Grades Due is strictly the professor's grading deadline, NOT a student submission deadline; zero numerical grades stored in shared cloud Docs)",
+    "grading_surface": "Canvas LMS + local Grade-at-a-Glance (60% biweekly research checkpoints B1-B6 / 30% publication-ready manuscript & FAIR Zenodo SI / 10% standalone external conference abstract & poster dissemination milestone staged Apr 23 for regional/summer/fall venues such as TAS Middle TN [Sat Apr 10, 2027, Vol State CC — Confirmed 2027; abstract deadline TBA], TAS Eastern [Thu Apr 8, 2027, 2-5 PM, Walters State CC — Confirmed 2027; abstract deadline TBA], ISMS, ACS Fall, or SERMACS; Final Lock due Thu Apr 29, 2027, 5:00 PM CT with 7-hour technical grace window until permanent coursework cutoff Thursday, April 29, 2027, 11:59 PM CT; Monday, May 3, 2027 Final Grades Due is strictly the professor's grading deadline, NOT a student submission deadline; zero numerical grades stored in shared cloud Docs)",
     "department_workstation_handoff_notes": {
       "owner": "Cumberland Chemistry Department Linux workstation & Klaassen Lab computational queue (PI pre-flight approval required)",
       "orca_version": "7.0.0",
@@ -78,10 +80,11 @@
     }
   },
   "deprecated_surfaces": [
-    "classroom50",
+    "Direct student Google Colab notebooks",
+    "Classroom50",
+    "Personal student ORCA/CFOUR Forum licenses",
     "CoChem-Project-Access GitHub Issue dispatch",
-    "GitHub Actions CI compute triggers",
-    "ORCA 6.1.1 (retired in favor of ORCA 7.0.0 PZ81)",
+    "Legacy ORCA 6.1.1 / VWN5 mixing (retired in favor of ORCA 7.0.0 PZ81)",
     "DLPNO-CCSD(T) on VdW dimers (EXIT 408 — canonical coupled-cluster requirement)"
   ],
   "engines": [
@@ -151,7 +154,7 @@
         "B1_SETUP"
       ],
       "deliverables": [
-        "Private repo CoChem-H2-OCS (S01) or CoChem-HCOOH-OCS (S02) bound via scripts/cochem_portal_link.py bind (SOLO seat, zero GitHub Secrets)",
+        "Private personal repo <your-github-username>/CoChem-H2-OCS (S01) or <your-github-username>/CoChem-HCOOH-OCS (S02) cloned from ProfJJK-CoChem/CoChem-BASE (ProfJJK invited as collaborator; personal Codespaces/Actions quota), bound via scripts/cochem_portal_link.py bind (SOLO seat, zero GitHub Secrets)",
         "TargetCard verification (00_guidance_and_dossier/TargetCard.json), peer-reviewed literature matrix, and monomer r2SCAN-D4 checks (N_imag == 0)",
         "First finished + failed smoke receipts staged via scripts/cochem_run_hook.py and verified by deterministic CoChem-ORACLE validation"
       ],
@@ -207,7 +210,7 @@
       ],
       "deliverables": [
         "B6 (Wks 13-14): Full Manuscript Draft, CoChem-SCRIBE 300-DPI figures, and SHA-256 verified FactLedger.json / FactLedger.md (Week-14 ICMJE Signoff Form is strictly voluntary, 0% grade impact)",
-        "W15 Closure (Fri Apr 23, 2027, 11:59 PM CT): FAIR SI pre-flight & standalone External Conference Abstract & Poster Milestone (10%, summer/fall venues accepted)",
+        "W15 Closure (Fri Apr 23, 2027, 11:59 PM CT): FAIR SI pre-flight & standalone External Conference Abstract & Poster Milestone (10%; regional/summer/fall venues accepted, e.g., TAS Middle TN [Sat Apr 10, 2027, Vol State CC — Confirmed 2027; abstract deadline TBA], TAS Eastern [Thu Apr 8, 2027, 2-5 PM, Walters State CC — Confirmed 2027; abstract deadline TBA], ISMS, ACS Fall, SERMACS)",
         "W16 Final Lock (Thu Apr 29, 2027, 5:00 PM CT + 7-hour technical grace window): Publication-Ready Manuscript & FAIR Zenodo SI Lock (30%; all learner coursework closes permanently Thursday, April 29, 2027, 11:59 PM CT; Monday, May 3, 2027 Final Grades Due is strictly the professor's grading deadline, NOT a student submission deadline)"
       ],
       "verification_checks": [
@@ -222,7 +225,7 @@
       "order": 1,
       "weeks": "Week 1 Onboarding & Weeks 2-3 (B1)",
       "title": "Solo Private Repo Binding (S01/S02), TargetCard Lock, Literature Matrix & Monomers",
-      "objective": "Create Private repo CoChem-H2-OCS (S01) or CoChem-HCOOH-OCS (S02), bind via scripts/cochem_portal_link.py bind (SOLO seat, zero GitHub Secrets), inspect TargetCard.json, compile peer-reviewed literature matrix, optimize monomers with r2SCAN-D4, and verify auto-upload staging via scripts/cochem_run_hook.py.",
+      "objective": "Create a private repo on your own personal GitHub account (<your-github-username>/CoChem-H2-OCS for S01 or <your-github-username>/CoChem-HCOOH-OCS for S02) from ProfJJK-CoChem/CoChem-BASE via Use this template, invite ProfJJK as collaborator, use your personal Codespaces/Actions quota (free Student Developer Pack recommended; <= 1 active Codespace / 15 GB HTTP 402 hygiene), bind via scripts/cochem_portal_link.py bind (SOLO seat, zero GitHub Secrets), inspect TargetCard.json, compile peer-reviewed literature matrix, optimize monomers with r2SCAN-D4, and verify auto-upload staging via scripts/cochem_run_hook.py.",
       "engines": [
         "CoChem-BASE",
         "CoChem-ORACLE",
