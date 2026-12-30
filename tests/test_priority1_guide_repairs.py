@@ -1,9 +1,13 @@
 """Regression tests for Priority-1 CHEM 490 ORCA 6.1.1 VPT2 guide & TORQ CLI repairs."""
 from __future__ import annotations
 
+import json
+from pathlib import Path
 import re
 
 from cochem_cure import provider
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
 def test_chem490_guide_fixes_orca6_b3lyp_d4_syntax_and_two_step_vpt2() -> None:
@@ -85,10 +89,14 @@ def test_wave1_zero_wsl2_and_methodology_remediations() -> None:
     assert "DLPNO-CCSD(T)" in g312 and "banned" in g312
     assert "zero CPU PyTorch/MLFF" in g312
 
-    # CHEM490: r2SCAN-D4 student default, C18, C21, C22, C23, CU FERPA Portal handoff
-    g490 = provider.get_course_pathway("CHEM490")["guide_markdown"]
-    assert "CU FERPA Grading Portal" in g490
-    assert "Tab `5. CompChem Lab`" in g490
+    # CHEM490: r2SCAN-D4 student default, Portal naming, exact H2···OCS DVR/SPCAT constants, zero internal leaks
+    p490 = provider.get_course_pathway("CHEM490")
+    g490 = p490["guide_markdown"]
+    profile_490_raw = (REPO_ROOT / "cochem_cure" / "profiles" / "CHEM490.json").read_text(encoding="utf-8")
+    profile_490_json = json.dumps(p490["profile"], ensure_ascii=False)
+    assert "CHEM 490CDR — Directed Research in Computational Chemistry: Step-by-Step Student Guide (Cumberland University)" in g490
+    assert "CU Chemistry Course & Research Portal" in g490
+    assert "CU FERPA Grading Portal" not in g490
     assert "CoChem-ORACLE" in g490
     assert "DLPNO-CCSD(T)" in g490 and "banned" in g490
     assert "r2SCAN-D4" in g490
@@ -100,4 +108,39 @@ def test_wave1_zero_wsl2_and_methodology_remediations() -> None:
     assert "LAM guard" in g490 and "100" in g490 and "120" in g490
     assert "frozen-core" in g490.lower()
     assert "(2,3)" in g490 and "non-benchmark" in g490
+    assert "--mass-amu 1.950102" in g490
+    assert "1.9519" not in g490
+    assert "--a-mhz 22550.01 --b-mhz 6038.21 --c-mhz 4762.86" in g490
+    assert "--mu-a 0.719" in g490
+    assert "24510" not in g490
+    assert "60%" in g490 and "30%" in g490 and "10%" in g490
+    assert "SAPT" in g490 and "QTAIM" in g490 and "NBO7" in g490
+    for leaked in (
+        "2026.12.21-v6.0.0-plus-invariant",
+        "COCHEM_GCP_COMPUTE_FROZEN",
+        "gcp_compute_frozen",
+        "Oracle MCP",
+        "cochem-cloud-500",
+        "routing_matrix",
+        "PW-03",
+        "PW-04",
+        "PW-06",
+        "PW-12",
+        "HC-1",
+        "HC-4",
+        "AETHERDESK",
+        "host-guard",
+        "Waterfall",
+        "JobEnvelopeV6",
+        "auto_launch_colab",
+        "DLPNOExclusionFirewall",
+        "apiStudentCureUploadRunReceipt",
+        "(C18)",
+        "(C21)",
+        "(C22)",
+        "(C23)",
+    ):
+        assert leaked not in g490, f"Internal leak {leaked!r} found in CHEM490 guide"
+        assert leaked not in profile_490_raw, f"Internal leak {leaked!r} found in cochem_cure/profiles/CHEM490.json"
+        assert leaked not in profile_490_json, f"Internal leak {leaked!r} found in loaded CHEM490 profile"
 

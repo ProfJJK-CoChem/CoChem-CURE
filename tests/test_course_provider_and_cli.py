@@ -154,13 +154,15 @@ def test_chem311_chem312_chem490_chem410_chem411_authoritative_content() -> None
     ):
         assert token in g312, f"CHEM312 guide missing required token: {token}"
 
-    # CHEM490 (Weeks W1-W16, local revDSD-PBEP86-D4/2021 + VPT2 & canonical CCSD(T))
+    # CHEM490 (Weeks W1-W16, ORCA 7.0.0 PZ81 revDSD-PBEP86-D4/2021 + VPT2/DVR & canonical CCSD(T))
     p490 = provider.get_course_pathway("CHEM 490")
     assert p490["course_id"] == "CHEM490"
-    assert p490["profile"]["handoff_contract"]["dlpno_firewall"] == (
-        "DLPNOExclusionFirewall"
-    )
     assert p490["profile"]["handoff_contract"]["dlpno_allowed"] is False
+    assert p490["profile"]["handoff_contract"]["pi_preflight_approval_required"] is True
+    assert "DLPNO local approximations excluded" in (
+        p490["profile"]["handoff_contract"]["canonical_coupled_cluster_policy"]
+    )
+    assert "DLPNOExclusionFirewall" not in json.dumps(p490["profile"])
     g490 = p490["guide_markdown"]
     for token in (
         "revDSD-PBEP86-D4/2021",
@@ -170,7 +172,7 @@ def test_chem311_chem312_chem490_chem410_chem411_authoritative_content() -> None
         "analytic MP2 Hessians",
         "cochem_workstation_job_runner",
         "CCSD(T)",
-        "DLPNOExclusionFirewall",
+        "EXIT 408",
         "TOPOS",
         "TORQ",
         "BENCH",
