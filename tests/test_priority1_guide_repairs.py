@@ -144,3 +144,23 @@ def test_wave1_zero_wsl2_and_methodology_remediations() -> None:
         assert leaked not in profile_490_raw, f"Internal leak {leaked!r} found in cochem_cure/profiles/CHEM490.json"
         assert leaked not in profile_490_json, f"Internal leak {leaked!r} found in loaded CHEM490 profile"
 
+
+def test_chem490_guide_spring2027_cu_calendar_and_cutoff() -> None:
+    """Spring 2027 CU calendar sync: no Colloquium/Apr 13 refs; permanent Apr 29 cutoff & May 3 instructor-only note."""
+    guide_path = REPO_ROOT / "cochem_cure" / "guides" / "CHEM490_STEP_BY_STEP_GUIDE.md"
+    raw_bytes = guide_path.read_bytes()
+    assert b"\r" not in raw_bytes, "CR byte detected in CHEM490_STEP_BY_STEP_GUIDE.md"
+    guide = raw_bytes.decode("utf-8")
+
+    for forbidden in ("Colloquium", "Apr 13", "April 13"):
+        assert forbidden.lower() not in guide.lower(), (
+            f"Forbidden Spring 2027 CU Colloquium reference {forbidden!r} found in CHEM490_STEP_BY_STEP_GUIDE.md"
+        )
+
+    assert "Thursday, April 29, 2027, 11:59 PM CT" in guide
+    assert "close permanently" in guide
+    assert "Monday, May 3, 2027 (Final Grades Due)" in guide
+    assert "strictly the professor's grading deadline, NOT a student submission deadline" in guide
+    assert guide.count("Thursday, April 29, 2027, 11:59 PM CT") >= 2
+    assert guide.count("Monday, May 3, 2027 (Final Grades Due)") >= 2
+

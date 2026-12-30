@@ -15,7 +15,7 @@ This is your **single end-to-end student workflow guide** for Weeks 1–16 of Sp
 > - **Course Grading Weights (`60% / 30% / 10%`):**
 >   - **60%** — Biweekly Research Checkpoints (`B1–B6`, `6 × 10%`)
 >   - **30%** — Publication-Ready Manuscript & FAIR Zenodo Supporting Information (SI) Lock (Week 16)
->   - **10%** — External Conference Abstract & Dissemination Milestone (replaces the April 13 CU Spring Research Colloquium; approved summer/fall venues such as ISMS, ACS Fall, or SERMACS are accepted without late penalties)
+>   - **10%** — External Conference Abstract & Dissemination Milestone (standalone research dissemination requirement; approved summer/fall venues such as ISMS, ACS Fall, or SERMACS are accepted without late penalties)
 >   - *(All official course grades are recorded exclusively in Canvas LMS; shared Google Docs and Sheets store zero numerical grades or personal identifiers.)*
 
 ---
@@ -63,7 +63,7 @@ python scripts/cochem_drive_upload.py flush --staging-root ./staging --json
 
 ## 16-Week Biweekly Research Workflow (`B1`–`B6`, Spring Break Wk 8, `W15` Closure & `W16` Lock)
 
-> **Due-Date Rhythm:** Recommended target Saturday; hard Canvas lock **Sunday, 11:59 PM CT** (`B1` Jan 31, `B2` Feb 14, `B3` Feb 28, `B4` Mar 21, `B5` Apr 4, `B6` Apr 18). Week 15 Closure and External Conference Milestone lock **Friday, Apr 23, 11:59 PM CT**; Final Manuscript & FAIR SI Lock closes **Thursday, Apr 29, 5:00 PM CT**.
+> **Due-Date Rhythm:** Recommended target Saturday; hard Canvas lock **Sunday, 11:59 PM CT** (`B1` Jan 31, `B2` Feb 14, `B3` Feb 28, `B4` Mar 21, `B5` Apr 4, `B6` Apr 18). Week 15 Closure and External Conference Milestone lock **Friday, Apr 23, 11:59 PM CT**; Final Manuscript & FAIR SI Lock closes **Thursday, Apr 29, 5:00 PM CT**. **All learner coursework submissions close permanently Thursday night of Finals Week (Thursday, April 29, 2027, 11:59 PM CT)** — no coursework submissions are accepted after that time. **Monday, May 3, 2027 (Final Grades Due)** is strictly the professor's grading deadline, NOT a student submission deadline.
 
 ### `B1` (Weeks 2–3, Jan 19–31) — Literature Matrix, Monomers & Private Repo Binding
 - Compile your peer-reviewed literature matrix (prior experimental rotational constants, dipole moments, dissociation energies, and benchmark theory for `H2···OCS` or `HCOOH···OCS`).
@@ -91,7 +91,7 @@ cochem-torq validate --request request.json --execution local_validation
 cochem-torq execute --request request.json --output-dir results/torq_run
 cochem-bench --help
 ```
-- Draft your **External Conference Abstract** (targeting ISMS, ACS Fall, SERMACS, or another approved scientific venue; replaces the CU Spring Research Colloquium).
+- Draft your **External Conference Abstract** (targeting ISMS, ACS Fall, SERMACS, or another approved scientific venue as a standalone research dissemination milestone).
 
 ### Week 8 (Mar 1–5) — Spring Break (No Classes or Checkpoints Due)
 - No required deadlines during Spring Break; any long-running instructor ORCA 7.0.0 escalation jobs return in time for Week 9 (`B4`).
@@ -153,7 +153,7 @@ python scripts/fact_ledger.py --verify results/FactLedger.json
 
 ### Week 15 Closure (Apr 19–23) & Week 16 Final Lock (Apr 26–29)
 - **Week 15 Closure (Fri, Apr 23, 11:59 PM CT):** Complete FAIR Supporting Information (SI) pre-flight (`README_DATA_DICTIONARY.md`, optimized `.xyz` geometries, Pickett `.var`/`.int`/`.cat` decks, figure source CSVs, `SHA256SUMS.txt`, zero personal identifiers) and submit your **External Conference Milestone (10%)** packet (approved summer/fall venues such as ISMS, ACS Fall, or SERMACS accepted without late penalties).
-- **Week 16 Final Lock (Thu, Apr 29, 5:00 PM CT):** Submit your **Publication-Ready Manuscript & FAIR Zenodo SI Lock (30%)** bundle with verified `FactLedger.json` traceability.
+- **Week 16 Final Lock (Thu, Apr 29, 5:00 PM CT) & Permanent Coursework Cutoff:** Submit your **Publication-Ready Manuscript & FAIR Zenodo SI Lock (30%)** bundle with verified `FactLedger.json` traceability by **Thu, Apr 29, 5:00 PM CT**. **All learner coursework submissions close permanently Thursday night of Finals Week (Thursday, April 29, 2027, 11:59 PM CT).** **Monday, May 3, 2027 (Final Grades Due)** is strictly the professor's grading deadline, NOT a student submission deadline.
 
 ---
 
