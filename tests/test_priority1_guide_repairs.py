@@ -85,10 +85,11 @@ def test_wave1_zero_wsl2_and_methodology_remediations() -> None:
     assert "DLPNO-CCSD(T)" in g312 and "banned" in g312
     assert "zero CPU PyTorch/MLFF" in g312
 
-    # CHEM490: r2SCAN-D4 student default, C18, C21, C22, C23, CU FERPA Portal handoff
+    # CHEM490: r2SCAN-D4 student default, Portal naming, exact H2···OCS DVR/SPCAT constants, zero internal leaks
     g490 = provider.get_course_pathway("CHEM490")["guide_markdown"]
-    assert "CU FERPA Grading Portal" in g490
-    assert "Tab `5. CompChem Lab`" in g490
+    assert "CHEM 490CDR — Directed Research in Computational Chemistry: Step-by-Step Student Guide (Cumberland University)" in g490
+    assert "CU Chemistry Course & Research Portal" in g490
+    assert "CU FERPA Grading Portal" not in g490
     assert "CoChem-ORACLE" in g490
     assert "DLPNO-CCSD(T)" in g490 and "banned" in g490
     assert "r2SCAN-D4" in g490
@@ -100,4 +101,35 @@ def test_wave1_zero_wsl2_and_methodology_remediations() -> None:
     assert "LAM guard" in g490 and "100" in g490 and "120" in g490
     assert "frozen-core" in g490.lower()
     assert "(2,3)" in g490 and "non-benchmark" in g490
+    assert "--mass-amu 1.950102" in g490
+    assert "1.9519" not in g490
+    assert "--a-mhz 22550.01 --b-mhz 6038.21 --c-mhz 4762.86" in g490
+    assert "--mu-a 0.719" in g490
+    assert "24510" not in g490
+    assert "60%" in g490 and "30%" in g490 and "10%" in g490
+    assert "SAPT" in g490 and "QTAIM" in g490 and "NBO7" in g490
+    for leaked in (
+        "2026.12.21-v6.0.0-plus-invariant",
+        "COCHEM_GCP_COMPUTE_FROZEN=1",
+        "$0 Oracle MCP",
+        "cochem-cloud-500",
+        "PW-03",
+        "PW-04",
+        "PW-06",
+        "PW-12",
+        "HC-1",
+        "HC-4",
+        "AETHERDESK",
+        "host-guard",
+        "Waterfall",
+        "JobEnvelopeV6",
+        "auto_launch_colab",
+        "DLPNOExclusionFirewall",
+        "apiStudentCureUploadRunReceipt",
+        "(C18)",
+        "(C21)",
+        "(C22)",
+        "(C23)",
+    ):
+        assert leaked not in g490, f"Internal leak {leaked!r} found in CHEM490 guide"
 

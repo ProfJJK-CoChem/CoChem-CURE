@@ -170,7 +170,7 @@ def test_chem311_chem312_chem490_chem410_chem411_authoritative_content() -> None
         "analytic MP2 Hessians",
         "cochem_workstation_job_runner",
         "CCSD(T)",
-        "DLPNOExclusionFirewall",
+        "EXIT 408",
         "TOPOS",
         "TORQ",
         "BENCH",
