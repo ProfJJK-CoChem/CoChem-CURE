@@ -1,279 +1,353 @@
 {
   "schema_version": "cochem.course-provider/1",
   "course_id": "CHEM490",
-  "display_code": "CHEM 490",
+  "display_code": "CHEM 490 / 490CDR",
   "aliases": [
     "CHEM490",
     "CHEM 490",
     "CHEM-490",
-    "CHEM_490"
+    "CHEM_490",
+    "CHEM490CDR",
+    "CHEM 490CDR",
+    "CHEM-490CDR"
   ],
-  "title": "Directed Research in Computational Chemistry (CHEM 490)",
-  "subtitle": "Browser GitHub Codespaces Research Workbench (r2SCAN-D4 Default), Open-Engine Screening & Spectroscopy, and Professor Handoff for ORCA 6.1.1 revDSD-PBEP86-D4/2021 + Semi-Rigid VPT2 & Canonical CCSD/CCSD(T)",
+  "title": "Directed Research in Computational Chemistry (CHEM 490 / 490CDR)",
+  "subtitle": "Pipeline 6.0.0 Zero-Cost Oracle Control Plane, ORCA 7.0.0 (PZ81), 6D VdW PES -> JobEnvelopeV6@6.0.0, Solo Slots S01/S02, Auto-Upload Run Hook, PW-03 Biweekly Waterfall & PW-12 Grade-at-a-Glance (60/30/10)",
   "institution": "Cumberland University",
   "collaborator_institution": "Tennessee Tech University",
   "instructor": "Dr. Joshua J. Klaassen",
-  "summary": "Weeks W1-W16 directed research pathway where students create a Private Template repository (CoChem-[target]) from ProfJJK-CoChem/CoChem-BASE and run open-source engines (PySCF 2.14.0 with r2SCAN-D4 default DFT, GFN2-xTB, CREST 3.0.2, TOPOS, TORQ, BENCH, GEOM, optional SPYFY/SURF, SCRIBE, Pickett SPFIT/SPCAT) inside browser GitHub Codespaces and GitHub Actions (zero local installs; students never install ORCA 6.1.1). FTMW microwave escalation remains at ORCA 6.1.1 revDSD-PBEP86-D4/2021 (def2-TZVPPD VeryTightOpt VeryTightSCF DefGrid3 + NumFreq N_imag==0) + semi-rigid VPT2 (LAM guard < 100-120 cm^-1) and canonical CCSD/CCSD(T) (strict DLPNOExclusionFirewall, zero DLPNO) on Dr. Klaassen's department compute via cochem_workstation_job_runner.",
+  "pipeline_governance": {
+    "pipeline_version": "6.0.0",
+    "routing_matrix": "2026.12.21-v6.0.0-plus-invariant",
+    "gcp_compute_frozen": true,
+    "COCHEM_GCP_COMPUTE_FROZEN": 1,
+    "control_plane": "$0 Oracle MCP (cochem-cloud-500, Plane A :443 / Plane B :9443-:9445)",
+    "orca_version": "7.0.0",
+    "orca_lda_default": "PZ81",
+    "job_envelope_schema": "JobEnvelopeV6@6.0.0",
+    "auto_launch_colab": false,
+    "biweekly_waterfall_pathway": "PW-03",
+    "local_ferpa_grading_pathway": "PW-12",
+    "grade_at_a_glance_weights": {
+      "research_execution_and_artifacts_pct": 60,
+      "biweekly_checkins_and_notebook_pct": 30,
+      "capstone_manuscript_and_colloquium_pct": 10
+    }
+  },
+  "solo_slots": {
+    "S01": {
+      "slot_id": "S01",
+      "legacy_lane_alias": "S01_LaneA",
+      "seat_mode": "SOLO",
+      "target_id": "h2-ocs",
+      "display_name": "H2···OCS",
+      "hill_formula": "CH2OS",
+      "private_repo_name": "CoChem-H2-OCS",
+      "pes_dimension": "4D rigid Jacobi",
+      "target_card": "targets/S01_H2_OCS_TargetCard.json"
+    },
+    "S02": {
+      "slot_id": "S02",
+      "legacy_lane_alias": "S02_LaneB",
+      "seat_mode": "SOLO",
+      "target_id": "hcooh-ocs",
+      "display_name": "HCOOH···OCS",
+      "hill_formula": "C2H2O3S",
+      "private_repo_name": "CoChem-HCOOH-OCS",
+      "pes_dimension": "5D rigid / 6D OH-torsion",
+      "target_card": "targets/S02_HCOOH_OCS_TargetCard.json"
+    }
+  },
+  "summary": "Weeks W1-W16 solo directed research pathway under Pipeline 6.0.0 (2026.12.21-v6.0.0-plus-invariant, COCHEM_GCP_COMPUTE_FROZEN=1, $0 Oracle MCP control plane) where solo researchers in slots S01 (H2···OCS, CH2OS, private repo CoChem-H2-OCS) and S02 (HCOOH···OCS, C2H2O3S, private repo CoChem-HCOOH-OCS) bind their Private Template repository via zero-secret cochem://bind/v1/ URIs, execute 6D VdW PES workflows emitting JobEnvelopeV6@6.0.0 (auto_launch_colab=False) with ORCA 7.0.0 (PZ81), PySCF 2.14.0 (r2SCAN-D4 default DFT), GFN2-xTB, CREST 3.0.2, MLFF active learning, adiabatic 1D-3D DVR (scripts/dvr_6d_bridge.py), Pickett SPFIT/SPCAT, TOPOS, TORQ, BENCH, GEOM, SPYFY/SURF, and SCRIBE. Every calculation — both finished AND failed — passes through scripts/cochem_run_hook.py and scripts/cochem_drive_upload.py for deterministic CoChem-ORACLE validation, FAILURE_DIAGNOSIS.json stall-triage generation, offline retry spooling, and append-only Drive staging + Portal relay. Biweekly PW-03 Waterfall checkpoints (B1..B6, W15, W16) feed local air-gapped PW-12 Grade-at-a-Glance (60/30/10) evaluation.",
   "execution_stack": {
-    "primary": "GitHub Codespaces + GitHub Actions (Private Template CoChem-[target])",
+    "primary": "Pipeline 6.0.0 Local/Workstation & Bounded Cloud Workbench (Private Template CoChem-[target], zero GitHub Secrets, zero GH Actions CI triggers under HC-1)",
     "student_dft_default": "r2SCAN-D4 (grids.level=4 opt/freq, grids.level=5 tight anharmonic differentiation; exact monoisotopic masses)",
-    "repository_setup": "Use this template -> Create a new Private repository named CoChem-[target] in your personal GitHub account",
-    "submission_surface": "Canvas (reports/manuscripts) + CU FERPA Grading Portal -> Tab 5. CompChem Lab -> Cloud Pipeline 5.0.0 (zero-PII cochem.student-handoff/2 .zip uploads & CoChem-ORACLE verified return downloads via cochem_workstation_job_runner)",
-    "auditing_model": "CoChem-ORACLE (zero-LLM Student Data Auditing Model)",
+    "repository_setup": "Create a Private repository named CoChem-H2-OCS (S01) or CoChem-HCOOH-OCS (S02) from ProfJJK-CoChem/CoChem-BASE and bind with scripts/cochem_portal_link.py bind (zero GitHub Secrets, zero CoChem-Project-Access GitHub Issues)",
+    "submission_surface": "Canvas (reports/manuscripts) + CU FERPA Grading Portal -> Tab 5. CompChem Lab + Automatic Finished & Failed Drive Auto-Upload Hook (scripts/cochem_run_hook.py -> staging/<SLOT>/runs/ + LATEST_STAGED.json + apiStudentCureUploadRunReceipt <=16 MiB relay with .cochem/upload_queue/ offline retry spool)",
+    "auditing_model": "CoChem-ORACLE v1.0 (zero-LLM Student Data Auditing Model + vdw_p600 ORCA 7.0.0 preflight & failure diagnosis)",
+    "biweekly_checks": "PW-03 Scheduled Waterfall biweekly progress & stall-alert audit (B1..B6, W15, W16)",
+    "grading_surface": "PW-12 local air-gapped Grade-at-a-Glance (60% research execution & verified artifacts / 30% biweekly check-ins & living notebook / 10% capstone manuscript & colloquium; zero numerical grades stored in shared cloud Docs)",
     "department_workstation_handoff_notes": {
-      "owner": "Instructor department research computers (students NEVER install ORCA 6.1.1 in Codespaces/Actions)",
-      "orca_version": "6.1.1",
+      "owner": "Instructor department workstation (AETHERDESK) & Colab GPU PW-04 via JobEnvelopeV6@6.0.0 (auto_launch_colab=False, COCHEM_GCP_COMPUTE_FROZEN=1)",
+      "orca_version": "7.0.0",
+      "orca_lda_default": "PZ81 (note: ORCA 7.0.0 switched LDA default from VWN5 in 6.1.1 to PZ81 — never mix 6.1.1 and 7.0.0 PES energies)",
       "double_hybrid_keyword": "revDSD-PBEP86-D4/2021",
       "deck1_vdw_opt": "! revDSD-PBEP86-D4/2021 def2-TZVPPD def2-TZVPPD/C def2/J RIJCOSX VeryTightOpt VeryTightSCF DefGrid3 (or jun-cc-pV(T+d)Z aug-cc-pVTZ/C def2/J) + mandatory NumFreq N_imag == 0 verification",
-      "mp2_analytic_hessian_caveat": "ORCA 6.1.1 removed analytic MP2 Hessians, so native ! VPT2 cannot run directly on revDSD-PBEP86-D4/2021.",
+      "mp2_analytic_hessian_caveat": "ORCA 7.0.0 (like 6.x) lacks analytic MP2 Hessians for double hybrids, so native ! VPT2 cannot run directly on revDSD-PBEP86-D4/2021.",
       "route_a_composite_hybrid_dft": "revDSD-PBEP86-D4/2021 B_e + two-step B3LYP-D4 (`! B3LYP D4 def2-TZVPPD RIJCOSX def2/J VeryTightOpt VeryTightSCF DefGrid3` then standalone `! B3LYP D4 def2-TZVPPD RIJCOSX def2/J VeryTightSCF DefGrid3 VPT2`) Delta B_vib after verifying Deck 1 and Deck 2a converge to the same minimum; mandatory LAM guard (< 100-120 cm^-1) restricts rectilinear VPT2 to semi-rigid modes/species only",
-      "route_b_external_displaced_numfreq": "External displaced-NumFreq VPT2 around revDSD-PBEP86-D4/2021 minimum (semi-rigid modes only; never floppy VdW intermolecular LAMs)",
+      "route_b_external_displaced_numfreq": "External displaced-NumFreq VPT2 or adiabatic 1D-3D DVR (scripts/dvr_6d_bridge.py) around revDSD-PBEP86-D4/2021 minimum for floppy VdW intermolecular LAMs",
+      "exit_408_guardrail": "EXIT 408: DLPNO-CCSD(T) is strictly banned on noncovalent VdW dimers (DLPNOExclusionFirewall; canonical CCSD(T)-F12/RI or revDSD-PBEP86-D4/2021 only).",
+      "exit_409_guardrail": "EXIT 409: r2SCAN-3c and wB97X-V are banned in ORCA GPU mode (route to CPU or GPU4PySCF).",
       "pyscf_ccsd_caveat": "PySCF CCSD/cc-pVDZ uses frozen-core default and canonical CCSD (without perturbative triples) systematically underestimates bond lengths / overestimates B_e relative to canonical CCSD(T).",
       "cbs_extrapolation_guard": "cochem-bench parses professor-returned canonical ORCA outputs and flags (2,3) DZ/TZ CBS extrapolations as non-benchmark."
     }
   },
   "deprecated_surfaces": [
     "classroom50",
-    "DLPNO-CCSD(T) (banned under Pipeline 5.0.0 DLPNOExclusionFirewall)"
+    "Cloud Pipeline 5.0.0",
+    "GCP Spot compute (COCHEM_GCP_COMPUTE_FROZEN=1)",
+    "CoChem-Project-Access GitHub Issue dispatch",
+    "GitHub Codespaces / GitHub Actions CI compute triggers (HC-1)",
+    "ORCA 6.1.1 (retired in favor of ORCA 7.0.0 PZ81)",
+    "DLPNO-CCSD(T) on VdW dimers (EXIT 408 / DLPNOExclusionFirewall)"
   ],
   "engines": [
-    "PySCF 2.14.0 (student default r2SCAN-D4; optional B3LYP-D3BJ, wB97M-V/wB97X-V, frozen-core CCSD screening)",
+    "ORCA 7.0.0 CUDA 13 (PZ81 default; revDSD-PBEP86-D4/2021 def2-TZVPPD VeryTightOpt VeryTightSCF DefGrid3 + NumFreq + canonical CCSD(T)-F12/RI via JobEnvelopeV6@6.0.0, auto_launch_colab=False)",
+    "PySCF 2.14.0 / GPU4PySCF (student default r2SCAN-D4; optional B3LYP-D3BJ, wB97M-V/wB97X-V, frozen-core CCSD screening)",
     "GFN2-xTB",
     "CREST 3.0.2 (--legacy --xnam \"$(which xtb)\" --nocross)",
-    "Pickett SPFIT/SPCAT",
+    "Pickett SPFIT/SPCAT (with scripts/run_spcat_spfit_with_hook.py receipt emission)",
     "CoChem-TOPOS",
     "CoChem-TORQ",
+    "CoChem-SCAN (6D VdW PES sampler -> JobEnvelopeV6@6.0.0)",
     "CoChem-BENCH",
     "CoChem-GEOM",
-    "CoChem-SPYFY / GruLab SURF (optional add-on)",
+    "CoChem-SPYFY / GruLab SURF",
     "CoChem-SCRIBE",
-    "Department-workstation ORCA 6.1.1 (revDSD-PBEP86-D4/2021 def2-TZVPPD VeryTightOpt VeryTightSCF DefGrid3 + NumFreq + semi-rigid VPT2) & Canonical CCSD / CCSD(T) via Professor Handoff (strict DLPNOExclusionFirewall, zero DLPNO)"
+    "CoChem-ORACLE (zero-LLM v1.0 + vdw_p600)"
   ],
   "tools_and_scripts": [
+    "scripts/cochem_portal_link.py",
+    "scripts/cochem_run_hook.py",
+    "scripts/cochem_drive_upload.py",
+    "scripts/dvr_6d_bridge.py",
+    "scripts/run_spcat_spfit_with_hook.py",
     "topos",
     "cochem-torq",
     "cochem-bench",
     "cochem-geom",
     "cochem-spyfy",
-    "scripts/install_optional_spyfy.sh",
     "cochem-scribe",
     "scripts/kraitchman_rs.py",
     "scripts/spcat_runner.py",
     "scripts/fact_ledger.py",
     "student/handoff.py",
-    "cochem_workstation_job_runner"
+    "cochem_workstation_job_runner",
+    "targets/S01_H2_OCS_TargetCard.json",
+    "targets/S02_HCOOH_OCS_TargetCard.json"
   ],
   "handoff_contract": {
-    "schema": "cochem.student-handoff/2",
+    "schema": "JobEnvelopeV6@6.0.0",
+    "legacy_handoff_schema": "cochem.student-handoff/2",
+    "run_receipt_schema": "cochem.run-receipt/1",
+    "failure_diagnosis_schema": "cochem.failure-diagnosis/1",
     "course_id": "CHEM490",
+    "routing_matrix": "2026.12.21-v6.0.0-plus-invariant",
     "collaborator_institution": "Tennessee Tech University",
     "continuation_runner": "cochem_workstation_job_runner",
+    "control_plane": "$0 Oracle MCP (cochem-cloud-500)",
     "allowed_target_continuations": [
       "workstation",
-      "colab_gpu",
-      "gcp_spot"
+      "colab_gpu"
     ],
     "default_target_continuation": "workstation",
+    "auto_launch_colab": false,
+    "gcp_compute_frozen": true,
     "canonical_coupled_cluster_methods": [
       "CCSD",
-      "CCSD(T)"
+      "CCSD(T)",
+      "CCSD(T)-F12/RI"
     ],
     "dlpno_allowed": false,
     "dlpno_firewall": "DLPNOExclusionFirewall"
   },
   "milestones": [
     {
-      "milestone_id": "M1",
-      "weeks": "Weeks 1-4",
-      "title": "Private Template Setup, Codespace Launch, Voilà Dashboard & Health Audit",
+      "milestone_id": "B1",
+      "weeks": "Weeks 1-2",
+      "title": "Private Repo Binding (S01/S02), TargetCard Lock & Run-Hook Verification",
       "module_ids": [
-        "W1_W4"
+        "B1_SETUP"
       ],
       "deliverables": [
-        "Private CoChem-[target] repository and GitHub Codespace setup (~10-15 min fresh, ~30 s Prebuilds)",
-        "cochem-cli status --json, cochem-cli audit, and topos doctor receipts",
-        "Initial Voilà xTB optimization and PySCF r2SCAN-D4 screening bundle (.zip)"
+        "Private repo CoChem-H2-OCS (S01) or CoChem-HCOOH-OCS (S02) bound via scripts/cochem_portal_link.py bind (SOLO seat, zero GitHub Secrets)",
+        "TargetCard verification (targets/S01_H2_OCS_TargetCard.json or targets/S02_HCOOH_OCS_TargetCard.json) and PW-03 biweekly check-in B1",
+        "First finished + failed smoke receipts staged via scripts/cochem_run_hook.py and verified by CoChem-ORACLE vdw_p600"
       ],
       "verification_checks": [
-        "cochem-cli status --json and topos doctor succeed inside Codespace",
-        "xtb, crest, spfit, spcat, topos, cochem-bench, cochem-torq, cochem-geom, cochem-scribe resolve on PATH"
+        "cochem_portal_link.py verify passes with repo_visibility='private' and zero PII/Drive URLs in cochem://bind/v1/ URI",
+        "cochem_run_hook.py emits schema-valid cochem.run-receipt/1 and stages to staging/<SLOT>/runs/ + LATEST_STAGED.json"
       ]
     },
     {
-      "milestone_id": "M2",
-      "weeks": "Weeks 5-8",
-      "title": "Conformer Discovery, Torsional PES, CBS Extrapolation & Canonical CCSD(T) Professor Handoff",
+      "milestone_id": "B2_B3",
+      "weeks": "Weeks 3-6",
+      "title": "Conformer Discovery, 6D VdW PES Sampling & JobEnvelopeV6@6.0.0 ORCA 7.0.0 Escalation",
       "module_ids": [
-        "W5",
-        "W6",
-        "W7_W8"
+        "B2_CONFORMERS",
+        "B3_6D_PES"
       ],
       "deliverables": [
-        "CREST 3.0.2 / TOPOS conformer ensemble inside Codespace",
-        "Sealed CHEM490 cochem.student-handoff/2 bundle targeting Dr. Klaassen / cochem_workstation_job_runner for ORCA 6.1.1 revDSD-PBEP86-D4/2021 + NumFreq + semi-rigid VPT2 and canonical CCSD / CCSD(T)",
-        "CoChem-BENCH Helgaker CBS extrapolation on professor-returned canonical ORCA outputs ((2,3) DZ/TZ flagged as non-benchmark) + CoChem-TORQ qualified recipe validation & execution"
+        "CREST 3.0.2 / TOPOS VdW conformer ensemble + r2SCAN-D4 screening",
+        "4D (H2···OCS) / 5D-6D (HCOOH···OCS) Jacobi PES grid packaged as JobEnvelopeV6@6.0.0 (auto_launch_colab=False) for ORCA 7.0.0 (PZ81) revDSD-PBEP86-D4/2021 + NumFreq + canonical CCSD(T)-F12/RI",
+        "CoChem-BENCH Helgaker CBS extrapolation on professor-returned canonical ORCA 7.0.0 outputs ((2,3) DZ/TZ flagged as non-benchmark) + CoChem-TORQ qualified recipe execution"
       ],
       "verification_checks": [
-        "Zero DLPNO requests (DLPNOExclusionFirewall compliance; canonical CCSD or CCSD(T) only)",
-        "Students never install ORCA 6.1.1 in Codespaces/Actions; cochem-bench flags (2,3) DZ/TZ CBS as non-benchmark",
+        "EXIT 408 zero DLPNO on VdW dimers (DLPNOExclusionFirewall) and EXIT 409 zero GPU-banned r2SCAN-3c/wB97X-V",
+        "All PES legs verified under ORCA 7.0.0 PZ81 with zero leg_AB vs leg_A monomer-scrape trap",
         "CREST 3.0.2 uses --legacy --xnam \"$(which xtb)\" --nocross"
       ]
     },
     {
-      "milestone_id": "M3",
-      "weeks": "Weeks 9-12",
-      "title": "Weighted r_0, Kraitchman r_s, 8-18 GHz CP-FTMW Prediction & Optional SPYFY/SURF Fitting",
+      "milestone_id": "B4_B5",
+      "weeks": "Weeks 7-10",
+      "title": "Adiabatic 1D-3D DVR, Weighted r_0, Kraitchman r_s, 8-18 GHz CP-FTMW & SPYFY/SURF Fitting",
       "module_ids": [
-        "W9_W10",
-        "W11_W12"
+        "B4_DVR_ROT",
+        "B5_SPCAT_SURF"
       ],
       "deliverables": [
+        "Adiabatic/sliced 1D-3D DVR eigenvalues and CS-09 radial bridge via scripts/dvr_6d_bridge.py",
         "CoChem-GEOM weighted r_0 structural fit & PySCF frozen-core CCSD/cc-pVDZ vs canonical CCSD(T) comparison",
         "scripts/kraitchman_rs.py --course-id CHEM490 JSON & Markdown report",
-        "8-18 GHz T_rot=2.0 K Pickett SPCAT prediction (scripts/spcat_runner.py)",
-        "Optional CoChem-SPYFY / GruLab SURF rotational assignment session"
+        "8-18 GHz T_rot=2.0 K Pickett SPCAT/SPFIT prediction & fit via scripts/run_spcat_spfit_with_hook.py + CoChem-SPYFY / GruLab SURF"
       ],
       "verification_checks": [
-        "Distinguishes equilibrium B_e from ground-state B_0 = B_e + Delta B_vib (with mandatory LAM guard < 100-120 cm^-1 for rectilinear VPT2) before comparing to Tennessee Tech CP-FTMW spectra",
+        "Distinguishes equilibrium B_e from ground-state B_0 = B_e + Delta B_vib (with mandatory LAM guard < 100-120 cm^-1 for rectilinear VPT2 and DVR for floppy VdW modes)",
         "Documents PySCF CCSD/cc-pVDZ frozen-core default and canonical CCSD vs CCSD(T) structural bias",
         "Costain imaginary Kraitchman coordinates (r_s^2 < 0) reported honestly as null / IMAGINARY"
       ]
     },
     {
-      "milestone_id": "M4",
-      "weeks": "Weeks 13-16",
-      "title": "Publication Figures, FactLedger Provenance & J. Phys. Chem. A Dual-Path Capstone",
+      "milestone_id": "B6_W16",
+      "weeks": "Weeks 11-16",
+      "title": "SCRIBE Publication Figures, FactLedger Provenance, PW-12 Grade-at-a-Glance (60/30/10) & Capstone",
       "module_ids": [
-        "W13_W16"
+        "B6_SCRIBE_LEDGER",
+        "W15_W16_CAPSTONE"
       ],
       "deliverables": [
-        "CoChem-SCRIBE publication figures (cochem-scribe render-geom)",
-        "SHA-256 verified FactLedger.json and FactLedger.md",
-        "Dual-Path J. Phys. Chem. A capstone manuscript + verified cochem.student-handoff/2 archive"
+        "CoChem-SCRIBE publication figures (CS01..CS09 / VdW 29 modular archetypes)",
+        "SHA-256 verified FactLedger.json and FactLedger.md + FAIR SI archive",
+        "ACS/JCP Dual-Path Capstone Manuscript + colloquium presentation + PW-12 Grade-at-a-Glance (60/30/10) closure"
       ],
       "verification_checks": [
         "python scripts/fact_ledger.py --verify results/FactLedger.json prints verified: true",
-        "All primary L1/L2 computational artifacts traceable to authentic Codespace/Actions or canonical workstation runs"
+        "All primary L1/L2 computational artifacts traceable to authentic ORCA 7.0.0 / PySCF / DVR / SPCAT runs with CoChem-ORACLE receipts"
       ]
     }
   ],
   "pathway_modules": [
     {
-      "id": "W1_W4",
+      "id": "B1_SETUP",
       "order": 1,
-      "weeks": "Weeks 1-4",
-      "title": "Private Template Setup, GitHub Codespace Launch & Voilà Dashboard",
-      "objective": "Create a private CoChem-[target] repo from CoChem-BASE, launch GitHub Codespaces, verify port 8866 Voilà and CLI tools, and run initial xTB / PySCF r2SCAN-D4 screening.",
+      "weeks": "Weeks 1-2 (B1)",
+      "title": "Solo Private Repo Binding (S01/S02), TargetCard Lock & Run-Hook Auto-Upload",
+      "objective": "Create Private repo CoChem-H2-OCS (S01) or CoChem-HCOOH-OCS (S02), bind via scripts/cochem_portal_link.py bind (SOLO seat, zero GitHub Secrets), inspect TargetCard.json, and verify finished+failed auto-upload staging via scripts/cochem_run_hook.py.",
       "engines": [
-        "GitHub Codespaces",
         "CoChem-BASE",
+        "CoChem-ORACLE",
         "PySCF 2.14.0 (r2SCAN-D4)",
         "GFN2-xTB"
       ],
       "key_commands": [
-        "cochem-cli status --json",
-        "cochem-cli audit",
-        "topos capabilities && topos doctor",
-        "which xtb crest spfit spcat topos cochem-bench cochem-torq cochem-geom cochem-scribe"
+        "python scripts/cochem_portal_link.py bind \"<cochem://bind/v1/2027SP/CHEM490CDR/S01/SOLO/...>\"",
+        "python scripts/cochem_portal_link.py verify --json",
+        "python scripts/cochem_run_hook.py --slot-id S01 --target-id h2-ocs --run-id b1_smoke --engine xtb -- xtb --version"
       ],
       "expected_outputs": [
-        "Verified Codespace environment receipt & Voilà bundle"
+        ".cochem/project_binding.json (private, zero PII)",
+        "staging/<SLOT>/LATEST_STAGED.json + cochem.run-receipt/1"
       ]
     },
     {
-      "id": "W5",
+      "id": "B2_CONFORMERS",
       "order": 2,
-      "weeks": "Week 5",
-      "title": "Conformer Discovery (TOPOS, xTB, CREST 3.0.2)",
-      "objective": "Map non-covalent conformers inside your Codespace with TOPOS/xTB/CREST 3.0.2 and prepare verified geometries for r2SCAN-D4 refinement and professor handoff.",
+      "weeks": "Weeks 3-4 (B2)",
+      "title": "Conformer Discovery & VdW Stationary-Point Screening (TOPOS, xTB, CREST 3.0.2)",
+      "objective": "Map H2···OCS / HCOOH···OCS VdW stationary points with TOPOS/xTB/CREST 3.0.2 and refine monomer + complex geometries with r2SCAN-D4 under scripts/cochem_run_hook.py.",
       "engines": [
         "CoChem-TOPOS",
         "GFN2-xTB",
-        "CREST 3.0.2"
-      ],
-      "key_commands": [
-        "xtb h2o_hf_dimer.xyz --opt tight --gfn 2",
-        "crest h2o_hf_dimer.xyz --gfn2 --nci --legacy --xnam \"$(which xtb)\" --nocross -T 2"
-      ],
-      "expected_outputs": [
-        "crest_conformers.xyz"
-      ]
-    },
-    {
-      "id": "W6",
-      "order": 3,
-      "weeks": "Week 6",
-      "title": "Professor Workstation Handoff (Canonical CCSD / CCSD(T) & ORCA 6.1.1) & Helgaker CBS",
-      "objective": "Seal verified cochem.student-handoff/2 bundles (course_id: CHEM490, target_continuation: workstation) for Dr. Klaassen to run ORCA 6.1.1 revDSD-PBEP86-D4/2021 + NumFreq + semi-rigid VPT2 and canonical CCSD/CCSD(T) (zero DLPNO), then parse returned outputs in Codespace with CoChem-BENCH (flagging (2,3) DZ/TZ CBS as non-benchmark).",
-      "engines": [
-        "cochem_workstation_job_runner (instructor backend)",
-        "CoChem-BENCH"
-      ],
-      "key_commands": [
-        "python student/handoff.py seal --source-dir ./work_dir --manifest ./chem490_manifest.json --output ./handoff_out",
-        "cochem-bench --help"
-      ],
-      "expected_outputs": [
-        "Verified CHEM490 handoff .zip + .zip.sha256",
-        "Helgaker CBS extrapolation table"
-      ]
-    },
-    {
-      "id": "W7_W8",
-      "order": 4,
-      "weeks": "Weeks 7-8",
-      "title": "Qualified Recipes, Matrix Inspection & Torsional/PES Validation (CoChem-TORQ)",
-      "objective": "Inspect qualified recipes and Method Matrix v4 identities (student default r2SCAN-D4), validate calculation requests, and execute bounded local validations inside your Codespace.",
-      "engines": [
-        "CoChem-TORQ",
+        "CREST 3.0.2",
         "PySCF 2.14.0 (r2SCAN-D4)"
+      ],
+      "key_commands": [
+        "xtb dimer.xyz --opt tight --gfn 2",
+        "crest dimer.xyz --gfn2 --nci --legacy --xnam \"$(which xtb)\" --nocross -T 2"
+      ],
+      "expected_outputs": [
+        "crest_conformers.xyz",
+        "Verified finished/failed run receipts staged to Drive"
+      ]
+    },
+    {
+      "id": "B3_6D_PES",
+      "order": 3,
+      "weeks": "Weeks 5-6 (B3)",
+      "title": "6D PES Sampling -> JobEnvelopeV6@6.0.0 & ORCA 7.0.0 (PZ81) Canonical Escalation",
+      "objective": "Build 4D (H2···OCS) or 5D/6D (HCOOH···OCS) Jacobi PES grids, emit JobEnvelopeV6@6.0.0 (auto_launch_colab=False, COCHEM_GCP_COMPUTE_FROZEN=1) for $0 Oracle MCP -> workstation/Colab PW-04 ORCA 7.0.0 (PZ81) revDSD-PBEP86-D4/2021 + NumFreq + canonical CCSD(T)-F12/RI (EXIT 408 zero DLPNO on VdW; EXIT 409 zero GPU r2SCAN-3c/wB97X-V), and parse returned outputs with CoChem-BENCH and CoChem-TORQ.",
+      "engines": [
+        "CoChem-SCAN",
+        "cochem_workstation_job_runner ($0 Oracle MCP)",
+        "ORCA 7.0.0 (PZ81)",
+        "CoChem-BENCH",
+        "CoChem-TORQ"
       ],
       "key_commands": [
         "cochem-torq recipes",
         "cochem-torq matrix | head -n 20",
-        "cochem-torq validate --request request.json --execution local_validation",
-        "cochem-torq execute --request request.json --output-dir results/torq_run"
+        "cochem-bench --help",
+        "python scripts/cochem_drive_upload.py flush --staging-root ./staging"
       ],
       "expected_outputs": [
-        "Validated request receipt and TORQ calculation artifacts"
+        "JobEnvelopeV6@6.0.0 payload (auto_launch_colab=False)",
+        "CoChem-ORACLE verified ORCA 7.0.0 return & Helgaker CBS table"
       ]
     },
     {
-      "id": "W9_W10",
-      "order": 5,
-      "weeks": "Weeks 9-10",
-      "title": "Weighted r_0, Kraitchman r_s, 8-18 GHz CP-FTMW Prediction & Optional SPYFY/SURF",
-      "objective": "Perform weighted r_0 structural fits with CoChem-GEOM (documenting frozen-core PySCF CCSD/cc-pVDZ vs canonical CCSD(T) bias), compute Kraitchman |r_s| coordinates with scripts/kraitchman_rs.py --course-id CHEM490, predict 8-18 GHz CP-FTMW spectra at T_rot=2.0 K with scripts/spcat_runner.py, and optionally install CoChem-SPYFY for GruLab SURF / Pickett workflows.",
+      "id": "B4_DVR_ROT",
+      "order": 4,
+      "weeks": "Weeks 7-8 (B4)",
+      "title": "Adiabatic 1D-3D DVR Bridge, Weighted r_0 & Kraitchman r_s",
+      "objective": "Solve adiabatic/sliced 1D-3D DVR eigenstates & CS-09 radial cuts on the 6D VdW PES via scripts/dvr_6d_bridge.py, perform weighted r_0 fits with CoChem-GEOM (documenting frozen-core PySCF CCSD/cc-pVDZ vs canonical CCSD(T) bias), and compute Kraitchman |r_s| coordinates with scripts/kraitchman_rs.py --course-id CHEM490.",
       "engines": [
+        "scripts/dvr_6d_bridge.py",
         "CoChem-GEOM",
+        "scripts/kraitchman_rs.py"
+      ],
+      "key_commands": [
+        "python scripts/dvr_6d_bridge.py --help",
+        "cochem-geom --help",
+        "python scripts/kraitchman_rs.py --parent-abc 835840.3 435351.7 278139.8 --iso-abc 701931.5 272912.6 192055.2 --parent-mass-amu 18.010565 --delta-mass-amu 1.006277 --course-id CHEM490 --label H2O_HDO --output-json results/h2o_hdo_kraitchman.json --output-md results/h2o_hdo_kraitchman.md"
+      ],
+      "expected_outputs": [
+        "results/dvr_6d_bridge_summary.json",
+        "results/h2o_hdo_kraitchman.json"
+      ]
+    },
+    {
+      "id": "B5_SPCAT_SURF",
+      "order": 5,
+      "weeks": "Weeks 9-10 (B5)",
+      "title": "8-18 GHz CP-FTMW Prediction, Pickett SPFIT/SPCAT Hook & CoChem-SPYFY / GruLab SURF",
+      "objective": "Generate Watson A-reduction Pickett .var/.int decks, execute spcat/spfit via scripts/run_spcat_spfit_with_hook.py (emitting cochem.run-receipt/1 with RMS residuals, line counts, and SHA-256s), and compare against Tennessee Tech CP-FTMW / GruLab SURF spectra.",
+      "engines": [
         "Pickett SPFIT/SPCAT",
         "CoChem-SPYFY / GruLab SURF"
       ],
       "key_commands": [
-        "cochem-geom --help",
-        "python scripts/kraitchman_rs.py --parent-abc 835840.3 435351.7 278139.8 --iso-abc 701931.5 272912.6 192055.2 --parent-mass-amu 18.010565 --delta-mass-amu 1.006277 --course-id CHEM490 --label H2O_HDO --output-json results/h2o_hdo_kraitchman.json --output-md results/h2o_hdo_kraitchman.md",
-        "python scripts/spcat_runner.py --a-mhz 410000 --b-mhz 7260 --c-mhz 7140 --mu-a 4.07 --temperature-k 2.0 --freq-min-ghz 8.0 --freq-max-ghz 18.0 --constant-type Be --allow-unvibrated-be --output-json results/h2o_hf_8_18ghz.json --output-csv results/h2o_hf_8_18ghz.csv",
-        "bash scripts/install_optional_spyfy.sh"
+        "python scripts/spcat_runner.py --a-mhz 410000 --b-mhz 7260 --c-mhz 7140 --mu-a 4.07 --temperature-k 2.0 --freq-min-ghz 8.0 --freq-max-ghz 18.0 --constant-type Be --allow-unvibrated-be --output-json results/vdw_8_18ghz.json --output-csv results/vdw_8_18ghz.csv",
+        "python scripts/run_spcat_spfit_with_hook.py --tool spcat --work-dir results/pickett --target-id h2-ocs --run-id b5_spcat --output-receipt results/pickett/run_receipt.json"
       ],
       "expected_outputs": [
-        "results/h2o_hdo_kraitchman.json",
-        "results/h2o_hf_8_18ghz.json",
-        "results/h2o_hf_8_18ghz.csv"
+        "results/vdw_8_18ghz.json",
+        "results/pickett/run_receipt.json"
       ]
     },
     {
-      "id": "W11_W12",
+      "id": "B6_SCRIBE_LEDGER",
       "order": 6,
-      "weeks": "Weeks 11-12",
+      "weeks": "Weeks 11-12 (B6)",
       "title": "Publication Figures & Cryptographic FactLedger Provenance (CoChem-SCRIBE)",
-      "objective": "Generate publication-grade figures with CoChem-SCRIBE and build SHA-256-verified FactLedger.json / FactLedger.md manifests inside your Codespace.",
+      "objective": "Generate publication-grade VdW & CS-09 figures with CoChem-SCRIBE and build SHA-256-verified FactLedger.json / FactLedger.md manifests for biweekly PW-03 review.",
       "engines": [
         "CoChem-SCRIBE",
         "scripts/fact_ledger.py"
       ],
       "key_commands": [
-        "cochem-scribe render-geom --input results/geom_h2o/h2o_t_geom_01_comparison.json --out-png results/h2o_geom.png --out-pdf results/h2o_geom.pdf",
-        "python scripts/fact_ledger.py --help"
+        "cochem-scribe render-geom --input results/geom_vdw/comparison.json --out-png results/vdw_geom.png --out-pdf results/vdw_geom.pdf",
+        "python scripts/fact_ledger.py --verify results/FactLedger.json"
       ],
       "expected_outputs": [
         "Publication figures",
@@ -282,24 +356,24 @@
       ]
     },
     {
-      "id": "W13_W16",
+      "id": "W15_W16_CAPSTONE",
       "order": 7,
-      "weeks": "Weeks 13-16",
-      "title": "J. Phys. Chem. A Dual-Path Capstone Manuscript & Final Archive",
-      "objective": "Synthesize theory (Codespace r2SCAN-D4 screening/spectroscopy + returned department-workstation revDSD-PBEP86-D4/2021 + semi-rigid VPT2 & canonical CCSD(T)/CBS) with Tennessee Tech CP-FTMW experimental benchmarks and submit final verified provenance archive.",
+      "weeks": "Weeks 13-16 (W14-W16)",
+      "title": "Dual-Path Capstone Manuscript, FAIR SI Archive & PW-12 Grade-at-a-Glance (60/30/10)",
+      "objective": "Synthesize 6D PES, DVR, ORCA 7.0.0 revDSD-PBEP86-D4/2021 + semi-rigid VPT2 & canonical CCSD(T)-F12/RI benchmarks with Tennessee Tech CP-FTMW spectroscopy, finalize FAIR SI archive, and complete local PW-12 Grade-at-a-Glance (60/30/10) evaluation.",
       "engines": [
         "CoChem-SCRIBE",
         "scripts/fact_ledger.py",
-        "student/handoff.py"
+        "scripts/cochem_drive_upload.py"
       ],
       "key_commands": [
         "python scripts/fact_ledger.py --verify results/FactLedger.json",
-        "python student/handoff.py handoff_out/CoChem-chem490.zip --sidecar handoff_out/CoChem-chem490.zip.sha256 --stage ./received"
+        "python scripts/cochem_drive_upload.py flush --staging-root ./staging"
       ],
       "expected_outputs": [
-        "J. Phys. Chem. A Dual-Path Capstone Manuscript",
-        "Verified FactLedger.json",
-        "Final cochem.student-handoff/2 archive"
+        "Dual-Path ACS/JCP Capstone Manuscript",
+        "Verified FactLedger.json & FAIR SI archive",
+        "PW-12 Grade-at-a-Glance (60/30/10) closeout"
       ]
     }
   ],
