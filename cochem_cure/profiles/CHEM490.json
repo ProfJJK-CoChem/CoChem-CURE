@@ -12,7 +12,7 @@
     "CHEM-490CDR"
   ],
   "title": "CHEM 490CDR: Directed Research in Computational Chemistry — Van der Waals Complexes",
-  "subtitle": "ORCA 7.0.0 (PZ81), 4D/5D/6D VdW PES, Solo Slots S01/S02, Auto-Upload Run Hook & 60/30/10 Assessment (Biweekly Checkpoints / Publication-Ready Manuscript & FAIR SI / External Conference)",
+  "subtitle": "ORCA 7.0.0 (PZ81), 4D/5D/6D VdW PES, 5 VdW Projects (VDW01..VDW03 Lane A + S01/S02 Lane B), Dual-Channel Submission & 60/30/10 Assessment (Biweekly Checkpoints / Publication-Ready Manuscript & FAIR SI / External Conference)",
   "institution": "Cumberland University",
   "collaborator_institution": "Tennessee Tech University",
   "instructor": "Dr. Joshua J. Klaassen",
@@ -30,8 +30,60 @@
     }
   },
   "solo_slots": {
+    "VDW01_HCOOH_HSH": {
+      "slot_id": "VDW01_HCOOH_HSH",
+      "lane": "Lane A (continuing)",
+      "seat_mode": "SOLO",
+      "target_id": "hcooh-hsh",
+      "display_name": "HCOOH···H2S",
+      "hill_formula": "CH4O2S",
+      "private_repo_name": "CoChem-HCOOH-HSH",
+      "pes_dimension": "6D intermolecular VdW",
+      "project_folder_id": "1wemsjb2g82z-PK0u5CNkD19_PGpJcaxJ",
+      "staging_slot_id": "1PAR_LhMrCQ0rZVbCqaAqKqAq02HknFUH",
+      "staging_runs_id": "1giEt-HTgiaPRc3eENNpkLInY1NXA_vVx",
+      "verified_returns_id": "1OmGI6-dYKRcoiJQq7zHspUd2LUBtIPAw",
+      "staging_relpath": "staging/VDW01_HCOOH_HSH/runs/",
+      "verified_returns_relpath": "verified_returns/",
+      "target_card": "00_guidance_and_dossier/TargetCard.json"
+    },
+    "VDW02_HCOOH_NNO": {
+      "slot_id": "VDW02_HCOOH_NNO",
+      "lane": "Lane A (continuing)",
+      "seat_mode": "SOLO",
+      "target_id": "hcooh-nno",
+      "display_name": "HCOOH···N2O",
+      "hill_formula": "CH2N2O3",
+      "private_repo_name": "CoChem-HCOOH-NNO",
+      "pes_dimension": "5D rigid intermolecular VdW",
+      "project_folder_id": "16JiS1E4hIGlEj9Vv_og6VOS9Sv5oduxN",
+      "staging_slot_id": "15wIqZiLplLqkIemByHwD9TMzjsjiAqP5",
+      "staging_runs_id": "1eknKrGHWAFF8L2U-SnUYOoL8DneMkAD1",
+      "verified_returns_id": "1aMCdrrjRHeZ7-fqpdvXJBtKytimSYgoV",
+      "staging_relpath": "staging/VDW02_HCOOH_NNO/runs/",
+      "verified_returns_relpath": "verified_returns/",
+      "target_card": "00_guidance_and_dossier/TargetCard.json"
+    },
+    "VDW03_H2_SO2": {
+      "slot_id": "VDW03_H2_SO2",
+      "lane": "Lane A (continuing)",
+      "seat_mode": "SOLO",
+      "target_id": "h2-so2",
+      "display_name": "H2···SO2",
+      "hill_formula": "H2O2S",
+      "private_repo_name": "CoChem-H2-SO2",
+      "pes_dimension": "4D/5D light-rotor Jacobi",
+      "project_folder_id": "17ha-KI9ftv6kipbT5vhu64N_pvcugRtA",
+      "staging_slot_id": "1r-HZ5oCgk6NBfkvz4yB4JW0yASDqEylo",
+      "staging_runs_id": "1CRy7fsLLjvAnnRFl8Vhj5INnfa3F-74V",
+      "verified_returns_id": "15BbAfupuGK_heNmbj_lcMBaWcrN6JS92",
+      "staging_relpath": "staging/VDW03_H2_SO2/runs/",
+      "verified_returns_relpath": "verified_returns/",
+      "target_card": "00_guidance_and_dossier/TargetCard.json"
+    },
     "S01": {
-      "slot_id": "S01",
+      "slot_id": "S01_H2_OCS",
+      "lane": "Lane B (new)",
       "seat_mode": "SOLO",
       "target_id": "h2-ocs",
       "display_name": "H2···OCS",
@@ -39,10 +91,17 @@
       "reduced_mass_amu": 1.950102,
       "private_repo_name": "CoChem-H2-OCS",
       "pes_dimension": "4D rigid Jacobi",
+      "project_folder_id": "1xkQgjxm6VCRG8UJAaFELx9Y0Gw_zJd0u",
+      "staging_slot_id": "1f94X-2NKF7XkcapIsheegB6CVgpxgJOp",
+      "staging_runs_id": "1MREOvl5uRYLPRrsiYHhLQRv85ogsz8Ap",
+      "verified_returns_id": "17Z4IeFqEiedSJuvS6hKEfoU67Vw2taeR",
+      "staging_relpath": "staging/S01_H2_OCS/runs/",
+      "verified_returns_relpath": "verified_returns/",
       "target_card": "00_guidance_and_dossier/TargetCard.json"
     },
     "S02": {
-      "slot_id": "S02",
+      "slot_id": "S02_HCOOH_OCS",
+      "lane": "Lane B (new)",
       "seat_mode": "SOLO",
       "target_id": "hcooh-ocs",
       "display_name": "HCOOH···OCS",
@@ -50,17 +109,23 @@
       "reduced_mass_amu": 26.033,
       "private_repo_name": "CoChem-HCOOH-OCS",
       "pes_dimension": "5D rigid / 6D OH-torsion",
+      "project_folder_id": "1EZSQ6EmsNvqZuO3m14bvcUWCWzi372l-",
+      "staging_slot_id": "1P5mtwz-RLn5pbNr9duwwUDIgY3SB6GMm",
+      "staging_runs_id": "1gSGvydjb9aOJmKthnMmzcd_xYx8E93Uq",
+      "verified_returns_id": "1dlsrpjXLnC2yaQGjcLvC0zdoMPlDvfbs",
+      "staging_relpath": "staging/S02_HCOOH_OCS/runs/",
+      "verified_returns_relpath": "verified_returns/",
       "target_card": "00_guidance_and_dossier/TargetCard.json"
     }
   },
-  "summary": "Weeks W1-W16 solo directed research pathway where solo researchers in slots S01 (H2···OCS, CH2OS, student-owned private repo <your-github-username>/CoChem-H2-OCS) and S02 (HCOOH···OCS, C2H2O3S, student-owned private repo <your-github-username>/CoChem-HCOOH-OCS) clone ProfJJK-CoChem/CoChem-BASE via Use this template on their own personal GitHub account (inviting ProfJJK as collaborator), run open-source PySCF/xTB/CREST/TOPOS/TORQ/GEOM/SCRIBE/SPCAT/SPFIT workflows on their own personal GitHub Codespaces and GitHub Actions quota (never the instructor's ProfJJK-CoChem org quota), bind via zero-secret cochem://bind/v1/ URIs, and execute high-accuracy 6D VdW PES benchmarks (ORCA 7.0.0 PZ81, canonical CCSD(T)-F12/RI, VPT2, NBO 7.0) via Dr. Klaassen's CU department research workstation / Klaassen Lab computational queue (PI pre-flight approval required). Every calculation — both finished AND failed — passes through scripts/cochem_run_hook.py and scripts/cochem_drive_upload.py for deterministic CoChem-ORACLE validation, FAILURE_DIAGNOSIS.json stall-triage generation, offline retry spooling, and append-only Drive staging + CU Chemistry Course & Research Portal relay. Biweekly research checkpoints (B1..B6, W15, W16) feed local Canvas LMS Grade-at-a-Glance (60/30/10) evaluation.",
+  "summary": "Weeks W1-W16 participant-agnostic solo directed research pathway across 5 VdW projects: Lane A continuing (VDW01_HCOOH_HSH HCOOH···H2S, VDW02_HCOOH_NNO HCOOH···N2O, VDW03_H2_SO2 H2···SO2) and Lane B new (S01_H2_OCS H2···OCS, S02_HCOOH_OCS HCOOH···OCS). Researchers clone ProfJJK-CoChem/CoChem-BASE via Use this template on their own personal GitHub account (inviting ProfJJK as collaborator), run open-source PySCF/xTB/CREST/TOPOS/TORQ/GEOM/SCRIBE/SPCAT/SPFIT/cochem-spycfit workflows on their own personal GitHub Codespaces and GitHub Actions quota, bind via zero-secret cochem://bind/v1/ URIs, and execute high-accuracy 4D/5D/6D VdW PES benchmarks (ORCA 7.0.0 PZ81, canonical CCSD(T)-F12/RI, VPT2, NBO 7.0) via Dr. Klaassen's CU department research workstation / Klaassen Lab computational queue (PI pre-flight approval required). Every finished or failed calculation passes through scripts/cochem_run_hook.py into staging/<PROJECT>/runs/ + LATEST_STAGED.json and submits via Dual-Channel Submission: (i) Step-4 Voilà <a download> -> CU Chemistry Feedback Portal (Upload Run Escalation Packet, <= 8 MiB inline RPC or 8-16 MiB direct Drive + receipt metadata), AND (ii) GitHub Actions CoChem-*-handoff-v2-* private-repo mirroring (read-only GitHub App -> Oracle /v6/cure/drive-stage), with verified instructor returns delivered to verified_returns/. Biweekly research checkpoints (B1..B6, W15, W16) feed local Canvas LMS Grade-at-a-Glance (60/30/10) evaluation.",
   "execution_stack": {
     "primary": "Student-owned Private GitHub Codespaces & GitHub Actions (personal GitHub / Student Developer Pack quota on <your-github-username>/CoChem-H2-OCS or <your-github-username>/CoChem-HCOOH-OCS for open-source PySCF/xTB/CREST/TOPOS/TORQ/GEOM/SCRIBE/SPCAT/SPFIT) + Cumberland Chemistry Department Linux workstation & managed GPU compute (ORCA 7.0.0 / CCSD(T)-F12 / VPT2 / NBO 7.0; zero GitHub Secrets)",
     "student_dft_default": "r2SCAN-D4 (grids.level=4 opt/freq, grids.level=5 tight anharmonic differentiation; exact monoisotopic masses)",
     "repository_setup": "Click 'Use this template -> Create a new repository' on ProfJJK-CoChem/CoChem-BASE into your OWN personal GitHub account (visibility strictly Private) named <your-github-username>/CoChem-H2-OCS (S01) or <your-github-username>/CoChem-HCOOH-OCS (S02), invite ProfJJK as a collaborator, run private GitHub Codespaces and GitHub Actions workflows on your own personal GitHub / GitHub Education Student Developer Pack quota (never the instructor's ProfJJK-CoChem org quota), keep <= 1 active Codespace within 15 GB storage (HTTP 402 hygiene), and bind with scripts/cochem_portal_link.py bind (zero GitHub Secrets, zero CoChem-Project-Access GitHub Issues)",
     "student_owned_personal_github_repo": "<your-github-username>/CoChem-H2-OCS (S01) and <your-github-username>/CoChem-HCOOH-OCS (S02) — private template clones created on each student's own personal GitHub account from ProfJJK-CoChem/CoChem-BASE, with ProfJJK invited as a collaborator (never hosted as ProfJJK-CoChem organization repositories)",
     "student_personal_actions_and_codespaces_quota": "Open-source student workflows (PySCF, xTB, CREST, TOPOS, TORQ, GEOM, SCRIBE, SPCAT, SPFIT) run in private GitHub Codespaces and GitHub Actions using each student's own personal GitHub quota (free GitHub Education Student Developer Pack recommended; keep <= 1 active Codespace and stay under the 15 GB storage cap to avoid HTTP 402 pauses). Never draws from the instructor's ProfJJK-CoChem org quota.",
-    "submission_surface": "Canvas (reports/manuscripts) + CU Chemistry Course & Research Portal + Automatic Finished & Failed Drive Auto-Upload Hook (scripts/cochem_run_hook.py -> staging/<SLOT_DIR>/runs/ + LATEST_STAGED.json + <=16 MiB relay with .cochem/upload_queue/ offline retry spool)",
+    "submission_surface": "Canvas (reports/manuscripts) + Dual-Channel Submission: (i) Step-4 Voilà <a download> -> CU Chemistry Feedback Portal (Upload Run Escalation Packet, <= 8 MiB inline RPC or 8-16 MiB direct Drive + receipt metadata), AND (ii) GitHub Actions CoChem-*-handoff-v2-* private-repo mirroring (read-only GitHub App -> Oracle /v6/cure/drive-stage) into staging/<PROJECT>/runs/ + verified_returns/",
     "auditing_model": "CoChem-ORACLE v1.0 (deterministic CoChem-ORACLE validation for ORCA 7.0.0 preflight & failure diagnosis)",
     "biweekly_checks": "Biweekly progress & stall-alert audit (B1..B6, W15 Closure, W16 Lock)",
     "grading_surface": "Canvas LMS + local Grade-at-a-Glance (60% biweekly research checkpoints B1-B6 / 30% publication-ready manuscript & FAIR Zenodo SI / 10% standalone external conference abstract & poster dissemination milestone staged Apr 23 for regional/summer/fall venues such as TAS Middle TN [Sat Apr 10, 2027, Vol State CC — Confirmed 2027; abstract deadline TBA], TAS Eastern [Thu Apr 8, 2027, 2-5 PM, Walters State CC — Confirmed 2027; abstract deadline TBA], ISMS, ACS Fall, or SERMACS; Final Lock due Thu Apr 29, 2027, 5:00 PM CT with 7-hour technical grace window until permanent coursework cutoff Thursday, April 29, 2027, 11:59 PM CT; Monday, May 3, 2027 Final Grades Due is strictly the professor's grading deadline, NOT a student submission deadline; zero numerical grades stored in shared cloud Docs)",
@@ -105,7 +170,6 @@
   "tools_and_scripts": [
     "scripts/cochem_portal_link.py",
     "scripts/cochem_run_hook.py",
-    "scripts/cochem_drive_upload.py",
     "scripts/g0_g5_490cdr_validator.py",
     "scripts/dvr_6d_bridge.py",
     "scripts/run_spcat_spfit_with_hook.py",
@@ -113,7 +177,8 @@
     "cochem-torq",
     "cochem-bench",
     "cochem-geom",
-    "cochem-spyfy",
+    "cochem-spycfit",
+    "cochem-spyfy (optional)",
     "cochem-scribe",
     "scripts/kraitchman_rs.py",
     "scripts/spcat_runner.py",
@@ -281,8 +346,7 @@
       "key_commands": [
         "cochem-torq recipes",
         "cochem-torq matrix | head -n 20",
-        "cochem-bench --help",
-        "python scripts/cochem_drive_upload.py flush --staging-root ./staging"
+        "cochem-bench --help"
       ],
       "expected_outputs": [
         "CoChem-ORACLE verified ORCA 7.0.0 return & Helgaker CBS table",
@@ -362,12 +426,10 @@
       "objective": "Complete FAIR SI verification and standalone External Conference Abstract & Poster Milestone (10%) by Fri Apr 23 (summer/fall venues accepted), and lock Publication-Ready Manuscript & FAIR Zenodo SI (30%) by Thu Apr 29, 2027, 5:00 PM CT (with explicit 7-hour technical grace window until permanent cutoff). All learner coursework closes permanently Thursday, April 29, 2027, 11:59 PM CT; Monday, May 3, 2027 (Final Grades Due) is strictly the professor's grading deadline, NOT a student submission deadline.",
       "engines": [
         "CoChem-SCRIBE",
-        "scripts/fact_ledger.py",
-        "scripts/cochem_drive_upload.py"
+        "scripts/fact_ledger.py"
       ],
       "key_commands": [
-        "python scripts/fact_ledger.py --verify results/FactLedger.json",
-        "python scripts/cochem_drive_upload.py flush --staging-root ./staging"
+        "python scripts/fact_ledger.py --verify results/FactLedger.json"
       ],
       "expected_outputs": [
         "External Conference Abstract & Dissemination Milestone (10%)",
