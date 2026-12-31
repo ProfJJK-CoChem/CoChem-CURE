@@ -8,15 +8,21 @@ This is your **single end-to-end student workflow guide** for Weeks 1–16 of Sp
 > - **CU Chemistry Course & Research Portal (Hybrid Portal):**
 >   - **Main Portal URL:** `https://script.google.com/a/macros/cumberland.edu/s/AKfycbxueV0iKb5PWU3sLlHa7lhBvlJSHMKgREvbdWx1JpUfrICXqXYdDjsJerCr0mm57jNI-A/exec`
 >   - **Spring 2027 Binding Deep Link:** `https://script.google.com/a/macros/cumberland.edu/s/AKfycbxueV0iKb5PWU3sLlHa7lhBvlJSHMKgREvbdWx1JpUfrICXqXYdDjsJerCr0mm57jNI-A/exec?view=learner&wizard=bind&term=2027SP&course=CHEM490CDR`
-> - **Solo Personal Private Template Repositories (`S01` & `S02`), Browser IDE & Actions Quota:**
->   - **Slot `S01` (`SOLO` seat):** `H2···OCS` (`CH2OS`, 4D rigid Jacobi PES, monoisotopic reduced mass **`1.950102 amu`**) — Private repository on your **own personal GitHub account**: **`<your-github-username>/CoChem-H2-OCS`** (`00_guidance_and_dossier/TargetCard.json` in your Drive project folder bundle; template copy in `CoChem-BASE` under `targets/`).
->   - **Slot `S02` (`SOLO` seat):** `HCOOH···OCS` (`C2H2O3S`, 5D rigid / 6D OH-torsion PES, monoisotopic reduced mass **`26.033 amu`**, zero `14N` hyperfine) — Private repository on your **own personal GitHub account**: **`<your-github-username>/CoChem-HCOOH-OCS`** (`00_guidance_and_dossier/TargetCard.json` in your Drive project folder bundle; template copy in `CoChem-BASE` under `targets/`).
->   - Click **Use this template → Create a new repository** on [`ProfJJK-CoChem/CoChem-BASE`](https://github.com/ProfJJK-CoChem/CoChem-BASE) into **your OWN personal GitHub account** (never the instructor's `ProfJJK-CoChem` organization), set visibility strictly to **Private**, invite **`ProfJJK`** as a collaborator, open a **private GitHub Codespace** as your standard browser IDE, and run `CoChem-BASE` **GitHub Actions** workflows for open-source tooling (**`PySCF`**, **`xTB`**, **`CREST`**, **`TOPOS`**, **`TORQ`**, **`GEOM`**, **`SCRIBE`**, **`SPCAT`**, **`SPFIT`**) using **your own personal GitHub / GitHub Education Student Developer Pack quota** (never the instructor's `ProfJJK-CoChem` org quota). Keep at most **1 active Codespace** and stay within the **15 GB** storage cap (stop/delete idle Codespaces at [github.com/codespaces](https://github.com/codespaces) to avoid **`HTTP 402`** pauses). Bind with `python scripts/cochem_portal_link.py bind "<cochem://bind/v1/...>"` (zero GitHub Secrets, zero public cross-fork PRs, zero `drive.google.com` URLs in binding URIs).
->   - **Personal Quota vs. CU Department Research Workstation:** Open-source calculations (`PySCF`, `xTB`, `CREST`, `TOPOS`, `TORQ`, `GEOM`, `SCRIBE`, `SPCAT`, `SPFIT`) run on **your own personal GitHub Codespaces & GitHub Actions quota**; licensed / high-accuracy jobs (**`ORCA 7.0.0`**, canonical **`CCSD(T)-F12/RI`**, **`VPT2`**, and **`NBO 7.0`**) run on **Dr. Klaassen's Cumberland University department research workstation** (and managed GPU compute) after PI pre-flight approval.
->   - **Script Origin Note:** Scripts invoked below (`scripts/cochem_portal_link.py`, `scripts/cochem_run_hook.py`, `scripts/cochem_drive_upload.py`, `scripts/g0_g5_490cdr_validator.py`, `scripts/dvr_6d_bridge.py`, `scripts/kraitchman_rs.py`, `scripts/spcat_runner.py`, `scripts/run_spcat_spfit_with_hook.py`, `scripts/fact_ledger.py`) come from the `CoChem-BASE` template repository (or the course starter bundle linked in your Drive project folder), while your locked target metadata lives at `00_guidance_and_dossier/TargetCard.json`.
-> - **Retired Legacy Workflows:** Direct student Google Colab notebooks, Classroom50, personal student ORCA/CFOUR Forum licenses, legacy `CoChem-Project-Access` GitHub Issue dispatch, and **legacy ORCA 6.1.1 / VWN5 mixing** are **permanently retired**. *(Private **GitHub Codespaces** and **GitHub Actions** on your own personal private template repository remain fully supported under your own personal GitHub / Student Developer Pack quota.)*
+> - **Five Participant-Agnostic VdW Research Projects (Lane A Continuing & Lane B New), Browser IDE & Actions Quota:**
+>   - **Lane A (Continuing VdW Projects):**
+>     - **`VDW01_HCOOH_HSH`** (aliases `VDW01`, `SR3`): `HCOOH···H2S` (`CH4O2S`, 6D intermolecular VdW PES) — Private personal repo **`<your-github-username>/CoChem-HCOOH-HSH`**; Drive staging `staging/VDW01_HCOOH_HSH/runs/` + `verified_returns/`.
+>     - **`VDW02_HCOOH_NNO`** (aliases `VDW02`, `SR4`): `HCOOH···N2O` (`CH2N2O3`, 5D rigid intermolecular VdW PES, `14N` nuclear quadrupole hyperfine coupling) — Private personal repo **`<your-github-username>/CoChem-HCOOH-NNO`**; Drive staging `staging/VDW02_HCOOH_NNO/runs/` + `verified_returns/`.
+>     - **`VDW03_H2_SO2`** (aliases `VDW03`, `CS09`): `H2···SO2` (`H2O2S`, 4D/5D light-rotor Jacobi PES, `CS-09` radial DVR benchmark) — Private personal repo **`<your-github-username>/CoChem-H2-SO2`**; Drive staging `staging/VDW03_H2_SO2/runs/` + `verified_returns/`.
+>   - **Lane B (New Spring 2027 Solo Projects):**
+>     - **`S01_H2_OCS`** (alias `S01`, `SOLO` seat): `H2···OCS` (`CH2OS`, 4D rigid Jacobi PES, monoisotopic reduced mass **`1.950102 amu`**) — Private personal repo **`<your-github-username>/CoChem-H2-OCS`**; Drive staging `staging/S01_H2_OCS/runs/` + `verified_returns/`.
+>     - **`S02_HCOOH_OCS`** (alias `S02`, `SOLO` seat): `HCOOH···OCS` (`C2H2O3S`, 5D rigid / 6D OH-torsion PES, monoisotopic reduced mass **`26.033 amu`**, zero `14N` hyperfine) — Private personal repo **`<your-github-username>/CoChem-HCOOH-OCS`**; Drive staging `staging/S02_HCOOH_OCS/runs/` + `verified_returns/`.
+>   - Each project's locked metadata lives in `00_guidance_and_dossier/TargetCard.json` inside its Google Drive project folder (reference copies in `CoChem-BASE` under `targets/`).
+>   - Click **Use this template → Create a new repository** on [`ProfJJK-CoChem/CoChem-BASE`](https://github.com/ProfJJK-CoChem/CoChem-BASE) into **your OWN personal GitHub account** (never the instructor's `ProfJJK-CoChem` organization), set visibility strictly to **Private**, invite **`ProfJJK`** as a collaborator, open a **private GitHub Codespace** as your standard browser IDE, and run `CoChem-BASE` **GitHub Actions** workflows for open-source tooling (**`PySCF`**, **`xTB`**, **`CREST`**, **`TOPOS`**, **`TORQ`**, **`GEOM`**, **`SCRIBE`**, **`SPCAT`**, **`SPFIT`**, **`cochem-spycfit`**) using **your own personal GitHub / GitHub Education Student Developer Pack quota** (never the instructor's `ProfJJK-CoChem` org quota). Keep at most **1 active Codespace** and stay within the **15 GB** storage cap (stop/delete idle Codespaces at [github.com/codespaces](https://github.com/codespaces) to avoid **`HTTP 402`** pauses). Bind with `python scripts/cochem_portal_link.py bind "<cochem://bind/v1/...>"` (zero GitHub Secrets, zero public cross-fork PRs, zero `drive.google.com` URLs in binding URIs).
+>   - **Personal Quota vs. CU Department Research Workstation:** Open-source calculations (`PySCF`, `xTB`, `CREST`, `TOPOS`, `TORQ`, `GEOM`, `SCRIBE`, `SPCAT`, `SPFIT`, `cochem-spycfit`) run on **your own personal GitHub Codespaces & GitHub Actions quota**; licensed / high-accuracy jobs (**`ORCA 7.0.0`**, canonical **`CCSD(T)-F12/RI`**, **`VPT2`**, and **`NBO 7.0`**) run on **Dr. Klaassen's Cumberland University department research workstation** (and managed GPU compute) after PI pre-flight approval.
+>   - **Script Origin Note:** Scripts invoked below (`scripts/cochem_portal_link.py`, `scripts/cochem_run_hook.py`, `scripts/g0_g5_490cdr_validator.py`, `scripts/dvr_6d_bridge.py`, `scripts/kraitchman_rs.py`, `scripts/spcat_runner.py`, `scripts/run_spcat_spfit_with_hook.py`, `scripts/fact_ledger.py`) come from the `CoChem-BASE` template repository (or the course starter bundle linked in your Drive project folder), while your locked target metadata lives at `00_guidance_and_dossier/TargetCard.json`.
+> - **Retired Legacy Workflows:** Direct student Google Colab notebooks, Classroom50, personal student ORCA/CFOUR Forum licenses, legacy `CoChem-Project-Access` GitHub Issue dispatch, retired `scripts/cochem_drive_upload.py --portal-url` / `flush` CLI uploads, and **legacy ORCA 6.1.1 / VWN5 mixing** are **permanently retired**. *(Private **GitHub Codespaces** and **GitHub Actions** on your own personal private template repository remain fully supported under your own personal GitHub / Student Developer Pack quota.)*
 > - **Student Default DFT (`r2SCAN-D4`) vs. Instructor ORCA 7.0.0 (`PZ81`) Escalation:** Use **`r2SCAN-D4`** as your open-source DFT default (`grids.level=4` for optimization/frequencies, `grids.level=5` for tight anharmonic differentiation; exact monoisotopic masses). High-precision 4D/5D/6D PES and FTMW escalation jobs (**`Tier-R1`** = PI-approved high-level department-workstation / managed GPU coupled-cluster and double-hybrid benchmark tier) are executed by Dr. Klaassen on Cumberland University's department workstation and managed GPU compute (including approved instructor Colab GPU overflow) running **ORCA 7.0.0 (`PZ81`)** with **`revDSD-PBEP86-D4/2021`** (+ semi-rigid VPT2 where valid, or adiabatic 1D–3D DVR via `scripts/dvr_6d_bridge.py` for floppy VdW modes) and **canonical `CCSD` / `CCSD(T)` / `CCSD(T)-F12/RI`** (`DLPNO-CCSD(T)` is **banned** on noncovalent VdW dimers under **`EXIT 408`**; `r2SCAN-3c` and `wB97X-V` are **banned** in ORCA GPU mode under **`EXIT 409`**).
-> - **Automatic Finished + Failed Run Staging Hook:** Run every `orca`, `xtb`, `crest`, `mlff`/`pyscf`, and `spcat`/`spfit` job through `scripts/cochem_run_hook.py` (or `scripts/run_spcat_spfit_with_hook.py`). Both **finished (`exit == 0`) AND failed/timed-out (`exit != 0`)** runs undergo deterministic `CoChem-ORACLE` VdW preflight validation (Hill formula, charge, multiplicity, `PZ81`, `leg_AB` dimer output vs. `leg_A` bare-monomer output trap, zero-PII scrubber, binary stripping, `<= 16 MiB` cap), emit `run_receipt.json` (`cochem.run-receipt/1`) and `FAILURE_DIAGNOSIS.json` (`cochem.failure-diagnosis/1`), and stage to Google Drive + the **CU Chemistry Course & Research Portal** with an automatic **`.cochem/upload_queue/` offline retry spool** (`scripts/cochem_drive_upload.py flush`).
+> - **Automatic Finished + Failed Run Staging Hook & Dual-Channel Submission:** Run every `orca`, `xtb`, `crest`, `mlff`/`pyscf`, and `spcat`/`spfit` job through `scripts/cochem_run_hook.py` (or `scripts/run_spcat_spfit_with_hook.py`). Both **finished (`exit == 0`) AND failed/timed-out (`exit != 0`)** runs undergo deterministic `CoChem-ORACLE` VdW preflight validation (Hill formula, charge, multiplicity, `PZ81`, `leg_AB` dimer output vs. `leg_A` bare-monomer output trap, zero-PII scrubber, binary stripping, `<= 16 MiB` cap), emit `run_receipt.json` (`cochem.run-receipt/1`) and `FAILURE_DIAGNOSIS.json` (`cochem.failure-diagnosis/1`), and write append-only bundles into `staging/<PROJECT>/runs/` + `LATEST_STAGED.json`. Submit staged packets to Drive through the **Dual-Channel Submission** flow: **(i) Step-4 Voilà `<a download>` -> CU Chemistry Feedback Portal (`Upload Run Escalation Packet`, `<= 8 MiB` inline RPC or `8–16 MiB` direct Drive + receipt metadata)**, AND **(ii) GitHub Actions `CoChem-*-handoff-v2-*` private-repo mirroring (read-only GitHub App -> Oracle `/v6/cure/drive-stage`)**. Verified instructor returns arrive in your project's `verified_returns/` folder and the **CU Chemistry Course & Research Portal**.
 > - **Key Technical Terms (Quick Glossary):**
 >   - **`Tier-R1`:** PI-approved high-accuracy escalation tier executed on department workstation / managed GPU compute (ORCA 7.0.0 `PZ81` `revDSD-PBEP86-D4/2021`, `NumFreq`, and canonical `CCSD(T)-F12/RI`).
 >   - **`CS-09`:** Benchmark intermolecular radial-DVR validation case study (starting from the `H2···SO2` / `H2···OCS` coupled-cluster radial cut protocol) used as the template for adiabatic 1D radial eigenstate checks and 300-DPI radial PES figures.
@@ -31,9 +37,9 @@ This is your **single end-to-end student workflow guide** for Weeks 1–16 of Sp
 
 ## Plain-English CHEM 490CDR Student ↔ Professor Handoff (`CU Chemistry Course & Research Portal`)
 
-- **What you stage automatically after every run:** `scripts/cochem_run_hook.py` validates every finished or failed calculation locally, strips `.gbw`/`.chk`/`.exe` binaries, enforces `<= 16 MiB`, and writes append-only bundles to `staging/<SLOT_DIR>/runs/<run_id>/` (`S01_H2_OCS` or `S02_HCOOH_OCS`) + `LATEST_STAGED.json` (or spools to `.cochem/upload_queue/` when offline) plus relays run receipts to the **CU Chemistry Course & Research Portal**. *(Never include student names, emails, A-numbers, or credentials anywhere in your repository or staging bundles.)*
+- **What you stage and submit after every run (Dual-Channel Submission):** `scripts/cochem_run_hook.py` validates every finished or failed calculation locally, strips `.gbw`/`.chk`/`.exe` binaries, enforces `<= 16 MiB`, and writes append-only bundles to `staging/<PROJECT>/runs/<run_id>/` (`VDW01_HCOOH_HSH`, `VDW02_HCOOH_NNO`, `VDW03_H2_SO2`, `S01_H2_OCS`, or `S02_HCOOH_OCS`) + `LATEST_STAGED.json`. Deliver staged packets via either channel: **(i) Step-4 Voilà `<a download>` -> CU Chemistry Feedback Portal (`Upload Run Escalation Packet`, `<= 8 MiB` inline RPC or `8–16 MiB` direct Drive + receipt metadata)**, OR **(ii) GitHub Actions `CoChem-*-handoff-v2-*` private-repo mirroring (read-only GitHub App -> Oracle `/v6/cure/drive-stage`)**. *(Never include student names, emails, A-numbers, or credentials anywhere in your repository or staging bundles.)*
 - **What Dr. Klaassen's department compute executes:** After automated SHA-256 verification and deterministic `CoChem-ORACLE` validation (`EXIT 408` DLPNO ban on VdW dimers, `EXIT 409` GPU keyword ban, `00_guidance_and_dossier/TargetCard.json` stoichiometry check), and **PI pre-flight approval**, Dr. Klaassen runs your queued high-level jobs via `cochem_workstation_job_runner` on Cumberland's department workstation and managed GPU compute (including approved Colab GPU overflow) using **ORCA 7.0.0 (`PZ81`)**: `revDSD-PBEP86-D4/2021` + `NumFreq` minimum verification + semi-rigid VPT2 and canonical `CCSD` / `CCSD(T)` / `CCSD(T)-F12/RI` CBS benchmarks.
-- **What comes back to you:** Download your **`CoChem-ORACLE` verified return package** (`<handle>__VERIFIED_RETURN.zip`, `.sha256`, and HMAC receipt containing converged canonical ORCA 7.0.0 `.out`/`.xyz` files and `CoChem-SCRIBE` tables) directly from the **CU Chemistry Course & Research Portal** for local parsing, two-point Helgaker CBS extrapolation with `cochem-bench`, adiabatic 1D–3D DVR with `scripts/dvr_6d_bridge.py`, and rotational assignment alongside experimental **Tennessee Tech University** CP-FTMW spectra.
+- **What comes back to you:** Download your **`CoChem-ORACLE` verified return package** (`<handle>__VERIFIED_RETURN.zip`, `.sha256`, and HMAC receipt containing converged canonical ORCA 7.0.0 `.out`/`.xyz` files and `CoChem-SCRIBE` tables) from your project's **`verified_returns/`** Drive folder or the **CU Chemistry Course & Research Portal** for local parsing, two-point Helgaker CBS extrapolation with `cochem-bench`, adiabatic 1D–3D DVR with `scripts/dvr_6d_bridge.py`, and rotational assignment alongside experimental **Tennessee Tech University** CP-FTMW spectra.
 
 ---
 
@@ -41,7 +47,7 @@ This is your **single end-to-end student workflow guide** for Weeks 1–16 of Sp
 
 ### Step 1: Create Your Personal Private `CoChem-[target]` Repository
 1. Open [`ProfJJK-CoChem/CoChem-BASE`](https://github.com/ProfJJK-CoChem/CoChem-BASE) and click **Use this template → Create a new repository**.
-2. Set the owner to **your own personal GitHub account** (never the instructor's `ProfJJK-CoChem` organization), set visibility to **Private**, name it **`<your-github-username>/CoChem-H2-OCS`** (`S01`) or **`<your-github-username>/CoChem-HCOOH-OCS`** (`S02`), and invite **`ProfJJK`** as a collaborator.
+2. Set the owner to **your own personal GitHub account** (never the instructor's `ProfJJK-CoChem` organization), set visibility to **Private**, name it for your assigned project (**`<your-github-username>/CoChem-HCOOH-HSH`** [`VDW01_HCOOH_HSH`], **`<your-github-username>/CoChem-HCOOH-NNO`** [`VDW02_HCOOH_NNO`], **`<your-github-username>/CoChem-H2-SO2`** [`VDW03_H2_SO2`], **`<your-github-username>/CoChem-H2-OCS`** [`S01_H2_OCS`], or **`<your-github-username>/CoChem-HCOOH-OCS`** [`S02_HCOOH_OCS`]), and invite **`ProfJJK`** as a collaborator.
 3. Run `CoChem-BASE` **GitHub Codespaces** and **GitHub Actions** workflows for open-source tooling (`PySCF`, `xTB`, `CREST`, `TOPOS`, `TORQ`, `GEOM`, `SCRIBE`, `SPCAT`, `SPFIT`) using **your own personal GitHub / GitHub Education Student Developer Pack quota** (apply for the free Student Developer Pack if you have not already). Keep at most **1 active Codespace** within the **15 GB** storage cap to prevent **`HTTP 402`** pauses. Do **not** add GitHub Secrets, do **not** open public cross-fork PRs, and do **not** file legacy `CoChem-Project-Access` GitHub Issues (permanently retired).
 
 ### Step 1b: Open Your Private Codespace & Verify Tools
@@ -54,7 +60,9 @@ topos capabilities && topos doctor
 cochem-torq recipes
 cochem-bench --help
 cochem-geom --help
-cochem-spyfy info
+cochem-spycfit --help
+python scripts/spcat_runner.py --help
+# Optional: cochem-spyfy (only if installed in your environment)
 cochem-scribe --help
 ```
 
@@ -63,18 +71,15 @@ Open the **Spring 2027 Binding Deep Link**:
 `https://script.google.com/a/macros/cumberland.edu/s/AKfycbxueV0iKb5PWU3sLlHa7lhBvlJSHMKgREvbdWx1JpUfrICXqXYdDjsJerCr0mm57jNI-A/exec?view=learner&wizard=bind&term=2027SP&course=CHEM490CDR`
 
 ```bash
-# Slot S01 (H2···OCS)
-python scripts/cochem_portal_link.py bind "cochem://bind/v1/2027SP/CHEM490CDR/S01_H2_OCS/SOLO/PRJ-H2OCS/<HMAC8>"
-python scripts/cochem_portal_link.py status --json
-python scripts/cochem_portal_link.py verify --json
-
-# Slot S02 (HCOOH···OCS)
-python scripts/cochem_portal_link.py bind "cochem://bind/v1/2027SP/CHEM490CDR/S02_HCOOH_OCS/SOLO/PRJ-HCOOHOCS/<HMAC8>"
+# Replace <PROJECT> with your assigned project ID:
+#   Lane A (continuing): VDW01_HCOOH_HSH | VDW02_HCOOH_NNO | VDW03_H2_SO2
+#   Lane B (new):        S01_H2_OCS      | S02_HCOOH_OCS
+python scripts/cochem_portal_link.py bind "cochem://bind/v1/2027SP/CHEM490CDR/<PROJECT>/SOLO/<PRJ_CODE>/<HMAC8>"
 python scripts/cochem_portal_link.py status --json
 python scripts/cochem_portal_link.py verify --json
 ```
 *(All `cochem_portal_link.py` subcommands: `bind`, `status`, `verify`, and `stage` — append-only run ZIP + `.sha256` + `LATEST_STAGED.json` writer.)*
-- Confirm `repo_visibility` is `"private"`, `slot_id` matches your assigned slot (`S01_H2_OCS` or `S02_HCOOH_OCS`), and your `00_guidance_and_dossier/TargetCard.json` loads with zero errors.
+- Confirm `repo_visibility` is `"private"`, `slot_id` matches your assigned project (`VDW01_HCOOH_HSH`, `VDW02_HCOOH_NNO`, `VDW03_H2_SO2`, `S01_H2_OCS`, or `S02_HCOOH_OCS`), and your `00_guidance_and_dossier/TargetCard.json` loads with zero errors.
 - Complete the **Target & Credit-Tier Lock Form** linked from the **CU Chemistry Course & Research Portal**.
 
 ### Step 3: Verify the Auto-Upload Run Hook (Finished + Failed) & Slot Validator
@@ -110,8 +115,10 @@ python scripts/g0_g5_490cdr_validator.py \
   --target-card 00_guidance_and_dossier/TargetCard.json \
   --week-id B1
 
-# Flush any offline-spooled receipts after reconnecting to Wi-Fi:
-python scripts/cochem_drive_upload.py flush --staging-root ./staging --json
+# Submit your staged ZIP packet via Dual-Channel Submission:
+#   (i) Step-4 Voilà <a download> -> CU Chemistry Feedback Portal (Upload Run Escalation Packet:
+#       <= 8 MiB inline RPC or 8-16 MiB direct Drive + receipt metadata), OR
+#   (ii) GitHub Actions CoChem-*-handoff-v2-* artifact mirroring (read-only GitHub App -> Oracle /v6/cure/drive-stage)
 ```
 *(Also intentionally test one failing command—e.g. a nonexistent input filename—to confirm `FAILURE_DIAGNOSIS.json` is emitted and staged cleanly.)*
 
@@ -232,7 +239,8 @@ python scripts/run_spcat_spfit_with_hook.py \
   --slot-id S02_HCOOH_OCS \
   --output-receipt results/pickett/run_receipt.json
 
-cochem-spyfy info
+cochem-spycfit --help
+# Optional: cochem-spyfy (only if installed; primary SPCAT/SPFIT driver is scripts/spcat_runner.py + cochem-spycfit)
 ```
 *(Distinguish equilibrium $B_e$ from vibrationally averaged $B_0 = B_e + \Delta B_{\text{vib}}$ before comparing with Tennessee Tech CP-FTMW / GruLab SURF line frequencies.)*
 
@@ -321,6 +329,6 @@ python scripts/fact_ledger.py --verify results/FactLedger.json
 | `EXIT 408` in `FAILURE_DIAGNOSIS.json` | `DLPNO-CCSD(T)` was requested on a noncovalent VdW dimer (local correlation introduces unphysical truncation errors on weakly bound complexes). Replace with canonical `CCSD(T)-F12/RI` or `revDSD-PBEP86-D4/2021`. |
 | `EXIT 409` in `FAILURE_DIAGNOSIS.json` | `r2SCAN-3c` or `wB97X-V` was placed in an ORCA GPU deck. Route to CPU ORCA 7.0.0 or GPU4PySCF instead. |
 | `WRONG_COMPOUND` / `leg_AB` scrape trap | Output Hill formula, charge, or multiplicity mismatched `00_guidance_and_dossier/TargetCard.json`, or `leg_A` / ghost atoms (`:`) were parsed as the dimer. Verify `run_AB/leg_AB.out` has all real dimer atoms (`CH2OS` for `S01`, `C2H2O3S` for `S02`). |
-| Upload failed on flaky Wi-Fi | `scripts/cochem_run_hook.py` automatically spooled the receipt + archive to `.cochem/upload_queue/`. Run `python scripts/cochem_drive_upload.py flush --staging-root ./staging` once back online. |
+| Upload / staging delivery needed | Submit the validated ZIP from `staging/<PROJECT>/runs/` via **Dual-Channel Submission**: (i) Step-4 Voilà `<a download>` -> **CU Chemistry Feedback Portal (`Upload Run Escalation Packet`, `<= 8 MiB` inline RPC or `8–16 MiB` direct Drive + receipt metadata)**, or (ii) GitHub Actions `CoChem-*-handoff-v2-*` private-repo mirroring (read-only GitHub App -> Oracle `/v6/cure/drive-stage`). |
 | CREST 3.0.2 hangs or misses `xtb` | Always pass `--legacy --xnam "$(which xtb)" --nocross`. |
 | Imaginary Kraitchman coordinate (`r_s^2 < 0`) | Real physical Costain zero-point vibrational effect near a principal axis or symmetry plane. Report `null` / `IMAGINARY` honestly; never replace with `0.0`. |
